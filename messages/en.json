@@ -97,11 +97,7 @@
     "stats": "Stats",
     "beginnerPick": "Starter pick",
     "lootOnly": "Loot only",
-    "versions": "Versions",
-    "version": "Version",
     "tier": "District tier",
-    "tierValue": "{tier, select, 0 {None} other {{tier}}}",
-    "howToGet": "How to get it",
     "howLoot": "Can't be bought or researched: it only drops as loot.",
     "howResearch": "Research it once, then buy copies on the black market.",
     "buyPrice": "Price per copy",
@@ -158,26 +154,48 @@
         "PDW90 and LM 249 can't be bought: keep them if they drop."
       ]
     },
-    "sources": "Sources: <wiki>ROB RUN Wiki</wiki> (game data), cross-checked with robrunplay.com and robrunwiki.run. Prices marked “Approx.” come from a single source."
+    "sources": "Sources: <wiki>ROB RUN Wiki</wiki> (game data), cross-checked with robrunplay.com and robrunwiki.run. Prices marked “Approx.” come from a single source.",
+    "vsMax": "Bars compared with the best weapon in the game",
+    "progression": "Upgrades by version",
+    "tierShort": "{tier, select, 0 {No tier} other {Tier {tier}}}",
+    "highlights": {
+      "beginner": "Starter picks",
+      "beginnerHint": "Cheap and easy to get.",
+      "dps": "Highest DPS",
+      "range_m": "Longest range",
+      "magazine": "Biggest magazine"
+    }
   },
   "Compare": {
     "title": "Compare",
-    "subtitle": "Pick 2 or 3 weapons and see which wins each stat.",
-    "slot": "Weapon {number}",
-    "choose": "Choose a weapon",
-    "none": "None",
+    "subtitle": "Pick up to 3 weapons and see which wins each stat.",
     "needTwo": "Pick at least two weapons.",
     "best": "Best",
-    "stat": "Stat",
-    "noWeapons": "There are no weapons to compare yet."
+    "noWeapons": "There are no weapons to compare yet.",
+    "addWeapon": "Add weapon",
+    "remove": "Remove {name}",
+    "versionLabel": "Version",
+    "ideas": "Quick ideas:",
+    "presets": {
+      "starter": "Starter guns",
+      "endgame": "Best in game",
+      "shotguns": "Shotguns",
+      "longRange": "Long range"
+    },
+    "results": "Result",
+    "wins": "{count, plural, =0 {wins none} other {wins #}}",
+    "lowerBetter": "lower is better",
+    "scaleHint": "Each bar is measured against the best weapon in the game for that stat.",
+    "pickerTitle": "Pick weapons",
+    "pickerChange": "Change weapons",
+    "pickerHint": "Tap a weapon to add or remove it. Up to 3.",
+    "full": "You already have 3 weapons: remove one to add another."
   },
   "Heists": {
     "title": "Heists",
     "subtitle": "28 targets, from the corner store to the bank. Start at the top.",
     "loot": "Guaranteed loot",
     "time": "Time",
-    "gear": "Gear",
-    "noGear": "None",
     "plusDrill": "+ drill",
     "disputed": "Disputed",
     "count": "{count, plural, one {# heist} other {# heists}}",
@@ -223,7 +241,12 @@
         "Never leave loot in your trunk: any lockpick opens it."
       ]
     },
-    "sources": "Sources: loot from robrundatabase.com and robbyrun.com; district and time from robbyrun.com and robrunwiki.net. Only figures at least two of them agree on are published."
+    "sources": "Sources: loot from robrundatabase.com and robbyrun.com; district and time from robbyrun.com and robrunwiki.net. Only figures at least two of them agree on are published.",
+    "district": "District",
+    "allDistricts": "All",
+    "level": "Level {step}",
+    "lootLevel": "Loot: level {level} of 5",
+    "noGearNeeded": "No tools needed"
   },
   "Players": {
     "title": "Players",

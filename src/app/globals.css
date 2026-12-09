@@ -80,6 +80,10 @@
   --chart-4: oklch(0.55 0.02 60);
   --chart-5: oklch(0.65 0.2 25);
   --radius: 0.5rem;
+  /* Comparador: 3 colores validados para daltonismo sobre la tarjeta oscura */
+  --slot-1: #d28e05;
+  --slot-2: #338ced;
+  --slot-3: #e24d8b;
   --sidebar: oklch(0.16 0.005 60);
   --sidebar-foreground: oklch(0.96 0.005 80);
   --sidebar-primary: oklch(0.8 0.15 78);

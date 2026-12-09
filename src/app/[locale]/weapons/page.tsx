@@ -9,6 +9,7 @@ import { QuickGuide } from "@/components/common/quick-guide";
 import { SkeletonBlock } from "@/components/common/skeleton-block";
 import { ExternalLink, SourcesNote } from "@/components/common/sources-note";
 import { Button } from "@/components/ui/button";
+import { WeaponHighlights } from "@/components/weapons/weapon-highlights";
 import { WeaponsBrowser } from "@/components/weapons/weapons-browser";
 import { Link } from "@/i18n/navigation";
 import { getWeapons } from "@/lib/data/game";
@@ -27,7 +28,12 @@ async function WeaponsList() {
       <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{t("empty")}</p>
     );
   }
-  return <WeaponsBrowser weapons={result.data} />;
+  return (
+    <div className="flex flex-col gap-8">
+      <WeaponHighlights weapons={result.data} />
+      <WeaponsBrowser weapons={result.data} />
+    </div>
+  );
 }
 
 export default async function WeaponsPage() {

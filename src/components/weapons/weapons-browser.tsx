@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { SearchIcon, SparklesIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { PendingValue } from "@/components/game/pending-value";
+import { StatBar } from "@/components/game/stat-bar";
 import { StatValue } from "@/components/game/stat-value";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -15,11 +16,13 @@ import {
   HIGHER_IS_BETTER,
   MARK_STATS,
   markStat,
+  statMaxima,
   type MarkStat,
   type Weapon,
   type WeaponCategory,
 } from "@/lib/types/game";
 import { cn } from "@/lib/utils";
+import { WeaponIcon } from "./weapon-icon";
 
 const CARD_STATS: MarkStat[] = ["dps", "damage", "range_m"];
 
@@ -28,6 +31,7 @@ export function WeaponsBrowser({ weapons }: { weapons: Weapon[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<WeaponCategory | "all">("all");
   const [sort, setSort] = useState<MarkStat | "name">("name");
+  const maxima = useMemo(() => statMaxima(weapons), [weapons]);
 
   // Solo los tipos que existen en los datos, en orden de aparición.
   const categories = useMemo(
@@ -104,43 +108,53 @@ export function WeaponsBrowser({ weapons }: { weapons: Weapon[] }) {
           {t("noResults")}
         </p>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((w) => {
             const mark = baseMark(w);
             return (
               <li key={w.id}>
                 <Link
                   href={`/weapons/${w.slug}`}
-                  className="flex h-full flex-col gap-3 rounded-xl border bg-card p-4 transition-colors hover:border-primary/50"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5"
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <p className="font-heading text-lg tracking-wide uppercase">{w.name_en}</p>
+                  <div className="relative flex h-24 items-center justify-center bg-gradient-to-br from-accent/70 via-card to-card">
+                    <WeaponIcon
+                      category={w.category}
+                      className="h-12 w-32 text-muted-foreground transition-colors group-hover:text-primary"
+                    />
+                    <div className="absolute top-2.5 right-2.5">
+                      {w.beginner_pick ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">
+                          <SparklesIcon className="size-3" aria-hidden />
+                          {t("beginnerPick")}
+                        </span>
+                      ) : w.loot_only ? (
+                        <span className="rounded-full border bg-background/70 px-2 py-0.5 text-xs text-muted-foreground">
+                          {t("lootOnly")}
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+                  <div className="flex flex-1 flex-col gap-3 p-4">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <p className="font-heading text-xl tracking-wide uppercase">{w.name_en}</p>
                       <p className="text-xs text-muted-foreground">
                         {w.category ? t(`categories.${w.category}`) : <PendingValue />}
                       </p>
                     </div>
-                    {w.beginner_pick ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 text-xs font-medium text-accent-foreground">
-                        <SparklesIcon className="size-3" aria-hidden />
-                        {t("beginnerPick")}
-                      </span>
-                    ) : w.loot_only ? (
-                      <span className="rounded-full border px-2 py-0.5 text-xs text-muted-foreground">
-                        {t("lootOnly")}
-                      </span>
-                    ) : null}
-                  </div>
-                  <dl className="mt-auto grid grid-cols-3 gap-2 border-t pt-3 text-sm">
-                    {CARD_STATS.map((s) => (
-                      <div key={s}>
-                        <dt className="text-xs text-muted-foreground">{t(`statLabels.${s}`)}</dt>
-                        <dd className="mt-0.5 font-medium">
+                    <div className="mt-auto flex flex-col gap-2.5">
+                      {CARD_STATS.map((s) => (
+                        <StatBar
+                          key={s}
+                          label={t(`statLabels.${s}`)}
+                          value={mark ? comparableStat(w, mark, s) : null}
+                          max={maxima[s]}
+                        >
                           {mark ? <StatValue stat={s} value={markStat(w, mark, s)} pellets={w.pellets} /> : <PendingValue />}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
+                        </StatBar>
+                      ))}
+                    </div>
+                  </div>
                 </Link>
               </li>
             );

@@ -80,6 +80,17 @@ export function comparableStat(weapon: Weapon, mark: WeaponMark, stat: MarkStat)
   return stat === "damage" || stat === "headshot_damage" ? value * weapon.pellets : value;
 }
 
+/** Máximo de cada estadística entre todas las armas y versiones (escala de las barras). */
+export function statMaxima(weapons: Weapon[]) {
+  const out = Object.fromEntries(MARK_STATS.map((s) => [s, 0])) as Record<MarkStat, number>;
+  for (const w of weapons) {
+    for (const m of w.weapon_marks) {
+      for (const s of MARK_STATS) out[s] = Math.max(out[s], comparableStat(w, m, s) ?? 0);
+    }
+  }
+  return out;
+}
+
 /** Versiones ordenadas (Mk1 → Mk3). */
 export function sortedMarks(weapon: Weapon) {
   return [...weapon.weapon_marks].sort((a, b) => a.mark - b.mark);

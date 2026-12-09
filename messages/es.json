@@ -97,11 +97,7 @@
     "stats": "Estadísticas",
     "beginnerPick": "Para empezar",
     "lootOnly": "Solo botín",
-    "versions": "Versiones",
-    "version": "Versión",
     "tier": "Nivel de distrito",
-    "tierValue": "{tier, select, 0 {Ninguno} other {{tier}}}",
-    "howToGet": "Cómo conseguirla",
     "howLoot": "No se vende ni se investiga: solo sale como botín.",
     "howResearch": "Se investiga una vez y después se compra en el mercado negro.",
     "buyPrice": "Precio por copia",
@@ -158,26 +154,48 @@
         "PDW90 y LM 249 no se pueden comprar: guárdalas si te salen de botín."
       ]
     },
-    "sources": "Fuentes: <wiki>ROB RUN Wiki</wiki> (datos del juego), cruzados con robrunplay.com y robrunwiki.run. Los precios marcados «Aprox.» vienen de una sola fuente."
+    "sources": "Fuentes: <wiki>ROB RUN Wiki</wiki> (datos del juego), cruzados con robrunplay.com y robrunwiki.run. Los precios marcados «Aprox.» vienen de una sola fuente.",
+    "vsMax": "Barras comparadas con la mejor arma del juego",
+    "progression": "Mejoras por versión",
+    "tierShort": "{tier, select, 0 {Sin nivel} other {Nivel {tier}}}",
+    "highlights": {
+      "beginner": "Para empezar",
+      "beginnerHint": "Baratas y fáciles de conseguir.",
+      "dps": "Más daño por segundo",
+      "range_m": "Más alcance",
+      "magazine": "Cargador más grande"
+    }
   },
   "Compare": {
     "title": "Comparador",
-    "subtitle": "Elige 2 o 3 armas y mira cuál gana en cada estadística.",
-    "slot": "Arma {number}",
-    "choose": "Elige un arma",
-    "none": "Ninguna",
+    "subtitle": "Elige hasta 3 armas y mira cuál gana en cada estadística.",
     "needTwo": "Elige al menos dos armas.",
     "best": "Mejor",
-    "stat": "Estadística",
-    "noWeapons": "Aún no hay armas para comparar."
+    "noWeapons": "Aún no hay armas para comparar.",
+    "addWeapon": "Añadir arma",
+    "remove": "Quitar {name}",
+    "versionLabel": "Versión",
+    "ideas": "Ideas rápidas:",
+    "presets": {
+      "starter": "Para empezar",
+      "endgame": "Lo mejor del juego",
+      "shotguns": "Escopetas",
+      "longRange": "Larga distancia"
+    },
+    "results": "Resultado",
+    "wins": "{count, plural, =0 {no gana ninguna} one {gana en #} other {gana en #}}",
+    "lowerBetter": "menos es mejor",
+    "scaleHint": "Cada barra se mide contra la mejor arma del juego en esa estadística.",
+    "pickerTitle": "Elige armas",
+    "pickerChange": "Cambiar armas",
+    "pickerHint": "Toca un arma para añadirla o quitarla. Máximo 3.",
+    "full": "Ya tienes 3 armas: quita una para añadir otra."
   },
   "Heists": {
     "title": "Robos",
     "subtitle": "28 objetivos, de la tienda de la esquina al banco. Empieza por arriba.",
     "loot": "Botín garantizado",
     "time": "Tiempo",
-    "gear": "Equipo",
-    "noGear": "Nada",
     "plusDrill": "+ taladro",
     "disputed": "En disputa",
     "count": "{count, plural, one {# robo} other {# robos}}",
@@ -223,7 +241,12 @@
         "No dejes botín en el maletero: cualquier ganzúa lo abre."
       ]
     },
-    "sources": "Fuentes: botín de robrundatabase.com y robbyrun.com; zona y tiempo de robbyrun.com y robrunwiki.net. Solo se publican las cifras en las que coinciden al menos dos."
+    "sources": "Fuentes: botín de robrundatabase.com y robbyrun.com; zona y tiempo de robbyrun.com y robrunwiki.net. Solo se publican las cifras en las que coinciden al menos dos.",
+    "district": "Zona",
+    "allDistricts": "Todas",
+    "level": "Nivel {step}",
+    "lootLevel": "Botín: nivel {level} de 5",
+    "noGearNeeded": "Sin herramientas"
   },
   "Players": {
     "title": "Jugadores",
