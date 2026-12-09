@@ -28,11 +28,13 @@ pnpm dev                     # http://localhost:3000 → redirige a /es
 - **Jugadores en vivo y noticias:** Steam Web API (sin clave), cacheadas en el servidor 1 min y 15 min.
 - **Histórico de jugadores:** `pg_cron` en Supabase pide el dato a Steam cada 15 min (`pg_net`) y lo guarda en `player_counts`. La gráfica lee la función `player_count_series`.
 - **Datos del juego:** tablas `weapons` y `heists`. Lectura pública (RLS), escritura solo desde el servidor con la clave secreta. Lo que no se sabe se deja vacío y se muestra como «Pendiente».
+- **Jugadores:** búsqueda por perfil de Steam (`STEAM_API_KEY`), ficha con horas y ranking. Tablas `steam_players` y `steam_playtime_snapshots`; Vercel Cron (`vercel.json`) las actualiza cada día con `CRON_SECRET`.
+- **Servidores:** estado, informes y wipes de [ROB RUN Status](https://robrunstatus.com/data) (CC BY 4.0, hay que citarlos).
 - **Panel `/admin`:** entrada con enlace mágico por email, solo para `ADMIN_EMAIL`. Al guardar se invalida la caché de la web al momento.
 
 ### Variables en Vercel
 
-`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_EMAIL` (y opcionalmente `STEAM_APP_ID`). `SUPABASE_DB_URL` solo hace falta en local.
+`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `STEAM_API_KEY`, `CRON_SECRET`, `ADMIN_EMAIL` (y opcionalmente `STEAM_APP_ID`). `SUPABASE_DB_URL` solo hace falta en local.
 
 ## Estructura
 

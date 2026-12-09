@@ -8,6 +8,8 @@ import { SkeletonBlock } from "@/components/common/skeleton-block";
 import { Link } from "@/i18n/navigation";
 
 const sections = [
+  { key: "players", href: "/players" },
+  { key: "servers", href: "/servers" },
   { key: "weapons", href: "/weapons" },
   { key: "compare", href: "/compare" },
   { key: "heists", href: "/heists" },

@@ -16,7 +16,9 @@
     "heists": "Robos",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
-    "menuTitle": "Menú"
+    "menuTitle": "Menú",
+    "players": "Jugadores",
+    "servers": "Servidores"
   },
   "LocaleSwitcher": {
     "label": "Cambiar idioma",
@@ -43,7 +45,9 @@
     "sectionsTitle": "Secciones",
     "weaponsDescription": "Base de datos de armas con filtros y ficha de cada una.",
     "compareDescription": "Elige 2 o 3 armas y compara sus estadísticas lado a lado.",
-    "heistsDescription": "Lista de robos con botín, riesgo y jugadores recomendados."
+    "heistsDescription": "Lista de robos con botín, riesgo y jugadores recomendados.",
+    "playersDescription": "Busca a cualquier jugador por su perfil de Steam y mira sus horas y su puesto en el ranking.",
+    "serversDescription": "Estado del juego, problemas reportados y próximo wipe de los servidores."
   },
   "LivePlayers": {
     "title": "Jugadores conectados ahora",
@@ -140,6 +144,83 @@
       "high": "Alto",
       "extreme": "Extremo"
     }
+  },
+  "Players": {
+    "title": "Jugadores",
+    "subtitle": "Busca a un jugador por su perfil de Steam y mira cuántas horas lleva en ROB RUN y su puesto en el ranking.",
+    "searchLabel": "Perfil de Steam",
+    "searchPlaceholder": "Nombre de la URL, enlace del perfil o SteamID64",
+    "searchHint": "Ejemplos: gaben · steamcommunity.com/id/gaben · steamcommunity.com/profiles/76561197960287930",
+    "search": "Buscar",
+    "searching": "Buscando…",
+    "whyNoName": "Steam no permite buscar por el nombre visible (hay miles repetidos). Usa el nombre de la URL de tu perfil o pega el enlace.",
+    "errors": {
+      "empty": "Escribe un nombre o pega el enlace de un perfil.",
+      "not_found": "No hemos encontrado ese perfil de Steam. Revisa el nombre de la URL o pega el enlace completo.",
+      "private": "Ese perfil o sus detalles de juego son privados, así que Steam no muestra sus horas. Para aparecer: Steam → Editar perfil → Privacidad → «Detalles de juego: Público».",
+      "no_key": "La búsqueda de jugadores aún no está configurada en el servidor (falta STEAM_API_KEY).",
+      "steam_error": "Steam no responde ahora mismo. Inténtalo de nuevo en un momento."
+    },
+    "rankingTitle": "Ranking: más horas jugadas",
+    "rankingHint": "Solo incluye jugadores que alguien ha buscado en la web y que tienen el perfil público. Se actualiza cada día.",
+    "rankingEmpty": "Todavía no hay nadie en el ranking. ¡Busca tu perfil y sé el primero!",
+    "rank": "Puesto",
+    "player": "Jugador",
+    "hours": "Horas",
+    "last2Weeks": "Últimas 2 semanas",
+    "hoursValue": "{hours, number, ::.#} h",
+    "rankValue": "#{rank}",
+    "page": "Página {page} de {pages}",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "back": "Volver a jugadores",
+    "totalHours": "Horas totales en ROB RUN",
+    "rankInRanking": "Puesto en el ranking",
+    "accountCreated": "Cuenta de Steam creada",
+    "trackedSince": "En la web desde",
+    "lastUpdate": "Última actualización",
+    "notPlayed": "Este jugador todavía no ha jugado a ROB RUN.",
+    "chartTitle": "Evolución de sus horas",
+    "chartEmpty": "La gráfica aparecerá cuando tengamos datos de más de un día. Se guarda una captura diaria.",
+    "chartTable": "Ver datos en tabla",
+    "date": "Fecha",
+    "viewOnSteam": "Ver perfil en Steam",
+    "notFound": "Este jugador no está en la web o su perfil es privado. Búscalo para añadirlo.",
+    "privacyTitle": "Privacidad",
+    "privacy": "Solo mostramos datos públicos de Steam. Para salir del ranking, pon tus detalles de juego en privado: desaparecerás en la siguiente actualización diaria.",
+    "source": "Datos: Steam Web API. Las horas solo existen desde que Steam las cuenta; no hay estadísticas de partida (robos, dinero…) porque el juego no las publica."
+  },
+  "Servers": {
+    "title": "Servidores",
+    "subtitle": "Estado de ROB RUN, problemas reportados por los jugadores y próximo wipe de los servidores.",
+    "status": "Estado",
+    "states": {
+      "ok": "En línea",
+      "warn": "Con problemas",
+      "down": "Caído",
+      "unknown": "Desconocido"
+    },
+    "since": "Desde {date}",
+    "playersNow": "Jugadores ahora",
+    "peak24h": "Pico 24 h",
+    "peakAll": "Récord histórico",
+    "peakAllDate": "el {date}",
+    "nextWipe": "Próximo wipe",
+    "regions": {
+      "eu": "Europa (EU)",
+      "us": "Estados Unidos (US)"
+    },
+    "countdown": "en {time}",
+    "wipeNow": "ahora mismo",
+    "estimated": "Estimado",
+    "reports": "Problemas reportados",
+    "reportsLast15": "{count, plural, =0 {Ningún informe} one {# informe} other {# informes}} en los últimos 15 min",
+    "topReport": "Más reportado: {reason}",
+    "recentWipes": "Wipes recientes",
+    "launch": "Lanzamiento",
+    "stale": "Los datos pueden estar desactualizados.",
+    "credit": "Datos de <source>ROB RUN Status</source> (licencia CC BY 4.0). Estado deducido de señales públicas: Kefir no publica el estado de sus servidores.",
+    "noServerPopulation": "La población de cada servidor no es pública; solo la tienen herramientas con acceso privado."
   },
   "Admin": {
     "title": "Administración",

@@ -10,6 +10,8 @@ export type NavItem = { key: NavKey; href: string };
 // Secciones del menú principal. El texto vive en messages/*.json (Nav.*).
 export const mainNav: NavItem[] = [
   { key: "home", href: "/" },
+  { key: "players", href: "/players" },
+  { key: "servers", href: "/servers" },
   { key: "weapons", href: "/weapons" },
   { key: "compare", href: "/compare" },
   { key: "heists", href: "/heists" },
