@@ -29,41 +29,50 @@
     "disclaimer": "Unofficial fan site. Not affiliated with or endorsed by Kefir. Rob Run and its content belong to their respective owners.",
     "copyright": "© RobRun Hub · Made by the community"
   },
+  "Guide": {
+    "title": "Quick guide",
+    "beginner": "If you're new",
+    "veteran": "If you're experienced"
+  },
   "Common": {
     "pending": "Pending",
     "pendingHint": "Not confirmed yet",
+    "approx": "Approx.",
+    "approxHint": "Only one source gives this: it may not be exact",
     "loadError": "Couldn't load the data. Please try again in a moment.",
     "verified": "Verified",
-    "unverified": "Pending verification",
+    "unverified": "Unverified",
     "source": "Source",
-    "openSteam": "View on Steam"
+    "openSteam": "View on Steam",
+    "moreInfo": "More info",
+    "gameVersion": "Data from version {version}. It may change with patches."
   },
   "Home": {
     "eyebrow": "Community hub",
     "title": "Everything you need for your next score",
-    "subtitle": "Live player counts, weapons, heists and tools for the Rob Run community.",
+    "subtitle": "Live players, weapons, heists and servers for ROB RUN.",
     "sectionsTitle": "Sections",
-    "weaponsDescription": "Weapon database with filters and a detail page for each one.",
-    "compareDescription": "Pick 2 or 3 weapons and compare their stats side by side.",
-    "heistsDescription": "Heist list with loot, risk and recommended player count.",
-    "playersDescription": "Look up any player by their Steam profile and see their hours and ranking.",
-    "serversDescription": "Game status, reported problems and the next server wipe."
+    "weaponsDescription": "All 17 weapons with damage, range and cost.",
+    "compareDescription": "Put 2 or 3 weapons head to head.",
+    "heistsDescription": "28 heists: loot, time and gear needed.",
+    "playersDescription": "Hours played and ranking for any Steam profile.",
+    "serversDescription": "Game status and the next wipe."
   },
   "LivePlayers": {
     "title": "Players online now",
-    "hint": "Steam data · updates every minute",
+    "hint": "Steam data",
     "unavailable": "Steam isn't responding right now."
   },
   "PlayerChart": {
-    "title": "Players online over time",
+    "title": "Players over time",
     "rangeLabel": "Period",
     "range24h": "24 h",
     "range7d": "7 days",
     "range30d": "30 days",
     "average": "Average",
     "peak": "Peak",
-    "peakInRange": "Peak in period",
-    "empty": "Not enough data yet. The history is saved every 15 minutes, so the chart will fill up on its own.",
+    "peakInRange": "Peak",
+    "empty": "Not enough data yet. One point is saved every 15 minutes.",
     "showTable": "Show data as a table",
     "time": "Date"
   },
@@ -74,80 +83,151 @@
   },
   "Weapons": {
     "title": "Weapons",
-    "subtitle": "Every Rob Run weapon with its stats. Unconfirmed data shows as “Pending”.",
+    "subtitle": "All 17 weapons in the game. Tap one to see everything about it.",
     "search": "Search weapons",
-    "category": "Category",
+    "category": "Type",
     "allCategories": "All",
     "sortBy": "Sort by",
     "sortName": "Name",
     "count": "{count, plural, =0 {No weapons} one {# weapon} other {# weapons}}",
-    "empty": "There are no weapons in the database yet. They'll be added as the data gets confirmed.",
-    "noResults": "No weapons match the filters.",
+    "empty": "There are no weapons in the database yet.",
+    "noResults": "No weapons match your search.",
     "compare": "Compare",
-    "back": "Back to weapons",
-    "notFound": "This weapon doesn't exist or has been removed.",
+    "back": "Weapons",
     "stats": "Stats",
+    "beginnerPick": "Starter pick",
+    "lootOnly": "Loot only",
+    "versions": "Versions",
+    "version": "Version",
+    "tier": "District tier",
+    "tierValue": "{tier, select, 0 {None} other {{tier}}}",
+    "howToGet": "How to get it",
+    "howLoot": "Can't be bought or researched: it only drops as loot.",
+    "howResearch": "Research it once, then buy copies on the black market.",
+    "buyPrice": "Price per copy",
+    "mkNote": "Mk2 has the same stats as Mk1. Mk3 only improves magazine and range.",
     "categories": {
       "pistol": "Pistol",
       "smg": "SMG",
       "rifle": "Rifle",
       "shotgun": "Shotgun",
       "sniper": "Sniper",
-      "heavy": "Heavy",
+      "heavy": "Machine gun",
       "melee": "Melee",
       "throwable": "Throwable",
       "other": "Other"
     },
     "statLabels": {
+      "dps": "DPS",
       "damage": "Damage",
-      "fire_rate": "Fire rate",
-      "magazine_size": "Magazine",
-      "reload_time": "Reload",
-      "range": "Range",
-      "price": "Price"
+      "headshot_damage": "Headshot",
+      "rpm": "Fire rate",
+      "magazine": "Magazine",
+      "range_m": "Range",
+      "research_cost": "Research"
     },
     "units": {
+      "dps": "{value}",
       "damage": "{value}",
-      "fire_rate": "{value} rpm",
-      "magazine_size": "{value} rounds",
-      "reload_time": "{value} s",
-      "range": "{value} m",
-      "price": "{value}"
-    }
+      "headshot_damage": "{value}",
+      "rpm": "{value}/min",
+      "magazine": "{value}",
+      "range_m": "{value} m",
+      "research_cost": "${value}"
+    },
+    "pellets": "{damage} × {pellets}",
+    "free": "Free",
+    "glossary": {
+      "dps": "DPS: theoretical damage per second firing non-stop (no reloads).",
+      "damage": "Damage: one body hit. Headshots deal ×1.5.",
+      "pellets": "Shotguns: “9 × 8” means 8 pellets of 9 damage per shot.",
+      "range": "Range: the distance up to which the weapon deals full damage.",
+      "tier": "District tier: the level your plot's district needs."
+    },
+    "tips": {
+      "beginner": [
+        "Start with the DP-9: it costs $300 and needs no research.",
+        "Your first rifle: the KL-545. It's cheap and leads to the RC 5.56.",
+        "Dying as a criminal loses your gun: only carry what you can replace.",
+        "Aim for the head: it deals 50% more damage with every weapon."
+      ],
+      "veteran": [
+        "Don't research Mk2 for more damage: it's the same as Mk1. Mk3 only adds magazine and range.",
+        "SR Reaper and AP Scalar are among the best for DPS; the DRM-14 rules long range.",
+        "Shotguns only work under 10 m: beyond that, switch weapons.",
+        "PDW90 and LM 249 can't be bought: keep them if they drop."
+      ]
+    },
+    "sources": "Sources: <wiki>ROB RUN Wiki</wiki> (game data), cross-checked with robrunplay.com and robrunwiki.run. Prices marked “Approx.” come from a single source."
   },
   "Compare": {
-    "title": "Weapon comparison",
-    "subtitle": "Pick 2 or 3 weapons and compare their stats side by side.",
+    "title": "Compare",
+    "subtitle": "Pick 2 or 3 weapons and see which wins each stat.",
     "slot": "Weapon {number}",
     "choose": "Choose a weapon",
     "none": "None",
-    "needTwo": "Pick at least two weapons to compare them.",
+    "needTwo": "Pick at least two weapons.",
     "best": "Best",
     "stat": "Stat",
-    "noWeapons": "There are no weapons in the database to compare yet."
+    "noWeapons": "There are no weapons to compare yet."
   },
   "Heists": {
     "title": "Heists",
-    "subtitle": "Loot, risk and recommended players for each heist. Unconfirmed data shows as “Pending”.",
-    "name": "Heist",
-    "loot": "Loot",
-    "risk": "Risk",
-    "players": "Players",
-    "recommended": "Recommended",
-    "duration": "Duration",
-    "durationValue": "{minutes} min",
-    "playersRange": "{min}–{max}",
-    "empty": "There are no heists in the database yet. They'll be added as the data gets confirmed.",
-    "risks": {
-      "low": "Low",
-      "medium": "Medium",
-      "high": "High",
-      "extreme": "Extreme"
-    }
+    "subtitle": "28 targets, from the corner store to the bank. Start at the top.",
+    "loot": "Guaranteed loot",
+    "time": "Time",
+    "gear": "Gear",
+    "noGear": "None",
+    "plusDrill": "+ drill",
+    "disputed": "Disputed",
+    "count": "{count, plural, one {# heist} other {# heists}}",
+    "empty": "There are no heists in the database yet.",
+    "tiers": {
+      "none": "Getting started",
+      "mini_drill": "Mid level",
+      "drill": "Big scores"
+    },
+    "tierHints": {
+      "none": "No tools needed. Quick and safe for your first robberies.",
+      "mini_drill": "You need a mini drill (and sometimes keys).",
+      "drill": "You need a drill. More loot, more prep."
+    },
+    "gearLabels": {
+      "id_card": "ID card",
+      "drill": "Drill",
+      "mini_drill": "Mini drill",
+      "keycard": "Keycard",
+      "room_key": "Room key",
+      "safe_key": "Safe key",
+      "glass_cutter": "Glass cutter",
+      "jammer": "Jammer"
+    },
+    "glossary": {
+      "loot": "Guaranteed loot: what's always there, at the fence's base price. Safes and random extras are on top.",
+      "time": "Time: how long it takes to open everything, not counting the drill.",
+      "keys": "Room and safe keys drop as loot; you don't need to buy them."
+    },
+    "tips": {
+      "beginner": [
+        "Start with the jewelry stores: no tools needed and they're emptied in seconds.",
+        "Scout without your mask and put it on only when you're ready to rob.",
+        "Inside: disable the alarm, control the staff and shoot the cameras.",
+        "Open a bank account before you need a bribe.",
+        "If you're caught, surrendering costs your bag but you keep your gear."
+      ],
+      "veteran": [
+        "Chain heists in the same visit: notoriety goes up and the fence pays more.",
+        "Sell to the fence with a full bag and high notoriety.",
+        "Safes and containers aren't in the guaranteed loot: they're extra.",
+        "Do the maths before the bank or police station: the gear is expensive.",
+        "Never leave loot in your trunk: any lockpick opens it."
+      ]
+    },
+    "sources": "Sources: loot from robrundatabase.com and robbyrun.com; district and time from robbyrun.com and robrunwiki.net. Only figures at least two of them agree on are published."
   },
   "Players": {
     "title": "Players",
-    "subtitle": "Look up a player by their Steam profile to see how many hours they have in ROB RUN and their ranking.",
+    "subtitle": "Look up a Steam profile to see their ROB RUN hours and ranking.",
     "searchLabel": "Steam profile",
     "searchPlaceholder": "Custom URL name, profile link or SteamID64",
     "searchHint": "Examples: gaben · steamcommunity.com/id/gaben · steamcommunity.com/profiles/76561197960287930",
@@ -162,7 +242,7 @@
       "steam_error": "Steam isn't responding right now. Please try again in a moment."
     },
     "rankingTitle": "Ranking: most hours played",
-    "rankingHint": "Only includes players someone has looked up on the site who have a public profile. Updated daily.",
+    "rankingHint": "Players looked up on the site with a public profile. Updated daily.",
     "rankingEmpty": "Nobody is in the ranking yet. Look up your profile and be the first!",
     "rank": "Rank",
     "player": "Player",
@@ -192,7 +272,7 @@
   },
   "Servers": {
     "title": "Servers",
-    "subtitle": "ROB RUN status, problems reported by players and the next server wipe.",
+    "subtitle": "Game status, reported problems and the next wipe.",
     "status": "Status",
     "states": {
       "ok": "Online",
@@ -261,15 +341,21 @@
       "source_url": "Data source (URL)",
       "status": "Status",
       "category": "Category",
-      "loot_min": "Minimum loot",
-      "loot_max": "Maximum loot",
-      "risk": "Risk",
-      "players_min": "Minimum players",
-      "players_max": "Maximum players",
-      "players_recommended": "Recommended players",
-      "duration_minutes": "Duration (minutes)",
-      "unset": "Not set"
-    }
+      "loot_min": "Minimum guaranteed loot",
+      "loot_max": "Maximum guaranteed loot",
+      "unset": "Not set",
+      "pellets": "Pellets per shot",
+      "buy_price": "Price per copy ($)",
+      "buy_price_confirmed": "Price confirmed by 2+ sources",
+      "loot_only": "Loot only",
+      "beginner_pick": "Recommended for beginners",
+      "district": "District",
+      "time_seconds": "Time (seconds)",
+      "gear": "Required gear",
+      "notes_en": "Note (English)",
+      "notes_es": "Note (Spanish)"
+    },
+    "marksNote": "Mk1–Mk3 versions (damage, fire rate, etc.) are loaded from supabase/seed/game_data.json."
   },
   "Placeholder": {
     "title": "Under construction",

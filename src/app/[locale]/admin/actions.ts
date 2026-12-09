@@ -6,11 +6,7 @@ import { redirect } from "@/i18n/navigation";
 import { getAdminEmail, getAdminSession, isAdminConfigured } from "@/lib/auth/admin";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
-import {
-  DATA_STATUSES,
-  RISK_LEVELS,
-  WEAPON_CATEGORIES,
-} from "@/lib/types/game";
+import { DATA_STATUSES, GEAR, WEAPON_CATEGORIES, type Gear } from "@/lib/types/game";
 
 export type FormState =
   | { status: "idle" }
@@ -142,32 +138,30 @@ export async function saveWeapon(_prev: FormState, formData: FormData): Promise<
   return save("weapons", formData, (fd) => ({
     ...common(fd),
     category: oneOf(fd, "category", WEAPON_CATEGORIES),
-    damage: number(fd, "damage"),
-    fire_rate: number(fd, "fire_rate"),
-    magazine_size: number(fd, "magazine_size", { integer: true }),
-    reload_time: number(fd, "reload_time"),
-    range: number(fd, "range"),
-    price: number(fd, "price", { integer: true }),
+    pellets: number(fd, "pellets", { integer: true, min: 1 }) ?? 1,
+    buy_price: number(fd, "buy_price", { integer: true }),
+    buy_price_confirmed: fd.get("buy_price_confirmed") === "on",
+    loot_only: fd.get("loot_only") === "on",
+    beginner_pick: fd.get("beginner_pick") === "on",
   }));
 }
 
 export async function saveHeist(_prev: FormState, formData: FormData): Promise<FormState> {
   return save("heists", formData, (fd) => {
+    const gear = fd.getAll("gear").map(String);
+    if (gear.some((g) => !GEAR.includes(g as Gear))) throw new InvalidField("gear");
     const row = {
       ...common(fd),
+      district: text(fd, "district"),
       loot_min: number(fd, "loot_min", { integer: true }),
       loot_max: number(fd, "loot_max", { integer: true }),
-      risk: oneOf(fd, "risk", RISK_LEVELS),
-      players_min: number(fd, "players_min", { integer: true, min: 1 }),
-      players_max: number(fd, "players_max", { integer: true, min: 1 }),
-      players_recommended: number(fd, "players_recommended", { integer: true, min: 1 }),
-      duration_minutes: number(fd, "duration_minutes", { integer: true }),
+      time_seconds: number(fd, "time_seconds", { integer: true }),
+      gear,
+      notes_en: text(fd, "notes_en"),
+      notes_es: text(fd, "notes_es"),
     };
     if (row.loot_min !== null && row.loot_max !== null && row.loot_min > row.loot_max) {
       throw new InvalidField("loot_max");
-    }
-    if (row.players_min !== null && row.players_max !== null && row.players_min > row.players_max) {
-      throw new InvalidField("players_max");
     }
     return row;
   });

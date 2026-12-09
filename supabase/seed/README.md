@@ -1,10 +1,16 @@
 # Datos semilla
 
-Datos del juego (armas, robos) que se cargan en la base de datos con `supabase/seed/game_data.sql`.
+`game_data.json` contiene las armas (con sus versiones Mk1–Mk3) y los robos de ROB RUN.
 
-Reglas:
-- Solo datos confirmados, con `source_url` indicando de dónde salen.
-- Si un dato no se conoce, se deja en `NULL` y la fila queda con `status = 'pendiente'`.
-- Nunca se inventan números.
+- Solo se incluyen datos en los que coinciden **dos o más fuentes** (ver `_info.sources`).
+- Lo que no se conoce va como `null` y la web lo muestra como **«Pendiente»**. Nunca se inventan números.
+- `buy_price_confirmed: false` = precio de una sola fuente: se muestra como aproximado.
+- Un robo con `notes_*` (cifra en disputa) se carga como `pendiente`.
 
-El panel de administración (`/admin`) edita estos mismos datos en la base de datos.
+Cargar o actualizar en Supabase (necesita `SUPABASE_SERVICE_ROLE_KEY` en `.env.local`):
+
+```bash
+pnpm db:seed
+```
+
+Es idempotente: se puede ejecutar tantas veces como haga falta.

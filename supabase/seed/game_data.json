@@ -1,0 +1,257 @@
+{
+  "_info": {
+    "game_version": "0.7.0 (EA, noviembre 2026)",
+    "rules": "Solo datos en los que coinciden 2+ fuentes. null = pendiente. buy_price_confirmed=false = precio de una sola fuente (aproximado).",
+    "sources": {
+      "weapons": [
+        "ROB RUN Wiki — https://robrunwiki.com/en/data/ (CSV de armas, archivos del juego v0.7.0; licencia: citar 'ROB RUN Wiki' con enlace)",
+        "ROB RUN Wiki — https://robrunwiki.com/en/guides/best-weapons/ (investigación y nivel de distrito)",
+        "https://robrunplay.com/weapons (estadísticas, investigación, precios)",
+        "https://robrunwiki.run/weapons y https://wikily.gg/rob-run/weapons (estadísticas)",
+        "https://gamingpromax.com/rob-run-best-weapons-for-beginners/ (precio DP-9 y KL-545)"
+      ],
+      "heists": [
+        "https://www.robrundatabase.com/blog/best-heists-ranked-by-payout (botín garantizado, equipo)",
+        "https://robbyrun.com/en/guide/getting-started/ (botín, zona, tiempo, equipo)",
+        "https://robrunwiki.net/heist-targets/ (zona, tiempo, equipo; build 26464639)"
+      ]
+    }
+  },
+  "weapons": [
+    {
+      "slug": "dp-9", "name_en": "DP-9", "category": "pistol", "pellets": 1,
+      "buy_price": 300, "buy_price_confirmed": true, "loot_only": false, "beginner_pick": true,
+      "description_es": "La pistola de inicio: barata y sin investigación. Ideal para los primeros robos; si la pierdes, no duele.",
+      "description_en": "The starter pistol: cheap and needs no research. Great for your first robberies; losing it doesn't hurt.",
+      "source_url": "https://robrunwiki.com/items/dp9_m1/",
+      "marks": [
+        { "mark": 1, "damage": 18, "headshot_damage": 27, "rpm": 333, "magazine": 14, "range_m": 20, "research_cost": 0, "district_tier": 0 },
+        { "mark": 2, "damage": 18, "headshot_damage": 27, "rpm": 333, "magazine": 14, "range_m": 20, "research_cost": 25000, "district_tier": 1 }
+      ]
+    },
+    {
+      "slug": "lbr-44", "name_en": "LBR-44", "category": "pistol", "pellets": 1,
+      "buy_price": 20000, "buy_price_confirmed": false, "loot_only": false, "beginner_pick": false,
+      "description_es": "Revólver de mucho daño por bala y cadencia lenta. Premia la puntería.",
+      "description_en": "Revolver with heavy damage per shot and a slow fire rate. Rewards good aim.",
+      "source_url": "https://robrunwiki.com/items/lbr44_m1/",
+      "marks": [
+        { "mark": 1, "damage": 34, "headshot_damage": 51, "rpm": 200, "magazine": 6, "range_m": 35, "research_cost": 100000, "district_tier": 2 },
+        { "mark": 2, "damage": 34, "headshot_damage": 51, "rpm": 200, "magazine": 6, "range_m": 35, "research_cost": 200000, "district_tier": 2 }
+      ]
+    },
+    {
+      "slug": "vulture-50", "name_en": "Vulture 50", "category": "pistol", "pellets": 1,
+      "buy_price": 50000, "buy_price_confirmed": false, "loot_only": false, "beginner_pick": false,
+      "description_es": "La pistola con más daño por disparo del juego. Muy fuerte a la cabeza.",
+      "description_en": "The pistol with the highest damage per shot in the game. Very strong on headshots.",
+      "source_url": "https://robrunwiki.com/items/vulture_m1/",
+      "marks": [
+        { "mark": 1, "damage": 36, "headshot_damage": 54, "rpm": 240, "magazine": 7, "range_m": 40, "research_cost": 300000, "district_tier": 3 },
+        { "mark": 2, "damage": 36, "headshot_damage": 54, "rpm": 240, "magazine": 7, "range_m": 40, "research_cost": 600000, "district_tier": 3 }
+      ]
+    },
+    {
+      "slug": "mc-10", "name_en": "MC-10", "category": "smg", "pellets": 1,
+      "buy_price": 3500, "buy_price_confirmed": false, "loot_only": false, "beginner_pick": false,
+      "description_es": "Subfusil barato para empezar a moverte rápido. Poco daño y poco alcance.",
+      "description_en": "Cheap SMG to get started. Low damage and short range.",
+      "source_url": "https://robrunwiki.com/items/mc10_m1/",
+      "marks": [
+        { "mark": 1, "damage": 12, "headshot_damage": 18, "rpm": 667, "magazine": 20, "range_m": 25, "research_cost": 15000, "district_tier": 0 },
+        { "mark": 2, "damage": 12, "headshot_damage": 18, "rpm": 667, "magazine": 20, "range_m": 25, "research_cost": 30000, "district_tier": 1 },
+        { "mark": 3, "damage": 12, "headshot_damage": 18, "rpm": 667, "magazine": 40, "range_m": 29, "research_cost": 60000, "district_tier": 2 }
+      ]
+    },
+    {
+      "slug": "cb45", "name_en": "CB45", "category": "smg", "pellets": 1,
+      "buy_price": 3780, "buy_price_confirmed": false, "loot_only": false, "beginner_pick": false,
+      "description_es": "Subfusil de cadencia media y buen alcance para su tipo. Paso intermedio barato.",
+      "description_en": "Mid fire-rate SMG with decent range for its class. A cheap step up.",
+      "source_url": "https://robrunwiki.com/items/cb45_m1/",
+      "marks": [
+        { "mark": 1, "damage": 14, "headshot_damage": 21, "rpm": 545, "magazine": 25, "range_m": 34, "research_cost": 15000, "district_tier": 1 },
+        { "mark": 2, "damage": 14, "headshot_damage": 21, "rpm": 545, "magazine": 25, "range_m": 34, "research_cost": 30000, "district_tier": 1 },
+        { "mark": 3, "damage": 14, "headshot_damage": 21, "rpm": 545, "magazine": 40, "range_m": 40, "research_cost": 60000, "district_tier": 2 }
+      ]
+    },
+    {
+      "slug": "jp-7", "name_en": "JP-7", "category": "smg", "pellets": 1,
+      "buy_price": 29000, "buy_price_confirmed": false, "loot_only": false, "beginner_pick": false,
+      "description_es": "Subfusil rápido y equilibrado. Buena opción de media partida para interiores.",
+      "description_en": "Fast, well-rounded SMG. A solid mid-game pick for indoor fights.",
+      "source_url": "https://robrunwiki.com/items/jp7_m1/",
+      "marks": [
+        { "mark": 1, "damage": 15, "headshot_damage": 23, "rpm": 750, "magazine": 25, "range_m": 27, "research_cost": 160000, "district_tier": 2 },
+        { "mark": 2, "damage": 15, "headshot_damage": 23, "rpm": 750, "magazine": 25, "range_m": 27, "research_cost": 320000, "district_tier": 2 },
+        { "mark": 3, "damage": 15, "headshot_damage": 23, "rpm": 750, "magazine": 40, "range_m": 31, "research_cost": 640000, "district_tier": 3 }
+      ]
+    },
+    {
+      "slug": "pdw90", "name_en": "PDW90", "category": "smg", "pellets": 1,
+      "buy_price": null, "buy_price_confirmed": false, "loot_only": true, "beginner_pick": false,
+      "description_es": "No se vende ni se investiga: solo sale como botín. Cargador enorme de 50 balas.",
+      "description_en": "Can't be bought or researched: loot only. Huge 50-round magazine.",
+      "source_url": "https://robrunwiki.com/items/pdw90_m1/",
+      "marks": [
+        { "mark": 1, "damage": 13, "headshot_damage": 20, "rpm": 857, "magazine": 50, "range_m": 31, "research_cost": null, "district_tier": null },
+        { "mark": 2, "damage": 13, "headshot_damage": 20, "rpm": 857, "magazine": 50, "range_m": 31, "research_cost": null, "district_tier": null },
+        { "mark": 3, "damage": 13, "headshot_damage": 20, "rpm": 857, "magazine": 50, "range_m": 35, "research_cost": null, "district_tier": null }
+      ]
+    },
+    {
+      "slug": "ap-scalar", "name_en": "AP Scalar", "category": "smg", "pellets": 1,
+      "buy_price": 115000, "buy_price_confirmed": false, "loot_only": false, "beginner_pick": false,
+      "description_es": "La cadencia más alta del juego y el mayor daño por segundo de las armas de bala. Para jugadores avanzados.",
+      "description_en": "The highest fire rate in the game and the top damage per second among bullet weapons. An endgame pick.",
+      "source_url": "https://robrunwiki.com/items/apscalar_m1/",
+      "marks": [
+        { "mark": 1, "damage": 14, "headshot_damage": 21, "rpm": 1000, "magazine": 25, "range_m": 30, "research_cost": 400000, "district_tier": 3 },
+        { "mark": 2, "damage": 14, "headshot_damage": 21, "rpm": 1000, "magazine": 25, "range_m": 30, "research_cost": 800000, "district_tier": 3 },
+        { "mark": 3, "damage": 14, "headshot_damage": 21, "rpm": 1000, "magazine": 45, "range_m": 34, "research_cost": 1600000, "district_tier": 3 }
+      ]
+    },
+    {
+      "slug": "kl-545", "name_en": "KL-545", "category": "rifle", "pellets": 1,
+      "buy_price": 6000, "buy_price_confirmed": true, "loot_only": false, "beginner_pick": true,
+      "description_es": "El primer fusil recomendado: barato de investigar y con buen alcance. Abre el camino al RC 5.56.",
+      "description_en": "The recommended first rifle: cheap to research with good range. Leads to the RC 5.56.",
+      "source_url": "https://robrunwiki.com/items/kl545_m1/",
+      "marks": [
+        { "mark": 1, "damage": 15, "headshot_damage": 23, "rpm": 600, "magazine": 30, "range_m": 45, "research_cost": 25000, "district_tier": null },
+        { "mark": 2, "damage": 15, "headshot_damage": 23, "rpm": 600, "magazine": 30, "range_m": 45, "research_cost": 50000, "district_tier": 1 },
+        { "mark": 3, "damage": 15, "headshot_damage": 23, "rpm": 600, "magazine": 45, "range_m": 50, "research_cost": 100000, "district_tier": 2 }
+      ]
+    },
+    {
+      "slug": "star-h", "name_en": "STAR-H", "category": "rifle", "pellets": 1,
+      "buy_price": 27500, "buy_price_confirmed": false, "loot_only": false, "beginner_pick": false,
+      "description_es": "Fusil de bala pesada y cadencia moderada. Buen daño a media distancia.",
+      "description_en": "Heavy-hitting rifle with a moderate fire rate. Good damage at mid range.",
+      "source_url": "https://robrunwiki.com/items/starh_m1/",
+      "marks": [
+        { "mark": 1, "damage": 21, "headshot_damage": 32, "rpm": 500, "magazine": 20, "range_m": 50, "research_cost": 100000, "district_tier": 2 },
+        { "mark": 2, "damage": 21, "headshot_damage": 32, "rpm": 500, "magazine": 20, "range_m": 50, "research_cost": 200000, "district_tier": 2 },
+        { "mark": 3, "damage": 21, "headshot_damage": 32, "rpm": 500, "magazine": 40, "range_m": 55, "research_cost": 400000, "district_tier": 3 }
+      ]
+    },
+    {
+      "slug": "rc-556", "name_en": "RC 5.56", "category": "rifle", "pellets": 1,
+      "buy_price": 32000, "buy_price_confirmed": false, "loot_only": false, "beginner_pick": false,
+      "description_es": "Fusil todoterreno con buen alcance. La mejor relación calidad-precio entre los fusiles.",
+      "description_en": "All-round rifle with good range. The best value among rifles.",
+      "source_url": "https://robrunwiki.com/items/rc556_m1/",
+      "marks": [
+        { "mark": 1, "damage": 16, "headshot_damage": 24, "rpm": 667, "magazine": 30, "range_m": 55, "research_cost": 200000, "district_tier": 2 },
+        { "mark": 2, "damage": 16, "headshot_damage": 24, "rpm": 667, "magazine": 30, "range_m": 55, "research_cost": 400000, "district_tier": 2 },
+        { "mark": 3, "damage": 16, "headshot_damage": 24, "rpm": 667, "magazine": 50, "range_m": 60, "research_cost": 800000, "district_tier": 3 }
+      ]
+    },
+    {
+      "slug": "sr-reaper", "name_en": "SR Reaper", "category": "rifle", "pellets": 1,
+      "buy_price": 120000, "buy_price_confirmed": false, "loot_only": false, "beginner_pick": false,
+      "description_es": "Fusil de gama alta: mucho daño por segundo y gran alcance. De las mejores armas del juego.",
+      "description_en": "Top-tier rifle: high damage per second and long range. One of the best guns in the game.",
+      "source_url": "https://robrunwiki.com/items/srreaper_m1/",
+      "marks": [
+        { "mark": 1, "damage": 17, "headshot_damage": 26, "rpm": 750, "magazine": 20, "range_m": 65, "research_cost": 400000, "district_tier": 3 },
+        { "mark": 2, "damage": 17, "headshot_damage": 26, "rpm": 750, "magazine": 20, "range_m": 65, "research_cost": 800000, "district_tier": 3 },
+        { "mark": 3, "damage": 17, "headshot_damage": 26, "rpm": 750, "magazine": 40, "range_m": 70, "research_cost": 1600000, "district_tier": 3 }
+      ]
+    },
+    {
+      "slug": "drm-14", "name_en": "DRM-14", "category": "rifle", "pellets": 1,
+      "buy_price": 103500, "buy_price_confirmed": false, "loot_only": false, "beginner_pick": false,
+      "description_es": "Fusil de tirador: el mayor alcance del juego y mucho daño por bala. Para larga distancia.",
+      "description_en": "Marksman rifle: the longest range in the game and heavy damage per shot. Built for long distance.",
+      "source_url": "https://robrunwiki.com/items/drm14_m1/",
+      "marks": [
+        { "mark": 1, "damage": 34, "headshot_damage": 51, "rpm": 240, "magazine": 10, "range_m": 95, "research_cost": 200000, "district_tier": 3 },
+        { "mark": 2, "damage": 34, "headshot_damage": 51, "rpm": 240, "magazine": 10, "range_m": 95, "research_cost": 400000, "district_tier": 3 },
+        { "mark": 3, "damage": 34, "headshot_damage": 51, "rpm": 240, "magazine": 20, "range_m": 100, "research_cost": 800000, "district_tier": 3 }
+      ]
+    },
+    {
+      "slug": "harris-500", "name_en": "Harris 500", "category": "shotgun", "pellets": 8,
+      "buy_price": 3500, "buy_price_confirmed": false, "loot_only": false, "beginner_pick": false,
+      "description_es": "Escopeta de bombeo barata. Muy fuerte a quemarropa y casi inútil de lejos.",
+      "description_en": "Cheap pump shotgun. Very strong point-blank, almost useless at range.",
+      "source_url": "https://robrunwiki.com/items/harris500_m1/",
+      "marks": [
+        { "mark": 1, "damage": 9, "headshot_damage": 14, "rpm": 120, "magazine": 5, "range_m": 7, "research_cost": 15000, "district_tier": 0 },
+        { "mark": 2, "damage": 9, "headshot_damage": 14, "rpm": 120, "magazine": 5, "range_m": 7, "research_cost": 30000, "district_tier": 1 },
+        { "mark": 3, "damage": 9, "headshot_damage": 14, "rpm": 120, "magazine": 7, "range_m": 9, "research_cost": 60000, "district_tier": 2 }
+      ]
+    },
+    {
+      "slug": "ordr-12", "name_en": "ORDR-12", "category": "shotgun", "pellets": 8,
+      "buy_price": 28000, "buy_price_confirmed": false, "loot_only": false, "beginner_pick": false,
+      "description_es": "Escopeta más rápida que la Harris. Para limpiar habitaciones a corta distancia.",
+      "description_en": "Faster than the Harris. For clearing rooms up close.",
+      "source_url": "https://robrunwiki.com/items/ordr12_m1/",
+      "marks": [
+        { "mark": 1, "damage": 9, "headshot_damage": 14, "rpm": 171, "magazine": 6, "range_m": 7, "research_cost": 160000, "district_tier": 2 },
+        { "mark": 2, "damage": 9, "headshot_damage": 14, "rpm": 171, "magazine": 6, "range_m": 7, "research_cost": 320000, "district_tier": 2 },
+        { "mark": 3, "damage": 9, "headshot_damage": 14, "rpm": 171, "magazine": 8, "range_m": 9, "research_cost": 640000, "district_tier": 3 }
+      ]
+    },
+    {
+      "slug": "tag-12k", "name_en": "TAG-12K", "category": "shotgun", "pellets": 8,
+      "buy_price": 110000, "buy_price_confirmed": false, "loot_only": false, "beginner_pick": false,
+      "description_es": "Escopeta automática: el mayor daño por segundo del juego si aciertas todos los perdigones de cerca.",
+      "description_en": "Auto shotgun: the highest damage per second in the game if every pellet lands up close.",
+      "source_url": "https://robrunwiki.com/items/tag12_m1/",
+      "marks": [
+        { "mark": 1, "damage": 9, "headshot_damage": 14, "rpm": 240, "magazine": 5, "range_m": 8, "research_cost": 400000, "district_tier": 3 },
+        { "mark": 2, "damage": 9, "headshot_damage": 14, "rpm": 240, "magazine": 5, "range_m": 8, "research_cost": 800000, "district_tier": 3 },
+        { "mark": 3, "damage": 9, "headshot_damage": 14, "rpm": 240, "magazine": 8, "range_m": 10, "research_cost": 1600000, "district_tier": 3 }
+      ]
+    },
+    {
+      "slug": "lm-249", "name_en": "LM 249", "category": "heavy", "pellets": 1,
+      "buy_price": null, "buy_price_confirmed": false, "loot_only": true, "beginner_pick": false,
+      "description_es": "Ametralladora ligera con cargador de 200 balas. Solo sale como botín (Mk2).",
+      "description_en": "Light machine gun with a 200-round box. Loot only (Mk2).",
+      "source_url": "https://robrunwiki.com/items/m249_m2/",
+      "marks": [
+        { "mark": 2, "damage": 18, "headshot_damage": 27, "rpm": 706, "magazine": 200, "range_m": 75, "research_cost": null, "district_tier": null }
+      ]
+    }
+  ],
+  "heists": [
+    { "slug": "jewelry-store-east", "name_en": "Jewelry Store: East", "name_es": "Joyería (Este)", "district": "Downtown", "loot_min": 4500, "loot_max": 10800, "time_seconds": 6, "gear": [] },
+    { "slug": "jewelry-store-west", "name_en": "Jewelry Store: West", "name_es": "Joyería (Oeste)", "district": "Sunny Beach", "loot_min": 4500, "loot_max": 10800, "time_seconds": 6, "gear": [] },
+    { "slug": "ocean-breeze-cafe", "name_en": "Ocean Breeze Café", "name_es": "Café Ocean Breeze", "district": "Sunny Beach", "loot_min": 2550, "loot_max": 8700, "time_seconds": 4, "gear": ["safe_key"] },
+    { "slug": "rusty-burgers-cafe", "name_en": "Rusty Burgers Café", "name_es": "Café Rusty Burgers", "district": "Downtown", "loot_min": 2250, "loot_max": 8100, "time_seconds": 7, "gear": ["safe_key"] },
+    { "slug": "convenience-store-downtown-center", "name_en": "Convenience Store · Downtown · Center", "name_es": "Tienda 24 h · Downtown · Centro", "district": "Downtown", "loot_min": 1650, "loot_max": 5100, "time_seconds": 7, "gear": ["safe_key"] },
+    { "slug": "electronics-store-downtown", "name_en": "Electronics Store · Downtown", "name_es": "Tienda de electrónica · Downtown", "district": "Downtown", "loot_min": 1500, "loot_max": 4800, "time_seconds": 6, "gear": [] },
+    { "slug": "electronics-store-sunny-beach", "name_en": "Electronics Store · Sunny Beach", "name_es": "Tienda de electrónica · Sunny Beach", "district": "Sunny Beach", "loot_min": 1500, "loot_max": 4800, "time_seconds": 4, "gear": ["safe_key"] },
+    { "slug": "seasons-hotel", "name_en": "Seasons Hotel", "name_es": "Hotel Seasons", "district": "Sunny Beach", "loot_min": 950, "loot_max": 3700, "time_seconds": 7, "gear": ["safe_key"] },
+    { "slug": "nobles-mansion", "name_en": "Noble's Mansion", "name_es": "Mansión Noble", "district": "Loraine Hills", "loot_min": 530, "loot_max": 980, "time_seconds": 8, "gear": [] },
+    { "slug": "elite-cottage", "name_en": "Elite Cottage", "name_es": "Casa Elite", "district": "Loraine Hills", "loot_min": 460, "loot_max": 760, "time_seconds": 8, "gear": [] },
+    { "slug": "cottage-no-4", "name_en": "Cottage No. 4", "name_es": "Casa n.º 4", "district": "Loraine Hills", "loot_min": 300, "loot_max": 600, "time_seconds": 10, "gear": [] },
+
+    { "slug": "art-gallery", "name_en": "Art Gallery", "name_es": "Galería de arte", "district": "Palmside", "loot_min": 10650, "loot_max": 15900, "time_seconds": 120, "gear": ["keycard", "mini_drill", "glass_cutter"] },
+    { "slug": "cottage-no-5", "name_en": "Cottage No. 5", "name_es": "Casa n.º 5", "district": "Loraine Hills", "loot_min": 8704, "loot_max": 9304, "time_seconds": 74, "gear": ["mini_drill"] },
+    { "slug": "pharmacy-sunny-beach", "name_en": "Pharmacy · Sunny Beach", "name_es": "Farmacia · Sunny Beach", "district": "Sunny Beach", "loot_min": 2100, "loot_max": 6000, "time_seconds": 72, "gear": ["room_key", "safe_key", "mini_drill"] },
+    { "slug": "equipment-store-east", "name_en": "Equipment Store: East", "name_es": "Tienda de equipo (Este)", "district": "Downtown", "loot_min": 1950, "loot_max": 5700, "time_seconds": 128, "gear": ["room_key", "mini_drill"] },
+    { "slug": "equipment-store-west", "name_en": "Equipment Store: West", "name_es": "Tienda de equipo (Oeste)", "district": "Sunny Beach", "loot_min": 1950, "loot_max": 5700, "time_seconds": 128, "gear": ["room_key", "mini_drill"] },
+    { "slug": "convenience-store-sunny-beach", "name_en": "Convenience Store · Sunny Beach", "name_es": "Tienda 24 h · Sunny Beach", "district": "Sunny Beach", "loot_min": 1800, "loot_max": 5400, "time_seconds": 70, "gear": ["room_key", "safe_key", "mini_drill"] },
+    { "slug": "gun-shop-east", "name_en": "Gun Shop: East", "name_es": "Armería (Este)", "district": "Downtown", "loot_min": 1650, "loot_max": 5100, "time_seconds": 129, "gear": ["room_key", "mini_drill"] },
+    { "slug": "gun-shop-west", "name_en": "Gun Shop: West", "name_es": "Armería (Oeste)", "district": "Sunny Beach", "loot_min": 1650, "loot_max": 5100, "time_seconds": 129, "gear": ["room_key", "mini_drill"] },
+    { "slug": "pharmacy-downtown", "name_en": "Pharmacy · Downtown", "name_es": "Farmacia · Downtown", "district": "Downtown", "loot_min": 1500, "loot_max": 3600, "time_seconds": 72, "gear": ["room_key", "safe_key", "mini_drill"] },
+    { "slug": "reef-hotel", "name_en": "Reef Hotel", "name_es": "Hotel Reef", "district": "Sunny Beach", "loot_min": 1050, "loot_max": 3900, "time_seconds": 132, "gear": ["room_key", "safe_key", "mini_drill"] },
+    { "slug": "convenience-store-downtown-north", "name_en": "Convenience Store · Downtown · North", "name_es": "Tienda 24 h · Downtown · Norte", "district": "Downtown", "loot_min": 1200, "loot_max": 3000, "time_seconds": 70, "gear": ["room_key", "safe_key", "mini_drill"] },
+
+    {
+      "slug": "looty-bay-bank", "name_en": "Looty Bay Bank", "name_es": "Banco de Looty Bay", "district": "Downtown", "loot_min": 3626000, "loot_max": 3996000, "time_seconds": 378, "gear": ["id_card", "mini_drill", "drill"],
+      "notes_es": "Cifra en disputa: dos fuentes dan 3,63–4,00 M$ y otra da 424.000 $. Compruébalo en el juego.",
+      "notes_en": "Disputed figure: two sources give $3.63–4.00M and another gives $424,000. Check it in game."
+    },
+    { "slug": "police-station", "name_en": "Police Station", "name_es": "Comisaría", "district": "Palmside", "loot_min": 504942, "loot_max": 595392, "time_seconds": 182, "gear": ["keycard", "id_card", "mini_drill", "drill"] },
+    { "slug": "grand-hotel", "name_en": "Grand Hotel", "name_es": "Grand Hotel", "district": "Sunny Beach", "loot_min": 63556, "loot_max": 118556, "time_seconds": 123, "gear": ["keycard", "mini_drill", "drill", "jammer"] },
+    { "slug": "strip-club", "name_en": "Strip Club", "name_es": "Club nocturno", "district": "Sunny Beach", "loot_min": 62690, "loot_max": 105840, "time_seconds": 131, "gear": ["room_key", "safe_key", "mini_drill", "drill"] },
+    { "slug": "cottage-no-3", "name_en": "Cottage No. 3", "name_es": "Casa n.º 3", "district": "Loraine Hills", "loot_min": 59204, "loot_max": 99504, "time_seconds": 134, "gear": ["mini_drill", "drill"] },
+    { "slug": "gas-station", "name_en": "Gas Station", "name_es": "Gasolinera", "district": "Downtown", "loot_min": 16150, "loot_max": 21100, "time_seconds": 195, "gear": ["room_key", "safe_key", "mini_drill", "drill"] }
+  ]
+}

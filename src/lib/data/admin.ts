@@ -18,7 +18,7 @@ export async function listForAdmin(table: "weapons" | "heists") {
 
 export async function getWeaponById(id: string) {
   if (!UUID.test(id)) return null;
-  const { data, error } = await createAdminClient().from("weapons").select("*").eq("id", id).maybeSingle();
+  const { data, error } = await createAdminClient().from("weapons").select("*, weapon_marks(*)").eq("id", id).maybeSingle();
   if (error) throw error;
   return data as Weapon | null;
 }

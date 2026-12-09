@@ -13,7 +13,7 @@ export async function getWeapons(): Promise<Result<Weapon[]>> {
   try {
     const { data, error } = await createPublicClient()
       .from("weapons")
-      .select("*")
+      .select("*, weapon_marks(*)")
       .order("name_en");
     if (error) throw error;
     cacheLife("hours");
@@ -30,7 +30,7 @@ export async function getWeapon(slug: string): Promise<Result<Weapon | null>> {
   try {
     const { data, error } = await createPublicClient()
       .from("weapons")
-      .select("*")
+      .select("*, weapon_marks(*)")
       .eq("slug", slug)
       .maybeSingle();
     if (error) throw error;

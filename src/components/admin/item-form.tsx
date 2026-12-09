@@ -9,26 +9,12 @@ import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { Link } from "@/i18n/navigation";
-import {
-  DATA_STATUSES,
-  RISK_LEVELS,
-  WEAPON_CATEGORIES,
-  WEAPON_STATS,
-  type Heist,
-  type Weapon,
-} from "@/lib/types/game";
+import { DATA_STATUSES, GEAR, WEAPON_CATEGORIES, type Heist, type Weapon } from "@/lib/types/game";
 import { FormMessage } from "./form-message";
 
 type Props = { kind: "weapon"; item: Weapon | null } | { kind: "heist"; item: Heist | null };
 
-const HEIST_NUMBERS = [
-  "loot_min",
-  "loot_max",
-  "players_min",
-  "players_max",
-  "players_recommended",
-  "duration_minutes",
-] as const;
+const HEIST_NUMBERS = ["loot_min", "loot_max", "time_seconds"] as const;
 
 function Field({ id, label, hint, children }: { id: string; label: string; hint?: string; children: ReactNode }) {
   return (
@@ -37,6 +23,15 @@ function Field({ id, label, hint, children }: { id: string; label: string; hint?
       {children}
       {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
     </div>
+  );
+}
+
+function Check({ name, label, checked }: { name: string; label: string; checked: boolean }) {
+  return (
+    <label className="flex items-center gap-2 text-sm">
+      <input type="checkbox" name={name} defaultChecked={checked} className="size-4 accent-primary" />
+      {label}
+    </label>
   );
 }
 
@@ -56,23 +51,17 @@ export function ItemForm(props: Props) {
     const v = item ? (item as Record<string, unknown>)[key] : null;
     return v === null || v === undefined ? "" : String(v);
   };
+  const labelFor = (field: string) => tf(field as Parameters<typeof tf>[0]);
 
-  function labelFor(field: string): string {
-    if ((WEAPON_STATS as readonly string[]).includes(field)) {
-      return tw(`statLabels.${field as (typeof WEAPON_STATS)[number]}`);
-    }
-    return tf(field as Parameters<typeof tf>[0]);
-  }
-
-  const numberInput = (name: string, integer: boolean) => (
-    <Field id={name} label={labelFor(name)}>
+  const numberInput = (name: string) => (
+    <Field key={name} id={name} label={labelFor(name)}>
       <Input
         id={name}
         name={name}
         type="number"
         min={0}
-        step={integer ? 1 : "any"}
-        inputMode={integer ? "numeric" : "decimal"}
+        step={1}
+        inputMode="numeric"
         defaultValue={value(name)}
         placeholder={tc("pending")}
       />
@@ -93,13 +82,7 @@ export function ItemForm(props: Props) {
           <Input id="name_es" name="name_es" defaultValue={value("name_es")} />
         </Field>
         <Field id="slug" label={tf("slug")} hint={tf("slugHint")}>
-          <Input
-            id="slug"
-            name="slug"
-            required
-            pattern="[a-z0-9]+(-[a-z0-9]+)*"
-            defaultValue={value("slug")}
-          />
+          <Input id="slug" name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" defaultValue={value("slug")} />
         </Field>
         <Field id="status" label={tf("status")}>
           <NativeSelect id="status" name="status" defaultValue={value("status") || "pendiente"}>
@@ -123,34 +106,60 @@ export function ItemForm(props: Props) {
                 ))}
               </NativeSelect>
             </Field>
-            {WEAPON_STATS.map((s) =>
-              numberInput(s, s === "magazine_size" || s === "price"),
-            )}
+            {numberInput("pellets")}
+            {numberInput("buy_price")}
+            <div className="flex flex-col justify-end gap-2">
+              <Check name="buy_price_confirmed" label={tf("buy_price_confirmed")} checked={props.item?.buy_price_confirmed ?? false} />
+              <Check name="loot_only" label={tf("loot_only")} checked={props.item?.loot_only ?? false} />
+              <Check name="beginner_pick" label={tf("beginner_pick")} checked={props.item?.beginner_pick ?? false} />
+            </div>
           </>
         ) : (
           <>
-            <Field id="risk" label={tf("risk")}>
-              <NativeSelect id="risk" name="risk" defaultValue={value("risk")}>
-                <option value="">{tf("unset")}</option>
-                {RISK_LEVELS.map((r) => (
-                  <option key={r} value={r}>
-                    {th(`risks.${r}`)}
-                  </option>
-                ))}
-              </NativeSelect>
+            <Field id="district" label={tf("district")}>
+              <Input id="district" name="district" defaultValue={value("district")} />
             </Field>
-            {HEIST_NUMBERS.map((n) => numberInput(n, true))}
+            {HEIST_NUMBERS.map((n) => numberInput(n))}
+            <fieldset className="flex flex-col gap-2 sm:col-span-2">
+              <legend className="mb-1 text-sm font-medium">{tf("gear")}</legend>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {GEAR.map((g) => (
+                  <label key={g} className="flex items-center gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      name="gear"
+                      value={g}
+                      defaultChecked={props.item?.gear.includes(g) ?? false}
+                      className="size-4 accent-primary"
+                    />
+                    {th(`gearLabels.${g}`)}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
           </>
         )}
       </div>
 
+      {props.kind === "weapon" && <p className="text-xs text-muted-foreground">{t("marksNote")}</p>}
+
       <div className="grid gap-4 sm:grid-cols-2">
         <Field id="description_en" label={tf("description_en")}>
-          <Textarea id="description_en" name="description_en" rows={4} defaultValue={value("description_en")} />
+          <Textarea id="description_en" name="description_en" rows={3} defaultValue={value("description_en")} />
         </Field>
         <Field id="description_es" label={tf("description_es")}>
-          <Textarea id="description_es" name="description_es" rows={4} defaultValue={value("description_es")} />
+          <Textarea id="description_es" name="description_es" rows={3} defaultValue={value("description_es")} />
         </Field>
+        {props.kind === "heist" && (
+          <>
+            <Field id="notes_en" label={tf("notes_en")}>
+              <Textarea id="notes_en" name="notes_en" rows={2} defaultValue={value("notes_en")} />
+            </Field>
+            <Field id="notes_es" label={tf("notes_es")}>
+              <Textarea id="notes_es" name="notes_es" rows={2} defaultValue={value("notes_es")} />
+            </Field>
+          </>
+        )}
         <Field id="image_url" label={tf("image_url")}>
           <Input id="image_url" name="image_url" type="url" defaultValue={value("image_url")} />
         </Field>

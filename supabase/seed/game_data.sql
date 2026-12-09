@@ -1,8 +1,0 @@
--- Datos semilla del juego.
--- De momento no hay datos confirmados de armas ni de robos de ROB RUN:
--- se añadirán aquí (o desde /admin) cuando se conozcan, con su source_url.
---
--- Ejemplo de formato (no ejecutar hasta tener datos reales):
--- insert into public.weapons (slug, name_en, name_es, category, source_url, status)
--- values ('nombre-arma', 'Weapon name', 'Nombre del arma', 'pistol', 'https://…', 'pendiente')
--- on conflict (slug) do nothing;

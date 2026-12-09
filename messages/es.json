@@ -29,41 +29,50 @@
     "disclaimer": "Sitio de fans no oficial. No está afiliado ni respaldado por Kefir. Rob Run y su contenido pertenecen a sus respectivos propietarios.",
     "copyright": "© RobRun Hub · Hecho por la comunidad"
   },
+  "Guide": {
+    "title": "Guía rápida",
+    "beginner": "Si empiezas",
+    "veteran": "Si ya juegas"
+  },
   "Common": {
     "pending": "Pendiente",
     "pendingHint": "Dato aún no confirmado",
+    "approx": "Aprox.",
+    "approxHint": "Solo lo da una fuente: puede no ser exacto",
     "loadError": "No se han podido cargar los datos. Inténtalo de nuevo en un momento.",
     "verified": "Verificado",
-    "unverified": "Pendiente de verificar",
+    "unverified": "Sin verificar",
     "source": "Fuente",
-    "openSteam": "Ver en Steam"
+    "openSteam": "Ver en Steam",
+    "moreInfo": "Más info",
+    "gameVersion": "Datos de la versión {version}. Pueden cambiar con los parches."
   },
   "Home": {
     "eyebrow": "Hub de la comunidad",
     "title": "Todo lo que necesitas para tu próximo golpe",
-    "subtitle": "Jugadores conectados en vivo, armas, robos y herramientas para la comunidad de Rob Run.",
+    "subtitle": "Jugadores en vivo, armas, robos y servidores de ROB RUN.",
     "sectionsTitle": "Secciones",
-    "weaponsDescription": "Base de datos de armas con filtros y ficha de cada una.",
-    "compareDescription": "Elige 2 o 3 armas y compara sus estadísticas lado a lado.",
-    "heistsDescription": "Lista de robos con botín, riesgo y jugadores recomendados.",
-    "playersDescription": "Busca a cualquier jugador por su perfil de Steam y mira sus horas y su puesto en el ranking.",
-    "serversDescription": "Estado del juego, problemas reportados y próximo wipe de los servidores."
+    "weaponsDescription": "Las 17 armas con su daño, alcance y coste.",
+    "compareDescription": "Pon 2 o 3 armas cara a cara.",
+    "heistsDescription": "28 robos: botín, tiempo y equipo necesario.",
+    "playersDescription": "Horas jugadas y ranking de cualquier perfil de Steam.",
+    "serversDescription": "Estado del juego y próximo wipe."
   },
   "LivePlayers": {
     "title": "Jugadores conectados ahora",
-    "hint": "Datos de Steam · se actualiza cada minuto",
+    "hint": "Datos de Steam",
     "unavailable": "Steam no responde ahora mismo."
   },
   "PlayerChart": {
-    "title": "Jugadores conectados en el tiempo",
+    "title": "Jugadores en el tiempo",
     "rangeLabel": "Periodo",
     "range24h": "24 h",
     "range7d": "7 días",
     "range30d": "30 días",
     "average": "Media",
     "peak": "Máximo",
-    "peakInRange": "Pico del periodo",
-    "empty": "Aún no hay suficientes datos. El histórico se guarda cada 15 minutos, así que la gráfica se irá llenando sola.",
+    "peakInRange": "Pico",
+    "empty": "Aún no hay suficientes datos. Se guarda un punto cada 15 minutos.",
     "showTable": "Ver datos en tabla",
     "time": "Fecha"
   },
@@ -74,80 +83,151 @@
   },
   "Weapons": {
     "title": "Armas",
-    "subtitle": "Todas las armas de Rob Run con sus estadísticas. Los datos sin confirmar aparecen como «Pendiente».",
+    "subtitle": "Las 17 armas del juego. Toca una para ver todos sus datos.",
     "search": "Buscar arma",
-    "category": "Categoría",
+    "category": "Tipo",
     "allCategories": "Todas",
     "sortBy": "Ordenar por",
     "sortName": "Nombre",
     "count": "{count, plural, =0 {Ninguna arma} one {# arma} other {# armas}}",
-    "empty": "Todavía no hay armas en la base de datos. Se irán añadiendo a medida que se confirmen los datos.",
-    "noResults": "Ninguna arma coincide con los filtros.",
+    "empty": "Todavía no hay armas en la base de datos.",
+    "noResults": "Ninguna arma coincide con la búsqueda.",
     "compare": "Comparar",
-    "back": "Volver a armas",
-    "notFound": "Esta arma no existe o se ha eliminado.",
+    "back": "Armas",
     "stats": "Estadísticas",
+    "beginnerPick": "Para empezar",
+    "lootOnly": "Solo botín",
+    "versions": "Versiones",
+    "version": "Versión",
+    "tier": "Nivel de distrito",
+    "tierValue": "{tier, select, 0 {Ninguno} other {{tier}}}",
+    "howToGet": "Cómo conseguirla",
+    "howLoot": "No se vende ni se investiga: solo sale como botín.",
+    "howResearch": "Se investiga una vez y después se compra en el mercado negro.",
+    "buyPrice": "Precio por copia",
+    "mkNote": "Mk2 tiene las mismas estadísticas que Mk1. Mk3 solo mejora el cargador y el alcance.",
     "categories": {
       "pistol": "Pistola",
       "smg": "Subfusil",
       "rifle": "Fusil",
       "shotgun": "Escopeta",
       "sniper": "Francotirador",
-      "heavy": "Pesada",
+      "heavy": "Ametralladora",
       "melee": "Cuerpo a cuerpo",
       "throwable": "Arrojadiza",
       "other": "Otra"
     },
     "statLabels": {
+      "dps": "Daño/s",
       "damage": "Daño",
-      "fire_rate": "Cadencia",
-      "magazine_size": "Cargador",
-      "reload_time": "Recarga",
-      "range": "Alcance",
-      "price": "Precio"
+      "headshot_damage": "A la cabeza",
+      "rpm": "Cadencia",
+      "magazine": "Cargador",
+      "range_m": "Alcance",
+      "research_cost": "Investigación"
     },
     "units": {
+      "dps": "{value}",
       "damage": "{value}",
-      "fire_rate": "{value} disp./min",
-      "magazine_size": "{value} balas",
-      "reload_time": "{value} s",
-      "range": "{value} m",
-      "price": "{value}"
-    }
+      "headshot_damage": "{value}",
+      "rpm": "{value}/min",
+      "magazine": "{value}",
+      "range_m": "{value} m",
+      "research_cost": "{value} $"
+    },
+    "pellets": "{damage} × {pellets}",
+    "free": "Gratis",
+    "glossary": {
+      "dps": "Daño/s: daño teórico por segundo disparando sin parar (sin recargas).",
+      "damage": "Daño: un impacto en el cuerpo. A la cabeza hace ×1,5.",
+      "pellets": "Escopetas: «9 × 8» son 8 perdigones de 9 de daño por disparo.",
+      "range": "Alcance: distancia hasta la que el arma hace todo su daño.",
+      "tier": "Nivel de distrito: el nivel que necesita la zona donde está tu parcela."
+    },
+    "tips": {
+      "beginner": [
+        "Empieza con la DP-9: cuesta 300 $ y no hay que investigarla.",
+        "Tu primer fusil: el KL-545. Es barato y abre el camino al RC 5.56.",
+        "Si mueres como criminal pierdes el arma: lleva solo lo que puedas reponer.",
+        "Apunta a la cabeza: hace un 50 % más de daño con cualquier arma."
+      ],
+      "veteran": [
+        "No investigues Mk2 esperando más daño: es igual que Mk1. Mk3 solo da cargador y alcance.",
+        "SR Reaper y AP Scalar son de lo mejor en daño por segundo; el DRM-14 manda a larga distancia.",
+        "Las escopetas solo rinden a menos de 10 m: fuera de ahí, cambia de arma.",
+        "PDW90 y LM 249 no se pueden comprar: guárdalas si te salen de botín."
+      ]
+    },
+    "sources": "Fuentes: <wiki>ROB RUN Wiki</wiki> (datos del juego), cruzados con robrunplay.com y robrunwiki.run. Los precios marcados «Aprox.» vienen de una sola fuente."
   },
   "Compare": {
-    "title": "Comparador de armas",
-    "subtitle": "Elige 2 o 3 armas y compara sus estadísticas lado a lado.",
+    "title": "Comparador",
+    "subtitle": "Elige 2 o 3 armas y mira cuál gana en cada estadística.",
     "slot": "Arma {number}",
     "choose": "Elige un arma",
     "none": "Ninguna",
-    "needTwo": "Elige al menos dos armas para compararlas.",
+    "needTwo": "Elige al menos dos armas.",
     "best": "Mejor",
     "stat": "Estadística",
-    "noWeapons": "Aún no hay armas en la base de datos para comparar."
+    "noWeapons": "Aún no hay armas para comparar."
   },
   "Heists": {
     "title": "Robos",
-    "subtitle": "Botín, riesgo y jugadores recomendados de cada robo. Los datos sin confirmar aparecen como «Pendiente».",
-    "name": "Robo",
-    "loot": "Botín",
-    "risk": "Riesgo",
-    "players": "Jugadores",
-    "recommended": "Recomendados",
-    "duration": "Duración",
-    "durationValue": "{minutes} min",
-    "playersRange": "{min}–{max}",
-    "empty": "Todavía no hay robos en la base de datos. Se irán añadiendo a medida que se confirmen los datos.",
-    "risks": {
-      "low": "Bajo",
-      "medium": "Medio",
-      "high": "Alto",
-      "extreme": "Extremo"
-    }
+    "subtitle": "28 objetivos, de la tienda de la esquina al banco. Empieza por arriba.",
+    "loot": "Botín garantizado",
+    "time": "Tiempo",
+    "gear": "Equipo",
+    "noGear": "Nada",
+    "plusDrill": "+ taladro",
+    "disputed": "En disputa",
+    "count": "{count, plural, one {# robo} other {# robos}}",
+    "empty": "Todavía no hay robos en la base de datos.",
+    "tiers": {
+      "none": "Para empezar",
+      "mini_drill": "Nivel medio",
+      "drill": "Golpes grandes"
+    },
+    "tierHints": {
+      "none": "Sin herramientas. Rápidos y seguros para tus primeros robos.",
+      "mini_drill": "Necesitas un mini taladro (y a veces llaves).",
+      "drill": "Necesitas taladro. Más botín, más preparación."
+    },
+    "gearLabels": {
+      "id_card": "Tarjeta de identificación",
+      "drill": "Taladro",
+      "mini_drill": "Mini taladro",
+      "keycard": "Tarjeta llave",
+      "room_key": "Llave de habitación",
+      "safe_key": "Llave de caja fuerte",
+      "glass_cutter": "Cortavidrios",
+      "jammer": "Inhibidor"
+    },
+    "glossary": {
+      "loot": "Botín garantizado: lo que hay seguro en el sitio, a precio base del perista. Cajas fuertes y extras aleatorios van aparte.",
+      "time": "Tiempo: lo que se tarda en abrirlo todo, sin contar el taladro.",
+      "keys": "Las llaves de habitación y de caja fuerte salen como botín; no hace falta comprarlas."
+    },
+    "tips": {
+      "beginner": [
+        "Empieza por las joyerías: no necesitan herramientas y se vacían en segundos.",
+        "Explora sin máscara y póntela solo cuando vayas a robar.",
+        "Dentro: desactiva la alarma, controla a los empleados y rompe las cámaras.",
+        "Abre una cuenta en el banco antes de necesitar un soborno.",
+        "Si te pillan, rendirte te quita la bolsa, pero conservas el equipo."
+      ],
+      "veteran": [
+        "Encadena robos en la misma visita: sube la notoriedad y el perista paga más.",
+        "Vende al perista con la bolsa llena y la notoriedad alta.",
+        "Cajas fuertes y contenedores no cuentan en el botín garantizado: son extra.",
+        "Haz cuentas antes del banco o la comisaría: el equipo cuesta caro.",
+        "No dejes botín en el maletero: cualquier ganzúa lo abre."
+      ]
+    },
+    "sources": "Fuentes: botín de robrundatabase.com y robbyrun.com; zona y tiempo de robbyrun.com y robrunwiki.net. Solo se publican las cifras en las que coinciden al menos dos."
   },
   "Players": {
     "title": "Jugadores",
-    "subtitle": "Busca a un jugador por su perfil de Steam y mira cuántas horas lleva en ROB RUN y su puesto en el ranking.",
+    "subtitle": "Busca un perfil de Steam y mira sus horas en ROB RUN y su puesto en el ranking.",
     "searchLabel": "Perfil de Steam",
     "searchPlaceholder": "Nombre de la URL, enlace del perfil o SteamID64",
     "searchHint": "Ejemplos: gaben · steamcommunity.com/id/gaben · steamcommunity.com/profiles/76561197960287930",
@@ -162,7 +242,7 @@
       "steam_error": "Steam no responde ahora mismo. Inténtalo de nuevo en un momento."
     },
     "rankingTitle": "Ranking: más horas jugadas",
-    "rankingHint": "Solo incluye jugadores que alguien ha buscado en la web y que tienen el perfil público. Se actualiza cada día.",
+    "rankingHint": "Jugadores buscados en la web con perfil público. Se actualiza cada día.",
     "rankingEmpty": "Todavía no hay nadie en el ranking. ¡Busca tu perfil y sé el primero!",
     "rank": "Puesto",
     "player": "Jugador",
@@ -192,7 +272,7 @@
   },
   "Servers": {
     "title": "Servidores",
-    "subtitle": "Estado de ROB RUN, problemas reportados por los jugadores y próximo wipe de los servidores.",
+    "subtitle": "Estado del juego, problemas reportados y próximo wipe.",
     "status": "Estado",
     "states": {
       "ok": "En línea",
@@ -261,15 +341,21 @@
       "source_url": "Fuente del dato (URL)",
       "status": "Estado",
       "category": "Categoría",
-      "loot_min": "Botín mínimo",
-      "loot_max": "Botín máximo",
-      "risk": "Riesgo",
-      "players_min": "Jugadores mínimos",
-      "players_max": "Jugadores máximos",
-      "players_recommended": "Jugadores recomendados",
-      "duration_minutes": "Duración (minutos)",
-      "unset": "Sin definir"
-    }
+      "loot_min": "Botín garantizado mínimo",
+      "loot_max": "Botín garantizado máximo",
+      "unset": "Sin definir",
+      "pellets": "Perdigones por disparo",
+      "buy_price": "Precio por copia ($)",
+      "buy_price_confirmed": "Precio confirmado por 2+ fuentes",
+      "loot_only": "Solo se consigue como botín",
+      "beginner_pick": "Recomendada para empezar",
+      "district": "Zona",
+      "time_seconds": "Tiempo (segundos)",
+      "gear": "Equipo necesario",
+      "notes_en": "Nota (inglés)",
+      "notes_es": "Nota (español)"
+    },
+    "marksNote": "Las versiones Mk1–Mk3 (daño, cadencia, etc.) se cargan desde supabase/seed/game_data.json."
   },
   "Placeholder": {
     "title": "En construcción",

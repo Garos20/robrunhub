@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { InfoIcon, SearchIcon } from "lucide-react";
+import { SearchIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { lookupPlayer, type LookupState } from "@/app/[locale]/players/actions";
 import { Button } from "@/components/ui/button";
@@ -49,10 +49,6 @@ export function PlayerSearch() {
           {t(`errors.${state.code}`)}
         </p>
       )}
-      <p className="flex gap-2 text-xs text-muted-foreground">
-        <InfoIcon className="mt-px size-3.5 shrink-0" aria-hidden />
-        {t("whyNoName")}
-      </p>
     </form>
   );
 }

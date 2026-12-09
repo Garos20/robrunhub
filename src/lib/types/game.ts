@@ -1,4 +1,4 @@
-// Tipos de los datos del juego. Reflejan supabase/migrations/*_game_data.sql.
+// Tipos de los datos del juego. Reflejan supabase/migrations/*_game_data*.sql.
 
 export const WEAPON_CATEGORIES = [
   "pistol",
@@ -13,31 +13,18 @@ export const WEAPON_CATEGORIES = [
 ] as const;
 export type WeaponCategory = (typeof WEAPON_CATEGORIES)[number];
 
-export const RISK_LEVELS = ["low", "medium", "high", "extreme"] as const;
-export type RiskLevel = (typeof RISK_LEVELS)[number];
-
 export const DATA_STATUSES = ["pendiente", "verificado"] as const;
 export type DataStatus = (typeof DATA_STATUSES)[number];
 
-// Stats numéricas de un arma que se pueden comparar y ordenar.
-export const WEAPON_STATS = [
-  "damage",
-  "fire_rate",
-  "magazine_size",
-  "reload_time",
-  "range",
-  "price",
-] as const;
-export type WeaponStat = (typeof WEAPON_STATS)[number];
-
-// Para cada stat: ¿un valor más alto es mejor? (reload_time y price: más bajo es mejor)
-export const HIGHER_IS_BETTER: Record<WeaponStat, boolean> = {
-  damage: true,
-  fire_rate: true,
-  magazine_size: true,
-  reload_time: false,
-  range: true,
-  price: false,
+export type WeaponMark = {
+  mark: 1 | 2 | 3;
+  damage: number | null;
+  headshot_damage: number | null;
+  rpm: number | null;
+  magazine: number | null;
+  range_m: number | null;
+  research_cost: number | null;
+  district_tier: number | null;
 };
 
 export type Weapon = {
@@ -46,12 +33,11 @@ export type Weapon = {
   name_en: string;
   name_es: string | null;
   category: WeaponCategory | null;
-  damage: number | null;
-  fire_rate: number | null;
-  magazine_size: number | null;
-  reload_time: number | null;
-  range: number | null;
-  price: number | null;
+  pellets: number;
+  buy_price: number | null;
+  buy_price_confirmed: boolean;
+  loot_only: boolean;
+  beginner_pick: boolean;
   description_en: string | null;
   description_es: string | null;
   image_url: string | null;
@@ -59,20 +45,79 @@ export type Weapon = {
   status: DataStatus;
   created_at: string;
   updated_at: string;
+  weapon_marks: WeaponMark[];
 };
+
+// Estadísticas que se comparan y ordenan (por versión Mk).
+export const MARK_STATS = ["dps", "damage", "headshot_damage", "rpm", "magazine", "range_m", "research_cost"] as const;
+export type MarkStat = (typeof MARK_STATS)[number];
+
+// ¿Un valor más alto es mejor? (investigar más barato es mejor)
+export const HIGHER_IS_BETTER: Record<MarkStat, boolean> = {
+  dps: true,
+  damage: true,
+  headshot_damage: true,
+  rpm: true,
+  magazine: true,
+  range_m: true,
+  research_cost: false,
+};
+
+/** Daño por segundo teórico: daño × perdigones × disparos por segundo (sin recargas). */
+export function dps(weapon: Pick<Weapon, "pellets">, mark: WeaponMark) {
+  if (mark.damage === null || mark.rpm === null) return null;
+  return Math.round((mark.damage * weapon.pellets * mark.rpm) / 60);
+}
+
+export function markStat(weapon: Weapon, mark: WeaponMark, stat: MarkStat): number | null {
+  return stat === "dps" ? dps(weapon, mark) : mark[stat];
+}
+
+/** Valor para comparar y ordenar: en escopetas el daño cuenta por disparo (daño × perdigones). */
+export function comparableStat(weapon: Weapon, mark: WeaponMark, stat: MarkStat): number | null {
+  const value = markStat(weapon, mark, stat);
+  if (value === null) return null;
+  return stat === "damage" || stat === "headshot_damage" ? value * weapon.pellets : value;
+}
+
+/** Versiones ordenadas (Mk1 → Mk3). */
+export function sortedMarks(weapon: Weapon) {
+  return [...weapon.weapon_marks].sort((a, b) => a.mark - b.mark);
+}
+
+/** La primera versión disponible (la que se muestra por defecto). */
+export function baseMark(weapon: Weapon) {
+  return sortedMarks(weapon)[0] ?? null;
+}
+
+export const GEAR = [
+  "id_card",
+  "drill",
+  "mini_drill",
+  "keycard",
+  "room_key",
+  "safe_key",
+  "glass_cutter",
+  "jammer",
+] as const;
+export type Gear = (typeof GEAR)[number];
+
+// Nivel de un robo según el equipo: sin herramientas → mini taladro → taladro.
+export const HEIST_TIERS = ["none", "mini_drill", "drill"] as const;
+export type HeistTier = (typeof HEIST_TIERS)[number];
 
 export type Heist = {
   id: string;
   slug: string;
   name_en: string;
   name_es: string | null;
+  district: string | null;
   loot_min: number | null;
   loot_max: number | null;
-  risk: RiskLevel | null;
-  players_min: number | null;
-  players_max: number | null;
-  players_recommended: number | null;
-  duration_minutes: number | null;
+  time_seconds: number | null;
+  gear: Gear[];
+  notes_en: string | null;
+  notes_es: string | null;
   description_en: string | null;
   description_es: string | null;
   image_url: string | null;
@@ -82,11 +127,16 @@ export type Heist = {
   updated_at: string;
 };
 
+export function heistTier(heist: Pick<Heist, "gear">): HeistTier {
+  if (heist.gear.includes("drill")) return "drill";
+  if (heist.gear.includes("mini_drill") || heist.gear.includes("glass_cutter")) return "mini_drill";
+  return "none";
+}
+
 /** Nombre y descripción en el idioma de la página, con el inglés como respaldo. */
-export function localized<T extends { name_en: string; name_es: string | null; description_en: string | null; description_es: string | null }>(
-  item: T,
-  locale: string,
-) {
+export function localized<
+  T extends { name_en: string; name_es: string | null; description_en: string | null; description_es: string | null },
+>(item: T, locale: string) {
   const es = locale === "es";
   return {
     name: (es && item.name_es) || item.name_en,

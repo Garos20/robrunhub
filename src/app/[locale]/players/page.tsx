@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { MoreInfo } from "@/components/common/more-info";
 import { PageHeader } from "@/components/common/page-header";
 import { SkeletonBlock } from "@/components/common/skeleton-block";
 import { PlayerSearch } from "@/components/players/player-search";
@@ -32,13 +33,11 @@ export default async function PlayersPage({ searchParams }: PageProps<"/[locale]
           <RankingPage searchParams={searchParams} />
         </Suspense>
       </section>
-      <section className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground">
-        <h2 className="font-sans text-sm font-semibold tracking-normal text-foreground normal-case">
-          {t("privacyTitle")}
-        </h2>
-        <p className="mt-1">{t("privacy")}</p>
-        <p className="mt-2 text-xs">{t("source")}</p>
-      </section>
+      <MoreInfo>
+        <p>{t("whyNoName")}</p>
+        <p>{t("privacy")}</p>
+        <p>{t("source")}</p>
+      </MoreInfo>
     </div>
   );
 }
