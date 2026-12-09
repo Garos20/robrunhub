@@ -3,6 +3,9 @@
 Hub de la comunidad de **Rob Run**: jugadores en vivo, armas, robos y herramientas.
 Las instrucciones del proyecto y las fases están en [CLAUDE.md](CLAUDE.md).
 
+- **Web:** https://robrunhub.vercel.app (se despliega sola con cada push a `main`)
+- **Repo:** https://github.com/Garos20/robrunhub
+
 ## Stack
 
 Next.js 16 (App Router, Cache Components) · TypeScript estricto · Tailwind CSS 4 + shadcn/ui (Base UI) · next-intl (es/en) · Supabase · Vercel · pnpm
