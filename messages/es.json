@@ -1,0 +1,49 @@
+{
+  "Metadata": {
+    "title": "RobRun Hub",
+    "titleTemplate": "%s · RobRun Hub",
+    "description": "Hub de la comunidad de Rob Run: jugadores en vivo, armas, robos y herramientas."
+  },
+  "Brand": {
+    "name": "RobRun Hub",
+    "home": "Ir al inicio"
+  },
+  "Nav": {
+    "label": "Navegación principal",
+    "home": "Inicio",
+    "weapons": "Armas",
+    "compare": "Comparador",
+    "heists": "Robos",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "menuTitle": "Menú"
+  },
+  "LocaleSwitcher": {
+    "label": "Cambiar idioma",
+    "es": "Español",
+    "en": "English"
+  },
+  "Footer": {
+    "disclaimer": "Sitio de fans no oficial. No está afiliado ni respaldado por Kefir. Rob Run y su contenido pertenecen a sus respectivos propietarios.",
+    "copyright": "© RobRun Hub · Hecho por la comunidad"
+  },
+  "Home": {
+    "eyebrow": "Hub de la comunidad",
+    "title": "Todo lo que necesitas para tu próximo golpe",
+    "subtitle": "Jugadores conectados en vivo, armas, robos y herramientas para la comunidad de Rob Run.",
+    "sectionsTitle": "Secciones",
+    "comingSoon": "Próximamente",
+    "weaponsDescription": "Base de datos de armas con filtros y ficha de cada una.",
+    "compareDescription": "Elige 2 o 3 armas y compara sus estadísticas lado a lado.",
+    "heistsDescription": "Lista de robos con botín, riesgo y jugadores recomendados."
+  },
+  "Placeholder": {
+    "title": "En construcción",
+    "body": "Esta sección llegará en la próxima fase. Vuelve pronto."
+  },
+  "NotFound": {
+    "title": "Página no encontrada",
+    "body": "Aquí no hay botín. La página que buscas no existe o se ha movido.",
+    "back": "Volver al inicio"
+  }
+}

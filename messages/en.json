@@ -1,0 +1,49 @@
+{
+  "Metadata": {
+    "title": "RobRun Hub",
+    "titleTemplate": "%s · RobRun Hub",
+    "description": "Rob Run community hub: live player counts, weapons, heists and tools."
+  },
+  "Brand": {
+    "name": "RobRun Hub",
+    "home": "Go to home page"
+  },
+  "Nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "weapons": "Weapons",
+    "compare": "Compare",
+    "heists": "Heists",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menuTitle": "Menu"
+  },
+  "LocaleSwitcher": {
+    "label": "Change language",
+    "es": "Español",
+    "en": "English"
+  },
+  "Footer": {
+    "disclaimer": "Unofficial fan site. Not affiliated with or endorsed by Kefir. Rob Run and its content belong to their respective owners.",
+    "copyright": "© RobRun Hub · Made by the community"
+  },
+  "Home": {
+    "eyebrow": "Community hub",
+    "title": "Everything you need for your next score",
+    "subtitle": "Live player counts, weapons, heists and tools for the Rob Run community.",
+    "sectionsTitle": "Sections",
+    "comingSoon": "Coming soon",
+    "weaponsDescription": "Weapon database with filters and a detail page for each one.",
+    "compareDescription": "Pick 2 or 3 weapons and compare their stats side by side.",
+    "heistsDescription": "Heist list with loot, risk and recommended player count."
+  },
+  "Placeholder": {
+    "title": "Under construction",
+    "body": "This section is coming in the next phase. Check back soon."
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "body": "No loot here. The page you're looking for doesn't exist or has moved.",
+    "back": "Back to home"
+  }
+}
