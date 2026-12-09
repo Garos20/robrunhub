@@ -73,7 +73,8 @@
   --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 14%);
   --ring: oklch(0.8 0.15 78 / 60%);
-  --chart-1: oklch(0.8 0.15 78);
+  /* chart-1 validado (dataviz) contra la superficie de tarjeta: L dentro de 0.48–0.70, contraste ≥ 3:1 */
+  --chart-1: oklch(0.695 0.145 72);
   --chart-2: oklch(0.65 0.13 60);
   --chart-3: oklch(0.88 0.1 95);
   --chart-4: oklch(0.55 0.02 60);

@@ -10,27 +10,27 @@ type NavLinksProps = {
   onNavigate?: () => void;
 };
 
-export function NavLinks({
+/** Enlaces del menú. Sin `pathname` (prerender) no marca ninguno como activo. */
+export function NavList({
   orientation = "horizontal",
   onNavigate,
-}: NavLinksProps) {
+  pathname = null,
+}: NavLinksProps & { pathname?: string | null }) {
   const t = useTranslations("Nav");
-  const pathname = usePathname();
 
   return (
     <ul
       className={cn(
         "flex",
-        orientation === "horizontal"
-          ? "items-center gap-1"
-          : "flex-col gap-1",
+        orientation === "horizontal" ? "items-center gap-1" : "flex-col gap-1",
       )}
     >
       {mainNav.map((item) => {
         const active =
-          item.href === "/"
+          pathname !== null &&
+          (item.href === "/"
             ? pathname === "/"
-            : pathname === item.href || pathname.startsWith(`${item.href}/`);
+            : pathname === item.href || pathname.startsWith(`${item.href}/`));
         return (
           <li key={item.key}>
             <Link
@@ -51,4 +51,10 @@ export function NavLinks({
       })}
     </ul>
   );
+}
+
+/** Enlaces con el activo resaltado según la URL (envolver en <Suspense>). */
+export function NavLinks(props: NavLinksProps) {
+  const pathname = usePathname();
+  return <NavList {...props} pathname={pathname} />;
 }

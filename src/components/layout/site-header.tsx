@@ -1,8 +1,9 @@
 import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileNav } from "./mobile-nav";
-import { NavLinks } from "./nav-links";
+import { NavLinks, NavList } from "./nav-links";
 
 export async function SiteHeader() {
   const t = await getTranslations();
@@ -27,7 +28,9 @@ export async function SiteHeader() {
           </span>
         </Link>
         <nav aria-label={t("Nav.label")} className="ml-6 hidden md:block">
-          <NavLinks />
+          <Suspense fallback={<NavList />}>
+            <NavLinks />
+          </Suspense>
         </nav>
         <div className="ml-auto">
           <LocaleSwitcher />

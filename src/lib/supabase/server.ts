@@ -21,7 +21,7 @@ export async function createClient() {
           }
         } catch {
           // Llamado desde un Server Component: no se pueden escribir cookies.
-          // El proxy refrescará la sesión cuando añadamos el login (Fase 3).
+          // El proxy (src/proxy.ts) refresca la sesión en las rutas del panel.
         }
       },
     },

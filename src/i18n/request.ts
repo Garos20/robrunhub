@@ -13,6 +13,8 @@ export default getRequestConfig(async ({ locale }) => {
 
   return {
     locale: resolved,
+    // Fechas del servidor en UTC; las horas locales del usuario se formatean en el cliente.
+    timeZone: "UTC",
     messages: (await import(`../../messages/${resolved}.json`)).default,
   };
 });

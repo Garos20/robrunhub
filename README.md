@@ -20,16 +20,29 @@ pnpm dev                     # http://localhost:3000 → redirige a /es
 
 - `pnpm build`: compilación de producción
 - `pnpm lint`: ESLint
+- `pnpm db:push`: aplica las migraciones de `supabase/migrations` (necesita `SUPABASE_DB_URL` en `.env.local`)
 - `GET /api/health`: comprueba la conexión con Supabase
+
+## Cómo funciona
+
+- **Jugadores en vivo y noticias:** Steam Web API (sin clave), cacheadas en el servidor 1 min y 15 min.
+- **Histórico de jugadores:** `pg_cron` en Supabase pide el dato a Steam cada 15 min (`pg_net`) y lo guarda en `player_counts`. La gráfica lee la función `player_count_series`.
+- **Datos del juego:** tablas `weapons` y `heists`. Lectura pública (RLS), escritura solo desde el servidor con la clave secreta. Lo que no se sabe se deja vacío y se muestra como «Pendiente».
+- **Panel `/admin`:** entrada con enlace mágico por email, solo para `ADMIN_EMAIL`. Al guardar se invalida la caché de la web al momento.
+
+### Variables en Vercel
+
+`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_EMAIL` (y opcionalmente `STEAM_APP_ID`). `SUPABASE_DB_URL` solo hace falta en local.
 
 ## Estructura
 
 ```
 messages/            textos es/en (nunca texto fijo en componentes)
 src/app/[locale]/    páginas por idioma
-src/components/      layout/ (cabecera, pie, menú), ui/ (shadcn)
+src/components/      layout/, home/, weapons/, heists/, admin/, game/, ui/ (shadcn)
 src/i18n/            routing, navegación y config de next-intl
-src/lib/supabase/    clientes de navegador, servidor y admin
-src/proxy.ts         detección de idioma (antes "middleware")
+src/lib/             data/ (consultas con caché), steam.ts, supabase/ (clientes), types/
+src/proxy.ts         idioma + refresco de sesión en /admin (antes "middleware")
+scripts/db-push.mjs  aplica migraciones
 supabase/            migraciones y datos semilla
 ```

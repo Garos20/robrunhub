@@ -7,7 +7,7 @@ No es una wiki: es un hub con estadísticas en vivo, herramientas y contenido de
 - **Framework:** Next.js (App Router) + TypeScript estricto
 - **Estilos:** Tailwind CSS + shadcn/ui. Tema oscuro por defecto, estética "crimen/noche" (negro, gris carbón, acento ámbar/dorado tipo botín)
 - **Base de datos y cuentas:** Supabase (Postgres + Auth con Discord y Steam/Google)
-- **Hosting:** Vercel. Tareas programadas con Vercel Cron
+- **Hosting:** Vercel. Tareas programadas con **Supabase pg_cron** (Vercel Hobby solo permite crons diarios)
 - **Idiomas:** español e inglés desde el día 1 (next-intl). Nunca escribir texto fijo en componentes: todo va en `messages/es.json` y `messages/en.json`
 - **Gráficas:** Recharts
 - **Gestor de paquetes:** pnpm
@@ -46,5 +46,5 @@ Repo, Next.js, Tailwind, shadcn, next-intl, conexión con Supabase, layout (cabe
 - Moderación: reportes y cola de aprobación
 
 ## Pendiente de confirmar
-- AppID de Rob Run en Steam (buscarlo en la URL de la tienda)
+- ~~AppID de Rob Run en Steam~~ → confirmado: **4262460**
 - Nombre final y dominio de la web
