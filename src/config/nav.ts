@@ -13,6 +13,7 @@ export const mainNav: NavItem[] = [
   { key: "players", href: "/players" },
   { key: "servers", href: "/servers" },
   { key: "items", href: "/items" },
+  { key: "map", href: "/map" },
   { key: "weapons", href: "/weapons" },
   { key: "compare", href: "/compare" },
   { key: "heists", href: "/heists" },

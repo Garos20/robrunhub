@@ -9,7 +9,6 @@ import {
   BoxIcon,
   MapPinIcon,
   SearchIcon,
-  XIcon,
   type LucideIcon,
 } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
@@ -19,7 +18,6 @@ import { Input } from "@/components/ui/input";
 import { Link } from "@/i18n/navigation";
 import { compareNullable, normalize } from "@/lib/text";
 import { ITEM_CATEGORIES, itemName, RARITIES, type AuthorityStep, type Item, type ItemCategory, type ItemUses, type Rarity } from "@/lib/types/items";
-import { itemInGroup, type LootGroup, lootGroupName } from "@/lib/types/map";
 import { cn } from "@/lib/utils";
 import { CATEGORY_ICONS, NO_RARITY, RARITY_STYLE } from "./item-style";
 
@@ -32,20 +30,7 @@ const SORTS: { key: Sort; icon: LucideIcon }[] = [
   { key: "name", icon: ArrowDownAZIcon },
 ];
 
-export function ItemsBrowser({
-  items,
-  uses,
-  authority,
-  lootGroup,
-  onClearLoot,
-}: {
-  items: Item[];
-  uses: ItemUses;
-  authority: AuthorityStep[];
-  /** Tipo de botín elegido en el mapa (filtra el catálogo). */
-  lootGroup?: LootGroup | null;
-  onClearLoot?: () => void;
-}) {
+export function ItemsBrowser({ items, uses, authority }: { items: Item[]; uses: ItemUses; authority: AuthorityStep[] }) {
   const t = useTranslations("Items");
   const locale = useLocale();
   const format = useFormatter();
@@ -78,7 +63,7 @@ export function ItemsBrowser({
     return items
       .filter(
         (i) =>
-          (lootGroup ? itemInGroup(i, lootGroup) : category === "all" || i.category === category) &&
+          (category === "all" || i.category === category) &&
           (rarity === "all" || i.rarity === rarity) &&
           (!q || normalize(i.name_en).includes(q) || (i.name_es && normalize(i.name_es).includes(q))),
       )
@@ -87,10 +72,10 @@ export function ItemsBrowser({
           ? itemName(a, locale).localeCompare(itemName(b, locale))
           : compareNullable(a.fence_max, b.fence_max, sort === "price_desc"),
       );
-  }, [items, query, category, rarity, sort, locale, lootGroup]);
+  }, [items, query, category, rarity, sort, locale]);
 
   const reset = () => setShown(PAGE);
-  const showLadder = !lootGroup && category === "tattoos" && authority.length > 0;
+  const showLadder = category === "tattoos" && authority.length > 0;
 
   return (
     <div className="flex flex-col gap-5">
@@ -103,7 +88,7 @@ export function ItemsBrowser({
         >
           {(["all", ...ITEM_CATEGORIES.filter((c) => tiles.has(c))] as const).map((c) => {
             const Icon = c === "all" ? BoxIcon : CATEGORY_ICONS[c];
-            const active = !lootGroup && category === c;
+            const active = category === c;
             const tile = c === "all" ? null : tiles.get(c);
             return (
               <button
@@ -112,7 +97,6 @@ export function ItemsBrowser({
                 aria-pressed={active}
                 onClick={() => {
                   setCategory(c);
-                  onClearLoot?.();
                   reset();
                 }}
                 className={cn(
@@ -143,20 +127,6 @@ export function ItemsBrowser({
           })}
         </div>
       </div>
-
-      {lootGroup && (
-        <p className="flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-muted-foreground">{t("map.filteringBy")}</span>
-          <button
-            type="button"
-            onClick={onClearLoot}
-            className="inline-flex items-center gap-1.5 border border-primary bg-primary/15 px-2.5 py-1 text-primary"
-          >
-            {lootGroupName(lootGroup, locale)}
-            <XIcon className="size-3.5" aria-label={t("map.clear")} />
-          </button>
-        </p>
-      )}
 
       {!showLadder && (
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
@@ -302,7 +272,7 @@ export function ItemsBrowser({
         </ul>
       )}
 
-      {!lootGroup && (category === "keys" || category === "break_in" || category === "tools") && (
+      {(category === "keys" || category === "break_in" || category === "tools") && (
         <KeyLocations items={visible.filter((i) => (uses[i.game_id]?.length ?? 0) > 0)} uses={uses} />
       )}
 

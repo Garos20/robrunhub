@@ -202,17 +202,17 @@ async function ItemDetail({ params }: Pick<Props, "params">) {
         <section aria-labelledby="where-to-find" className="flex flex-col gap-3">
           <div>
             <h2 id="where-to-find" className="font-display text-3xl font-black uppercase">
-              {t("map.whereToFind")} <span className="text-primary">· {where.places.length}</span>
+              {t("where.title")} <span className="text-primary">· {where.places.length}</span>
             </h2>
             <p className="text-sm text-muted-foreground">
-              {t("map.whereToFindHint", { types: where.groups.join(", ") })}
+              {t("where.hint", { types: where.groups.join(", ") })}
             </p>
           </div>
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {where.places.map((p) => (
               <li key={p.slug}>
                 <Link
-                  href={{ pathname: "/items", query: { building: p.slug }, hash: "loot-map-title" }}
+                  href={{ pathname: "/map", query: { place: p.slug } }}
                   className="group flex items-center gap-3 hud-panel p-3 transition-colors hover:border-primary/50"
                 >
                   <MapPinIcon className="size-4 shrink-0 text-primary" aria-hidden />
@@ -220,7 +220,7 @@ async function ItemDetail({ params }: Pick<Props, "params">) {
                     <span className="block truncate text-sm font-semibold group-hover:text-primary">{p.name}</span>
                     {p.district && <span className="block text-xs text-muted-foreground">{p.district}</span>}
                   </span>
-                  <span className="font-mono text-xs text-muted-foreground">{t("map.pointsShort", { count: p.points })}</span>
+                  <span className="font-mono text-xs text-muted-foreground">{t("where.points", { count: p.points })}</span>
                 </Link>
               </li>
             ))}

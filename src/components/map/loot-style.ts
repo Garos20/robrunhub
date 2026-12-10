@@ -1,5 +1,15 @@
 import {
   AmphoraIcon,
+  BackpackIcon,
+  CastleIcon,
+  CoffeeIcon,
+  FuelIcon,
+  HotelIcon,
+  HouseIcon,
+  LandmarkIcon,
+  MartiniIcon,
+  ShoppingBasketIcon,
+  SirenIcon,
   ArchiveIcon,
   BanknoteIcon,
   BombIcon,
@@ -25,6 +35,7 @@ import {
   WineIcon,
   type LucideIcon,
 } from "lucide-react";
+import type { PlaceType } from "@/lib/map-layout";
 
 /** Icono de cada tipo de botín del mapa (clave de loot_groups). */
 const LOOT_ICONS: Record<string, LucideIcon> = {
@@ -54,3 +65,22 @@ const LOOT_ICONS: Record<string, LucideIcon> = {
 };
 
 export const lootIcon = (key: string): LucideIcon => LOOT_ICONS[key] ?? PackageIcon;
+
+/** Icono de cada tipo de edificio del mapa. */
+export const PLACE_ICONS: Record<PlaceType, LucideIcon> = {
+  bank: LandmarkIcon,
+  gasStation: FuelIcon,
+  pharmacy: PillIcon,
+  cafe: CoffeeIcon,
+  equipment: BackpackIcon,
+  electronics: MonitorIcon,
+  convenience: ShoppingBasketIcon,
+  gunShop: CrosshairIcon,
+  jewelry: GemIcon,
+  cottage: HouseIcon,
+  mansion: CastleIcon,
+  gallery: FrameIcon,
+  police: SirenIcon,
+  hotel: HotelIcon,
+  club: MartiniIcon,
+};

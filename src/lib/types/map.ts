@@ -20,13 +20,18 @@ export type MapLoot = {
 
 export type MapBuilding = { slug: string; name_en: string; name_es: string | null; district: string | null };
 
-/** Distritos en el esquema: posición en el tablero (en %), color y tamaño de la rejilla de edificios. */
-export const DISTRICTS = [
-  { key: "Loraine Hills", x: 2, y: 3, w: 40, h: 40, cols: 3, tone: "oklch(0.55 0.09 150)" },
-  { key: "Palmside", x: 46, y: 3, w: 52, h: 34, cols: 2, tone: "oklch(0.6 0.1 200)" },
-  { key: "Sunny Beach", x: 2, y: 48, w: 52, h: 49, cols: 4, tone: "oklch(0.75 0.12 85)" },
-  { key: "Downtown", x: 58, y: 41, w: 40, h: 56, cols: 4, tone: "oklch(0.62 0.15 30)" },
-] as const;
+/** Lo que el mapa necesita de cada robo (= edificio). */
+export type MapPlace = MapBuilding & {
+  loot_min: number | null;
+  loot_max: number | null;
+  time_seconds: number | null;
+  gear: string[];
+  description_en: string | null;
+  description_es: string | null;
+};
+
+/** Lo que el mapa necesita de cada objeto (para las tarjetas del panel). */
+export type MapItem = Pick<Item, "slug" | "game_id" | "category" | "name_en" | "name_es" | "rarity" | "image_url" | "fence_max">;
 
 export const lootGroupName = (g: Pick<LootGroup, "name_en" | "name_es">, locale: string) =>
   locale === "es" ? g.name_es : g.name_en;

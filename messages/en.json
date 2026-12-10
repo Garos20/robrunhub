@@ -22,7 +22,8 @@
     "menuTitle": "Menu",
     "players": "Players",
     "servers": "Servers",
-    "items": "Items"
+    "items": "Items",
+    "map": "Map"
   },
   "LocaleSwitcher": {
     "label": "Change language",
@@ -560,37 +561,10 @@
       "howShort": "Only from the prison Tattoo Artist. Authority is earned by surrendering to the feds at the end of each wipe.",
       "seeLadder": "See the full ladder"
     },
-    "map": {
-      "title": "Loot map",
-      "intro": "What you'll find in each part of Looty Bay. Tap a building or a district, or pick what you're after and we'll show where there's most.",
-      "view": "Map view",
-      "lootTypes": "What are you after?",
-      "districts": {
-        "downtown": "Downtown",
-        "sunnyBeach": "Sunny Beach",
-        "palmside": "Palm Side",
-        "loraineHills": "Loraine Hills"
-      },
-      "buildingLabel": "{name}: {points} loot spots",
-      "street": "On the street: {count}",
-      "schematic": "Site schematic: districts and buildings are not to scale or in their real positions.",
-      "district": "District",
-      "whereTitle": "Where to find it",
-      "wholeMap": "Whole map",
-      "lootTitle": "Looty Bay loot",
-      "points": "{count, plural, one {# loot spot} other {# loot spots}}",
-      "pointsShort": "{count, plural, one {# spot} other {# spots}}",
-      "clear": "Clear selection",
-      "seeHeist": "See the heist",
-      "showItems": "Show {count, plural, one {# item} other {# items}}",
-      "itemsShort": "{count} items",
-      "buildings": "Buildings",
-      "pointsHint": "A loot spot is a place where something can be found: a piece of furniture, a safe, a display… In 3D, the taller the building, the more loot.",
-      "filteringBy": "Items from this loot:",
-      "catalogTitle": "Catalogue",
-      "whereToFind": "Where to find it",
-      "whereToFindHint": "Buildings with this kind of loot ({types}). The number is how many loot spots of that kind each one has.",
-      "source": "Loot map: open data from <wiki>ROB RUN Wiki</wiki> (loot spots by district and building), grouped and translated by RobRun Hub."
+    "where": {
+      "title": "Where to find it",
+      "hint": "Buildings with this kind of loot ({types}). Tap one to see it on the map.",
+      "points": "{count, plural, one {# spot} other {# spots}}"
     }
   },
   "Ticker": {
@@ -602,5 +576,60 @@
     "freshUs": "New US servers",
     "peakAll": "Record",
     "reports": "Reports 15 min"
+  },
+  "Map": {
+    "title": "Map",
+    "subtitle": "Tap a building in Looty Bay and see what loot you can get there.",
+    "lootTypes": "What are you after?",
+    "mapLabel": "Map of Looty Bay. Drag to move, use the wheel or pinch to zoom, and pick a building.",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "reset": "Show whole map",
+    "schematic": "RobRun Hub drawing: approximate positions, not to scale.",
+    "districts": {
+      "downtown": "Downtown",
+      "sunnyBeach": "Sunny Beach",
+      "palmside": "Palm Side",
+      "loraineHills": "Loraine Hills"
+    },
+    "types": {
+      "bank": "Bank",
+      "gasStation": "Gas station",
+      "pharmacy": "Pharmacy",
+      "cafe": "Cafe",
+      "equipment": "Equipment store",
+      "electronics": "Electronics",
+      "convenience": "Convenience store",
+      "gunShop": "Gun shop",
+      "jewelry": "Jewelry store",
+      "cottage": "House",
+      "mansion": "Mansion",
+      "gallery": "Art gallery",
+      "police": "Police station",
+      "hotel": "Hotel",
+      "club": "Club"
+    },
+    "placeLabel": "{name}: {points} loot spots",
+    "points": "{count, plural, one {# loot spot} other {# loot spots}}",
+    "pointsShort": "{count, plural, one {# spot} other {# spots}}",
+    "close": "Close",
+    "loot": "Guaranteed loot",
+    "time": "Time",
+    "duration": "{m, plural, =0 {} other {# min }}{s} s",
+    "gear": "Gear needed",
+    "noGear": "Nothing needed",
+    "pending": "Pending",
+    "money": "${value}",
+    "canFind": "Can be found",
+    "canFindHint": "Loot types in this place and the most valuable items of each. We don't know the odds of each one.",
+    "more": "and {count} more items of this kind",
+    "spots": "To open and search",
+    "seeHeist": "See the heist",
+    "places": "Places",
+    "placesHint": "Every building with loot, by district. The number is its loot spots.",
+    "whereTitle": "Where there's most",
+    "whereHint": "Buildings with this loot, from most to fewest spots. The rest fade out on the map.",
+    "source": "Loot by building: open data from <wiki>ROB RUN Wiki</wiki> (loot spots by district and building), grouped and translated by RobRun Hub.",
+    "drawingNote": "The map is RobRun Hub's own drawing: districts are roughly in their real area and buildings in an approximate position."
   }
 }
