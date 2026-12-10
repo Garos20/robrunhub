@@ -1,15 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { BoxIcon, LayersIcon, LocateFixedIcon, MapIcon, MinusIcon, PlusIcon, XIcon } from "lucide-react";
+import { LocateFixedIcon, MinusIcon, PlusIcon, XIcon } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { DISTRICT_STYLE, type DistrictKey, LAYERS, layerOfClass, layerOfKind } from "@/lib/map-layout";
-import { BUILDINGS, DISTRICT_LABELS, FRAME, HIGHWAY, ISLANDS } from "@/lib/map-geometry";
+import { DISTRICT_STYLE, type DistrictKey, FILTERS, filterOfClass, filterOfKind, layerOfClass } from "@/lib/map-layout";
+import { BUILDINGS, DISTRICT_LABELS, FRAME, HIGHWAY, ISLANDS, ROADS } from "@/lib/map-geometry";
 import { localName, type MapData, type MapHeist, type MapItem, type MapPoint } from "@/lib/types/map";
 import { ClassIcon, KindIcon } from "./loot-style";
 import { MapPanel } from "./map-panel";
-import { MapSidebar } from "./map-sidebar";
+import { MapToolbar } from "./map-toolbar";
 
 export type Selection = { type: "poi" | "point"; id: string } | null;
 
@@ -21,11 +21,24 @@ const MAX_K = 40;
 const FIT_K = 16;
 const C: Vec = { x: FRAME.x + FRAME.w / 2, y: FRAME.y + FRAME.h / 2 };
 const FULL: View = { k: 1, tx: 0, ty: 0 };
-const FULL_3D: View = FULL;
-/** Vista 3D: giro, aplastado vertical y un poco de zoom alrededor del centro. */
-const TILT = { angle: -0.3, squash: 0.58, scale: 1 };
-/** A partir de este zoom se ven los iconos de cada punto de botín. */
-const DETAIL_K = 2.6;
+/** A partir de este zoom se ve el botín de todos los edificios. */
+const DETAIL_K = 3;
+
+/** Colores del dibujo: mapa claro y plano, como un plano de la ciudad. */
+const INK = {
+  water: "oklch(0.74 0.075 205)",
+  waterLine: "oklch(0.8 0.06 205)",
+  sand: "oklch(0.9 0.06 88)",
+  land: "oklch(0.955 0.012 85)",
+  sidewalk: "oklch(0.88 0.006 85)",
+  road: "oklch(0.76 0.004 250)",
+  highway: "oklch(0.68 0.004 250)",
+  building: "oklch(0.86 0.006 250)",
+  buildingLine: "oklch(0.74 0.006 250)",
+  buildingOn: "oklch(0.93 0.06 85)",
+  label: "oklch(0.55 0.01 250 / 0.45)",
+  icon: "oklch(0.25 0.01 250)",
+};
 
 /** Limita el zoom y el desplazamiento para no perder el mapa de vista. */
 const clampView = ({ k, tx, ty }: View): View => {
@@ -38,19 +51,18 @@ const clampView = ({ k, tx, ty }: View): View => {
   return { k: kk, tx: Math.min(maxX, Math.max(minX, tx)), ty: Math.min(maxY, Math.max(minY, ty)) };
 };
 
-/** Matriz de la proyección (2D = identidad, 3D = inclinada) según el avance t de 0 a 1. */
-function tiltMatrix(t: number) {
-  const { angle, squash, scale } = TILT;
-  const c = Math.cos(angle) * scale, s = Math.sin(angle) * scale;
-  const a = [c, -s, squash * s, squash * c];
-  return [1 + (a[0] - 1) * t, a[1] * t, a[2] * t, 1 + (a[3] - 1) * t] as const;
-}
+/** Zoom manteniendo fijo el punto u de la pantalla. */
+const zoomView = (v: View, u: Vec, factor: number): View => {
+  const k = Math.min(MAX_K, Math.max(1, v.k * factor));
+  return clampView({ k, tx: u.x - (k * (u.x - v.tx)) / v.k, ty: u.y - (k * (u.y - v.ty)) / v.k });
+};
 
 const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
 
 /**
- * Mapa interactivo de Looty Bay. Dibujo propio a partir de las posiciones de ROB RUN Wiki (con su permiso):
- * edificios, puntos de botín, zonas de venta y servicios en capas que se encienden y apagan.
+ * Mapa interactivo de Looty Bay: un plano sencillo con los lugares importantes.
+ * Al tocar un edificio se acerca y enseña su botín por dentro.
+ * Dibujo propio a partir de las posiciones de ROB RUN Wiki (con su permiso).
  */
 export function LootyBayMap({ data, items, heists }: { data: MapData; items: MapItem[]; heists: MapHeist[] }) {
   const t = useTranslations("Map");
@@ -60,7 +72,7 @@ export function LootyBayMap({ data, items, heists }: { data: MapData; items: Map
   const poiById = useMemo(() => new Map(data.pois.map((p) => [p.id, p])), [data.pois]);
   const pointById = useMemo(() => new Map(data.points.map((p) => [p.id, p])), [data.points]);
   const poiByHeist = useMemo(
-    () => new Map(data.pois.filter((p) => p.heist_slug).map((p) => [p.heist_slug!, p])),
+    () => new Map(data.pois.filter((p) => p.heist_slug && p.kind !== "fuse_box").map((p) => [p.heist_slug!, p])),
     [data.pois],
   );
   const itemById = useMemo(() => new Map(items.map((i) => [i.game_id, i])), [items]);
@@ -79,13 +91,12 @@ export function LootyBayMap({ data, items, heists }: { data: MapData; items: Map
 
   const [selection, setSelection] = useState<Selection>(initial);
   const [hover, setHover] = useState<Selection>(null);
-  const [layersOn, setLayersOn] = useState(() => new Set(LAYERS.filter((l) => l.on).map((l) => l.key)));
+  const [filtersOn, setFiltersOn] = useState(() => new Set(FILTERS.filter((f) => f.on).map((f) => f.key)));
   const [itemFilter, setItemFilterState] = useState<string | null>(() => {
     const it = params.get("item");
     return it && itemById.has(it) ? it : null;
   });
   const [view, setView] = useState<View>(FULL);
-  const [tilt, setTilt] = useState(0);
   const [upp, setUpp] = useState(FRAME.w / 1000);
   // Zona del dibujo que se ve de verdad (en pantallas estrechas se ve más alto que el marco)
   const [box, setBox] = useState<{ x0: number; y0: number; x1: number; y1: number }>({
@@ -94,33 +105,17 @@ export function LootyBayMap({ data, items, heists }: { data: MapData; items: Map
     x1: FRAME.x + FRAME.w,
     y1: FRAME.y + FRAME.h,
   });
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const is3d = tilt > 0.5;
 
   const svgRef = useRef<SVGSVGElement>(null);
   const pointers = useRef(new Map<number, Vec>());
   const moved = useRef(0);
   const anim = useRef<number | null>(null);
-  const live = useRef({ view, tilt });
+  const live = useRef(view);
   useEffect(() => {
-    live.current = { view, tilt };
-  }, [view, tilt]);
+    live.current = view;
+  }, [view]);
 
-  // ── Proyección: mapa → pantalla (unidades del viewBox) ──
-  const m = useMemo(() => tiltMatrix(tilt), [tilt]);
-  const project = useCallback(
-    (x: number, y: number): Vec => {
-      const dx = x - C.x, dy = y - C.y;
-      return {
-        x: view.k * (C.x + m[0] * dx + m[1] * dy) + view.tx,
-        y: view.k * (C.y + m[2] * dx + m[3] * dy) + view.ty,
-      };
-    },
-    [m, view],
-  );
-  const landTransform = `matrix(${view.k * m[0]} ${view.k * m[2]} ${view.k * m[1]} ${view.k * m[3]} ${
-    view.k * (C.x - m[0] * C.x - m[1] * C.y) + view.tx
-  } ${view.k * (C.y - m[2] * C.x - m[3] * C.y) + view.ty})`;
+  const project = (x: number, y: number): Vec => ({ x: view.k * x + view.tx, y: view.k * y + view.ty });
 
   // Unidades del dibujo por píxel de pantalla (para que los iconos midan siempre lo mismo)
   useEffect(() => {
@@ -148,16 +143,14 @@ export function LootyBayMap({ data, items, heists }: { data: MapData; items: Map
     return { x: p.x, y: p.y };
   }, []);
 
-  // ── Animación suave hacia una vista (y, si se pide, hacia 2D o 3D) ──
-  const animateTo = useCallback((target: View, targetTilt?: number) => {
+  // ── Animación suave hacia una vista ──
+  const animateTo = useCallback((target: View) => {
     if (anim.current) cancelAnimationFrame(anim.current);
-    const from = live.current.view;
-    const fromTilt = live.current.tilt;
+    const from = live.current;
     const start = performance.now();
     const step = (now: number) => {
       const e = easeOut(Math.min(1, (now - start) / 450));
       setView({ k: from.k + (target.k - from.k) * e, tx: from.tx + (target.tx - from.tx) * e, ty: from.ty + (target.ty - from.ty) * e });
-      if (targetTilt !== undefined) setTilt(fromTilt + (targetTilt - fromTilt) * e);
       anim.current = e < 1 ? requestAnimationFrame(step) : null;
     };
     anim.current = requestAnimationFrame(step);
@@ -167,20 +160,8 @@ export function LootyBayMap({ data, items, heists }: { data: MapData; items: Map
     anim.current = null;
   };
 
-  /** Vista con el punto (x, y) del mapa en el centro y zoom k. */
-  const viewOn = useCallback((x: number, y: number, k: number, at: Vec = C): View => {
-    const mm = tiltMatrix(live.current.tilt);
-    const dx = x - C.x, dy = y - C.y;
-    const px = C.x + mm[0] * dx + mm[1] * dy;
-    const py = C.y + mm[2] * dx + mm[3] * dy;
-    return clampView({ k, tx: at.x - k * px, ty: at.y - k * py });
-  }, []);
-
-  /** Zoom manteniendo fijo el punto u de la pantalla. */
-  const zoomView = (v: View, u: Vec, factor: number): View => {
-    const k = Math.min(MAX_K, Math.max(1, v.k * factor));
-    return clampView({ k, tx: u.x - (k * (u.x - v.tx)) / v.k, ty: u.y - (k * (u.y - v.ty)) / v.k });
-  };
+  /** Vista con el punto (x, y) del mapa en el punto «at» de la pantalla y zoom k. */
+  const viewOn = useCallback((x: number, y: number, k: number, at: Vec = C): View => clampView({ k, tx: at.x - k * x, ty: at.y - k * y }), []);
 
   // Rueda: zoom donde está el cursor
   useEffect(() => {
@@ -279,18 +260,16 @@ export function LootyBayMap({ data, items, heists }: { data: MapData; items: Map
 
   const select = (s: Selection, focus = true) => {
     setSelection(s);
-    setSidebarOpen(false);
     if (!s || !focus) return;
     mapToTop();
-    const target = targetFor(s, live.current.view.k);
+    const target = targetFor(s, live.current.k);
     if (target) animateTo(target);
   };
 
   const setItemFilter = (id: string | null) => {
     setItemFilterState(id);
     setSelection(null);
-    setSidebarOpen(false);
-    if (id) animateTo(live.current.tilt > 0.5 ? FULL_3D : FULL);
+    if (id) animateTo(FULL);
   };
 
   // Al llegar con un lugar en la URL, llevar el mapa hasta él
@@ -313,14 +292,16 @@ export function LootyBayMap({ data, items, heists }: { data: MapData; items: Map
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const toggle3d = () => animateTo(is3d ? FULL : FULL_3D, is3d ? 0 : 1);
-  const zoomBy = (f: number) => animateTo(zoomView(live.current.view, C, f));
-  const resetView = () => animateTo(live.current.tilt > 0.5 ? FULL_3D : FULL);
+  const zoomBy = (f: number) => animateTo(zoomView(live.current, C, f));
+  const resetView = () => {
+    setSelection(null);
+    animateTo(FULL);
+  };
 
   // ── Qué se dibuja ──
   // En pantallas estrechas los iconos son algo más pequeños para que no se monten
   const compact = (box.x1 - box.x0) / upp < 640;
-  const px = (n: number) => n * upp * (compact ? 0.8 : 1);
+  const px = (n: number) => n * upp * (compact ? 0.82 : 1);
   const inView = (s: Vec, margin = 40) =>
     s.x > box.x0 - px(margin) && s.x < box.x1 + px(margin) && s.y > box.y0 - px(margin) && s.y < box.y1 + px(margin);
 
@@ -333,29 +314,22 @@ export function LootyBayMap({ data, items, heists }: { data: MapData; items: Map
     [pointsWithItem],
   );
 
-  // Edificios en pantalla, de más lejos a más cerca para pintar bien el volumen en 3D
-  const buildingShapes = BUILDINGS.map((b) => {
-    const corners = [project(b.x, b.y), project(b.x + b.w, b.y), project(b.x + b.w, b.y + b.h), project(b.x, b.y + b.h)];
-    const lift = tilt * (60 + 24 * Math.sqrt(b.points)) * view.k * TILT.scale;
-    return { ...b, corners, lift, cy: project(b.x + b.w / 2, b.y + b.h / 2).y };
-  }).sort((a, b) => a.cy - b.cy);
-  const liftOf = new Map(buildingShapes.map((b) => [b.slug, b.lift]));
-
   const detail = view.k >= DETAIL_K;
+  // Lugares: los de los filtros encendidos; las cajas de fusibles solo dentro del edificio abierto o de cerca
   const visiblePois = data.pois.filter((p) => {
-    const layer = layerOfKind.get(p.kind);
-    return layer && layersOn.has(layer.key);
+    if (p.kind === "fuse_box") return detail || (focusHeist !== null && p.heist_slug === focusHeist);
+    const f = filterOfKind.get(p.kind);
+    return !!f && filtersOn.has(f.key);
   });
-  const visiblePoints: MapPoint[] = is3d
-    ? []
-    : itemFilter
-      ? pointsWithItem
-      : data.points.filter((p) => {
-          const layer = layerOfClass.get(p.cls);
-          return layer && layersOn.has(layer.key);
-        });
+  // Botín: solo dentro del edificio abierto, de cerca o al buscar un objeto (así el mapa queda limpio)
+  const visiblePoints: MapPoint[] = itemFilter
+    ? pointsWithItem
+    : data.points.filter((p) => {
+        const f = filterOfClass.get(p.cls);
+        if (f) return filtersOn.has(f.key);
+        return detail || (focusHeist !== null && p.heist_slug === focusHeist);
+      });
 
-  const poly = (pts: Vec[]) => pts.map((p) => `${p.x},${p.y}`).join(" ");
   const tipTarget =
     hover?.type === "poi" ? poiById.get(hover.id) : hover?.type === "point" ? pointById.get(hover.id) : undefined;
 
@@ -366,23 +340,20 @@ export function LootyBayMap({ data, items, heists }: { data: MapData; items: Map
     onBlur: () => setHover((h) => (h?.id === s.id ? null : h)),
   });
 
+  const hint = itemFilter ? null : focusHeist ? t("hintDetail") : detail ? t("hintDetail") : t("hintZoom");
+
   return (
-    <div className="hud-panel relative grid p-0 [--panel-bg:oklch(0.12_0.004_250)] max-lg:[clip-path:none] lg:grid-cols-[17rem_1fr] lg:overflow-hidden">
-      <MapSidebar
-        open={sidebarOpen}
-        onClose={() => setSidebarOpen(false)}
+    <div className="flex flex-col gap-3">
+      <MapToolbar
         data={data}
         items={items}
-        layersOn={layersOn}
-        setLayersOn={setLayersOn}
-        itemFilter={itemFilter}
+        filtersOn={filtersOn}
+        setFiltersOn={setFiltersOn}
         setItemFilter={setItemFilter}
         onPick={(s) => select(s)}
-        is3d={is3d}
-        onToggle3d={toggle3d}
       />
 
-      <div className="relative h-[68dvh] min-h-[420px] overflow-hidden bg-[oklch(0.17_0.03_240)] lg:h-[min(calc(100dvh-9rem),58rem)]">
+      <div className="relative h-[56dvh] min-h-[360px] overflow-hidden border lg:h-[min(calc(100dvh-13rem),56rem)]" style={{ background: INK.water }}>
         <svg
           ref={svgRef}
           viewBox={`${FRAME.x} ${FRAME.y} ${FRAME.w} ${FRAME.h}`}
@@ -398,92 +369,81 @@ export function LootyBayMap({ data, items, heists }: { data: MapData; items: Map
             if ((e.target as SVGElement).dataset.bg && moved.current < 6) setSelection(null);
           }}
         >
-          <defs>
-            <pattern id="map-water" width="90" height="90" patternUnits="userSpaceOnUse">
-              <path d="M0 45q22-14 45 0t45 0" fill="none" stroke="oklch(1 0 0 / 0.05)" strokeWidth="3" />
-            </pattern>
-            <pattern id="map-streets" width="150" height="150" patternUnits="userSpaceOnUse">
-              <path d="M0 0H150M0 0V150" fill="none" stroke="oklch(1 0 0 / 0.07)" strokeWidth="16" />
-            </pattern>
-          </defs>
-          <rect
-            data-bg="1"
-            x={FRAME.x - FRAME.w}
-            y={FRAME.y - FRAME.h}
-            width={FRAME.w * 3}
-            height={FRAME.h * 3}
-            fill="url(#map-water)"
-          />
+          <rect data-bg="1" x={box.x0 - 10} y={box.y0 - 10} width={box.x1 - box.x0 + 20} height={box.y1 - box.y0 + 20} fill={INK.water} />
 
-          {/* Tierra, calles y autopista (se transforman con el zoom y la vista 3D) */}
-          <g transform={landTransform} pointerEvents="none">
-            <g fill="oklch(0.5 0.07 80)" stroke="oklch(0.5 0.07 80)" strokeWidth="60" strokeLinejoin="round">
+          {/* Plano: costa, playa, calles, autopista y edificios (se escalan con el zoom) */}
+          <g transform={`matrix(${view.k} 0 0 ${view.k} ${view.tx} ${view.ty})`}>
+            <g pointerEvents="none">
               {Object.entries(ISLANDS).map(([k, d]) => (
-                <path key={k} d={d} />
+                <path key={`s${k}`} d={d} fill={INK.sand} stroke={INK.sand} strokeWidth={70} strokeLinejoin="round" />
               ))}
-            </g>
-            <g fill="oklch(0.23 0.005 250)">
               {Object.entries(ISLANDS).map(([k, d]) => (
-                <path key={k} d={d} />
+                <path key={`l${k}`} data-bg="1" d={d} fill={INK.land} />
               ))}
+              <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+                {ROADS.map((d, i) => (
+                  <path key={`w${i}`} d={d} stroke={INK.sidewalk} strokeWidth={52} />
+                ))}
+                {ROADS.map((d, i) => (
+                  <path key={`r${i}`} d={d} stroke={INK.road} strokeWidth={34} />
+                ))}
+              </g>
+              <path d={HIGHWAY} stroke={INK.sidewalk} strokeWidth={84} fill="none" />
+              <path d={HIGHWAY} stroke={INK.highway} strokeWidth={66} fill="none" />
+              <path d={HIGHWAY} stroke="white" strokeOpacity={0.8} strokeWidth={4} strokeDasharray="34 30" fill="none" />
             </g>
-            <g fill="url(#map-streets)">
-              {Object.entries(ISLANDS).map(([k, d]) => (
-                <path key={k} d={d} />
-              ))}
-            </g>
-            <path d={HIGHWAY} stroke="oklch(0.42 0.004 250)" strokeWidth="46" fill="none" />
-            <path d={HIGHWAY} stroke="oklch(0.8 0.14 85 / 0.5)" strokeWidth="3" strokeDasharray="30 26" fill="none" />
+            {BUILDINGS.map((b) => {
+              const poi = poiByHeist.get(b.slug) ?? poiById.get(b.slug);
+              const on = !!poi && selectedPoi?.id === poi.id;
+              const lit = itemFilter ? heistsWithItem.has(b.slug) : focusHeist === b.slug;
+              return (
+                <rect
+                  key={b.slug}
+                  x={b.x}
+                  y={b.y}
+                  width={b.w}
+                  height={b.h}
+                  rx={8}
+                  fill={on || lit ? INK.buildingOn : INK.building}
+                  stroke={on || lit ? "oklch(0.6 0.13 70)" : INK.buildingLine}
+                  strokeWidth={px(on || lit ? 2 : 1) / view.k}
+                  className={poi ? "cursor-pointer" : undefined}
+                  onClick={() => poi && moved.current < 6 && select({ type: "poi", id: poi.id })}
+                />
+              );
+            })}
           </g>
 
-          {/* Edificios: huella en 2D, volumen en 3D (más alto cuanto más botín) */}
-          {buildingShapes.map((b) => {
-            const poi = poiByHeist.get(b.slug) ?? poiById.get(b.slug);
-            const on = !!poi && selectedPoi?.id === poi.id;
-            const lit = itemFilter ? heistsWithItem.has(b.slug) : focusHeist === b.slug;
-            const top = b.corners.map((c) => ({ x: c.x, y: c.y - b.lift }));
-            const base = on || lit ? "oklch(0.55 0.13 75)" : is3d ? "oklch(0.44 0.01 250)" : "oklch(0.36 0.008 250)";
+          {/* Nombres de los distritos, suaves, como en un plano */}
+          {Object.entries(DISTRICT_LABELS).map(([key, pos]) => {
+            const s = project(pos.x, pos.y);
+            const d = DISTRICT_STYLE[key as DistrictKey];
+            if (!d || !inView(s, 200) || view.k > 4) return null;
             return (
-              <g
-                key={b.slug}
-                className={poi ? "cursor-pointer" : undefined}
-                onClick={() => poi && moved.current < 6 && select({ type: "poi", id: poi.id })}
+              <text
+                key={key}
+                x={s.x}
+                y={s.y}
+                textAnchor="middle"
+                fill={INK.label}
+                pointerEvents="none"
+                className="font-heading font-black uppercase italic"
+                style={{ fontSize: px(view.k > 2 ? 18 : 24), letterSpacing: px(2) }}
               >
-                {b.lift > 0.5 &&
-                  b.corners.map((c, i) => {
-                    const n = b.corners[(i + 1) % 4];
-                    return (
-                      <polygon
-                        key={i}
-                        points={poly([c, n, { x: n.x, y: n.y - b.lift }, { x: c.x, y: c.y - b.lift }])}
-                        fill={`color-mix(in oklch, ${base} ${i % 2 ? 55 : 72}%, black)`}
-                      />
-                    );
-                  })}
-                <polygon
-                  points={poly(top)}
-                  fill={base}
-                  fillOpacity={is3d ? 1 : on || lit ? 0.4 : 0.8}
-                  stroke={on ? "var(--primary)" : "oklch(1 0 0 / 0.14)"}
-                  strokeWidth={px(on ? 2 : 1)}
-                />
-              </g>
+                {t(`districts.${d.msg}` as never)}
+              </text>
             );
           })}
 
-          {/* Puntos de botín: puntitos de lejos, iconos de cerca o dentro del edificio elegido */}
+          {/* Botín: un circulito por sitio, con la foto del objeto */}
           {visiblePoints.map((p) => {
             const s = project(p.x, p.y);
             if (!inView(s)) return null;
-            const color = layerOfClass.get(p.cls)?.color ?? "white";
+            const color = layerOfClass.get(p.cls)?.color ?? INK.icon;
             const on = selection?.type === "point" && selection.id === p.id;
-            const near = detail || itemFilter !== null || (focusHeist !== null && p.heist_slug === focusHeist);
-            if (!near) {
-              return <circle key={p.id} cx={s.x} cy={s.y} r={px(2.2)} fill={color} opacity="0.8" pointerEvents="none" />;
-            }
             const first = p.loot.find((l) => l.item && itemById.get(l.item)?.image_url);
             const img = first ? itemById.get(first.item!)!.image_url : null;
-            const r = px(on ? 15 : 11);
+            const r = px(on ? 14 : 10);
             const sel = { type: "point" as const, id: p.id };
             return (
               <g
@@ -503,30 +463,30 @@ export function LootyBayMap({ data, items, heists }: { data: MapData; items: Map
                 {...hoverHandlers(sel)}
               >
                 <circle r={r + px(4)} fill="transparent" />
-                <circle r={r} fill="oklch(0.13 0.004 250)" stroke={on ? "var(--primary)" : color} strokeWidth={px(on ? 2.5 : 1.8)} />
+                <circle r={r} fill="white" stroke={on ? "var(--primary)" : color} strokeWidth={px(on ? 3 : 2)} />
                 {img ? (
                   <image href={img} x={-r * 0.82} y={-r * 0.82} width={r * 1.64} height={r * 1.64} preserveAspectRatio="xMidYMid meet" />
                 ) : (
-                  <ClassIcon cls={p.cls} x={-r * 0.58} y={-r * 0.58} width={r * 1.16} height={r * 1.16} color={color} strokeWidth={2.2} aria-hidden />
+                  <ClassIcon cls={p.cls} x={-r * 0.6} y={-r * 0.6} width={r * 1.2} height={r * 1.2} color={color} strokeWidth={2.4} aria-hidden />
                 )}
               </g>
             );
           })}
 
-          {/* Lugares de interés */}
+          {/* Lugares: iconos oscuros con borde blanco, como en el mapa del juego */}
           {visiblePois.map((p) => {
-            const lift = p.heist_slug ? (liftOf.get(p.heist_slug) ?? 0) : 0;
             const base = project(p.x, p.y);
-            const s = { x: base.x, y: base.y - lift };
+            const inside = focusHeist !== null && p.heist_slug === focusHeist && p.kind !== "fuse_box";
+            // Dentro del edificio abierto, su icono sube un poco para no tapar el botín
+            const s = inside ? { x: base.x, y: base.y - px(26) } : base;
             if (!inView(s)) return null;
-            const layer = layerOfKind.get(p.kind)!;
+            const f = filterOfKind.get(p.kind);
+            const tone = f?.tone ?? INK.icon;
             const on = selectedPoi?.id === p.id;
+            const big = f?.key === "heists";
             const small = p.kind === "car_terminal" || p.kind === "fuse_box";
-            const dim =
-              itemFilter !== null && !(p.heist_slug && heistsWithItem.has(p.heist_slug)) && !p.loot.includes(itemFilter);
-            // Dentro de un edificio abierto, su icono se hace pequeño para no tapar el botín
-            const inside = focusHeist !== null && p.heist_slug === focusHeist && !is3d;
-            const r = px(on && !inside ? 17 : small || inside ? 9 : 14);
+            const size = px(on ? 30 : big ? 26 : small ? 16 : 22);
+            const dim = itemFilter !== null && !(p.heist_slug && heistsWithItem.has(p.heist_slug)) && !p.loot.includes(itemFilter);
             const sel = { type: "poi" as const, id: p.id };
             return (
               <g
@@ -535,9 +495,9 @@ export function LootyBayMap({ data, items, heists }: { data: MapData; items: Map
                 tabIndex={0}
                 aria-pressed={on}
                 aria-label={localName(p, locale)}
-                transform={`translate(${s.x} ${inside ? s.y - px(24) : s.y})`}
-                opacity={dim ? 0.3 : 1}
-                className="cursor-pointer outline-none [&:focus-visible_.ring]:stroke-primary"
+                transform={`translate(${s.x} ${s.y})`}
+                opacity={dim ? 0.25 : 1}
+                className="cursor-pointer outline-none"
                 onClick={() => moved.current < 6 && select(sel)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -547,74 +507,37 @@ export function LootyBayMap({ data, items, heists }: { data: MapData; items: Map
                 }}
                 {...hoverHandlers(sel)}
               >
-                <circle r={r + px(5)} fill="transparent" />
-                {on && !inside && (
-                  <circle
-                    r={r + px(5)}
-                    fill="none"
-                    stroke="var(--primary)"
-                    strokeWidth={px(2)}
-                    className="animate-ping [transform-box:fill-box] [transform-origin:center]"
-                  />
+                <circle r={size * 0.75} fill="transparent" />
+                {on && <circle r={size * 0.78} fill="var(--primary)" stroke="white" strokeWidth={px(2)} />}
+                {/* Borde blanco: el mismo icono, más grueso y en blanco, debajo */}
+                {!on && (
+                  <KindIcon kind={p.kind} x={-size / 2} y={-size / 2} width={size} height={size} color="white" strokeWidth={6} aria-hidden />
                 )}
-                <circle
-                  className="ring"
-                  r={r}
-                  fill={on ? "var(--primary)" : "oklch(0.14 0.004 250)"}
-                  stroke={on ? "var(--primary)" : layer.color}
-                  strokeWidth={px(2.5)}
-                />
                 <KindIcon
                   kind={p.kind}
-                  x={-r * 0.58}
-                  y={-r * 0.58}
-                  width={r * 1.16}
-                  height={r * 1.16}
-                  strokeWidth={2.2}
-                  color={on ? "var(--primary-foreground)" : "oklch(0.95 0 0)"}
+                  x={-size / 2 + (on ? size * 0.12 : 0)}
+                  y={-size / 2 + (on ? size * 0.12 : 0)}
+                  width={on ? size * 0.76 : size}
+                  height={on ? size * 0.76 : size}
+                  color={on ? "var(--primary-foreground)" : tone}
+                  strokeWidth={2.3}
                   aria-hidden
                 />
               </g>
             );
           })}
 
-          {/* Nombres de los distritos */}
-          {Object.entries(DISTRICT_LABELS).map(([key, pos]) => {
-            const s = project(pos.x, pos.y);
-            const d = DISTRICT_STYLE[key as DistrictKey];
-            if (!d || !inView(s, 200)) return null;
-            return (
-              <text
-                key={key}
-                x={s.x}
-                y={s.y}
-                textAnchor="middle"
-                fill={d.tone}
-                stroke="oklch(0.12 0.02 240)"
-                strokeWidth={px(4)}
-                paintOrder="stroke"
-                pointerEvents="none"
-                className="font-heading font-bold uppercase"
-                style={{ fontSize: px(view.k > 3 ? 13 : 17), letterSpacing: px(3) }}
-              >
-                {t(`districts.${d.msg}` as never)}
-              </text>
-            );
-          })}
-
           {/* Nombre al pasar el ratón */}
           {tipTarget &&
             (() => {
-              const lift = "kind" in tipTarget && tipTarget.heist_slug ? (liftOf.get(tipTarget.heist_slug) ?? 0) : 0;
-              const base = project(tipTarget.x, tipTarget.y);
-              const s = { x: base.x, y: base.y - lift };
+              const s = project(tipTarget.x, tipTarget.y);
               const name = localName(tipTarget, locale);
               const w = px(Math.max(name.length * 7.4 + 24, 90));
               const below = s.y - px(60) < box.y0;
               return (
                 <g transform={`translate(${s.x - w / 2} ${below ? s.y + px(22) : s.y - px(52)})`} pointerEvents="none">
-                  <rect width={w} height={px(30)} rx={px(3)} fill="oklch(0.1 0 0 / 0.94)" stroke="var(--primary)" strokeWidth={px(1)} />
-                  <text x={px(12)} y={px(19.5)} fill="oklch(0.97 0 0)" className="font-heading font-bold" style={{ fontSize: px(13) }}>
+                  <rect width={w} height={px(30)} rx={px(3)} fill="oklch(0.18 0.005 250 / 0.94)" />
+                  <text x={px(12)} y={px(19.5)} fill="white" className="font-heading font-bold" style={{ fontSize: px(13) }}>
                     {name}
                   </text>
                 </g>
@@ -623,51 +546,35 @@ export function LootyBayMap({ data, items, heists }: { data: MapData; items: Map
         </svg>
 
         {/* Controles */}
-        <button
-          type="button"
-          onClick={() => setSidebarOpen(true)}
-          className="absolute top-3 left-3 flex h-9 items-center gap-2 border bg-background/90 px-3 font-heading text-sm font-semibold tracking-wider uppercase backdrop-blur lg:hidden"
-        >
-          <LayersIcon className="size-4" aria-hidden />
-          {t("layersButton")}
-        </button>
-        <div className="absolute top-3 right-3 flex flex-col gap-2 lg:right-auto lg:left-3">
-          <div className="flex flex-col border bg-background/90 backdrop-blur">
-            <CtrlButton label={t("zoomIn")} onClick={() => zoomBy(1.6)}>
-              <PlusIcon className="size-4" aria-hidden />
-            </CtrlButton>
-            <CtrlButton label={t("zoomOut")} onClick={() => zoomBy(1 / 1.6)}>
-              <MinusIcon className="size-4" aria-hidden />
-            </CtrlButton>
-            <CtrlButton label={t("reset")} onClick={resetView}>
-              <LocateFixedIcon className="size-4" aria-hidden />
-            </CtrlButton>
-          </div>
-          <button
-            type="button"
-            onClick={toggle3d}
-            aria-pressed={is3d}
-            title={t(is3d ? "view2d" : "view3d")}
-            className="grid size-9 place-items-center border bg-background/90 backdrop-blur hover:bg-primary hover:text-primary-foreground"
-          >
-            {is3d ? <MapIcon className="size-4" aria-hidden /> : <BoxIcon className="size-4" aria-hidden />}
-            <span className="sr-only">{t(is3d ? "view2d" : "view3d")}</span>
-          </button>
+        <div className="absolute top-3 right-3 flex flex-col border bg-background/90 backdrop-blur">
+          <CtrlButton label={t("zoomIn")} onClick={() => zoomBy(1.6)}>
+            <PlusIcon className="size-4" aria-hidden />
+          </CtrlButton>
+          <CtrlButton label={t("zoomOut")} onClick={() => zoomBy(1 / 1.6)}>
+            <MinusIcon className="size-4" aria-hidden />
+          </CtrlButton>
+          <CtrlButton label={t("reset")} onClick={resetView}>
+            <LocateFixedIcon className="size-4" aria-hidden />
+          </CtrlButton>
         </div>
 
-        <p className="pointer-events-none absolute bottom-3 left-1/2 hidden -translate-x-1/2 bg-background/80 px-3 py-1 text-xs whitespace-nowrap text-foreground/80 sm:block">
-          {is3d ? t("hint3d") : detail || focusHeist ? t("hintDetail") : t("hintZoom")}
-        </p>
+        {hint && (
+          <p className="pointer-events-none absolute bottom-3 left-3 hidden bg-background/85 px-3 py-1 text-xs text-foreground/85 sm:block">
+            {hint}
+          </p>
+        )}
 
         {itemFilter && (
-          <div className="absolute top-14 left-1/2 flex max-w-[90%] -translate-x-1/2 items-center gap-2 border border-primary bg-background/95 px-3 py-1.5 text-sm lg:top-3">
+          <div className="absolute top-3 left-3 flex max-w-[calc(100%-5rem)] items-center gap-2 border border-primary bg-background/95 px-3 py-1.5 text-sm">
             <span className="hidden text-muted-foreground sm:inline">{t("showingItem")}</span>
             <strong className="truncate">
               {itemById.get(itemFilter) ? localName(itemById.get(itemFilter)!, locale) : itemFilter}
             </strong>
-            <span className="font-mono text-xs whitespace-nowrap text-primary">{pointsWithItem.length > 0
+            <span className="font-mono text-xs whitespace-nowrap text-primary">
+              {pointsWithItem.length > 0
                 ? t("pointsShort", { count: pointsWithItem.length })
-                : t("placesShort", { count: data.pois.filter((p) => p.loot.includes(itemFilter)).length })}</span>
+                : t("placesShort", { count: data.pois.filter((p) => p.loot.includes(itemFilter)).length })}
+            </span>
             <button type="button" onClick={() => setItemFilter(null)} className="text-muted-foreground hover:text-primary">
               <XIcon className="size-4" aria-hidden />
               <span className="sr-only">{t("clearItem")}</span>

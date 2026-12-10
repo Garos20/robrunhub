@@ -47,7 +47,7 @@ export default async function MapPage() {
         </h1>
         <p className="max-w-xl text-sm text-muted-foreground sm:text-right">{t("subtitle")}</p>
       </header>
-      <Suspense fallback={<SkeletonBlock className="h-[68dvh] w-full lg:h-[min(calc(100dvh-9rem),58rem)]" />}>
+      <Suspense fallback={<SkeletonBlock className="h-[calc(56dvh+3rem)] w-full lg:h-[min(calc(100dvh-10rem),59rem)]" />}>
         <MapData />
       </Suspense>
       <SourcesNote>
