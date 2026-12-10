@@ -61,7 +61,7 @@ export function WeaponsBrowser({ weapons }: { weapons: Weapon[] }) {
             aria-pressed={category === c}
             onClick={() => setCategory(c)}
             className={cn(
-              "rounded-full border px-3 py-1 text-sm transition-colors",
+              "font-heading font-semibold tracking-wider uppercase border px-3 py-1 text-sm transition-colors",
               category === c
                 ? "border-primary bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:border-primary/50 hover:text-foreground",
@@ -116,7 +116,7 @@ export function WeaponsBrowser({ weapons }: { weapons: Weapon[] }) {
               <li key={w.id}>
                 <Link
                   href={`/weapons/${w.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5"
+                  className="group flex h-full flex-col overflow-hidden hud-panel transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5"
                 >
                   <div className="relative flex h-32 items-center justify-center bg-gradient-to-br from-accent/70 via-card to-card">
                     <GameImage
@@ -132,12 +132,12 @@ export function WeaponsBrowser({ weapons }: { weapons: Weapon[] }) {
                     />
                     <div className="absolute top-2.5 right-2.5">
                       {w.beginner_pick ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">
+                        <span className="inline-flex items-center gap-1 font-heading font-semibold tracking-wider uppercase bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">
                           <SparklesIcon className="size-3" aria-hidden />
                           {t("beginnerPick")}
                         </span>
                       ) : w.loot_only ? (
-                        <span className="rounded-full border bg-background/70 px-2 py-0.5 text-xs text-muted-foreground">
+                        <span className="font-heading font-semibold tracking-wider uppercase border bg-background/70 px-2 py-0.5 text-xs text-muted-foreground">
                           {t("lootOnly")}
                         </span>
                       ) : null}

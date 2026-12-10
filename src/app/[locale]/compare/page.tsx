@@ -34,8 +34,8 @@ export default async function ComparePage() {
     getTranslations("Common"),
   ]);
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 md:py-14">
-      <PageHeader title={t("title")} subtitle={t("subtitle")} image="/backgrounds/weapons.webp" />
+    <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 md:py-14">
+      <PageHeader title={t("title")} subtitle={t("subtitle")} image="/backgrounds/weapons.webp" navKey="compare" />
       <Suspense fallback={<SkeletonBlock className="h-40" />}>
         <Comparator />
       </Suspense>

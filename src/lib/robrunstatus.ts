@@ -19,7 +19,10 @@ export type ServerStatus = {
   reportsLast15: number | null;
   topReport: string | null;
   nextWipe: { eu: string | null; us: string | null; estimate: boolean };
+  /** Próxima tanda de servidores nuevos por región. */
+  nextFresh: { eu: string | null; us: string | null };
   launch: string | null;
+  incident: { title: string; status: string; region: string; startedAt: string | null } | null;
 };
 
 type RawStatus = {
@@ -32,6 +35,8 @@ type RawStatus = {
   peakAllTs?: string;
   reports?: { last15?: number; top?: string };
   nextWipe?: { eu?: string; us?: string; launch?: string; estimate?: boolean };
+  nextFreshServer?: { eu?: string; us?: string };
+  latestIncident?: { title?: string; status?: string; region?: string; started_at?: string };
 };
 
 function toState(raw: RawStatus["status"]): ServerStatus["state"] {
@@ -69,7 +74,19 @@ export async function getServerStatus(): Promise<Result<ServerStatus>> {
         reportsLast15: num(j.reports?.last15),
         topReport: str(j.reports?.top),
         nextWipe: { eu: str(j.nextWipe?.eu), us: str(j.nextWipe?.us), estimate: j.nextWipe?.estimate !== false },
+        nextFresh: {
+          eu: str(j.nextFreshServer?.eu) ?? str(j.nextWipe?.eu),
+          us: str(j.nextFreshServer?.us) ?? str(j.nextWipe?.us),
+        },
         launch: str(j.nextWipe?.launch),
+        incident: str(j.latestIncident?.title)
+          ? {
+              title: str(j.latestIncident?.title) ?? "",
+              status: str(j.latestIncident?.status) ?? "",
+              region: str(j.latestIncident?.region) ?? "",
+              startedAt: str(j.latestIncident?.started_at),
+            }
+          : null,
       },
     };
   } catch {
@@ -92,6 +109,120 @@ export async function getRecentWipes(): Promise<Result<string[]>> {
       .map((s) => new Date(s * 1000).toISOString());
     cacheLife({ stale: 300, revalidate: 900, expire: 86400 });
     return { ok: true, data: wipes };
+  } catch {
+    cacheLife(ERROR_LIFE);
+    return { ok: false };
+  }
+}
+
+export type Incident = {
+  id: number;
+  startedAt: string;
+  resolvedAt: string | null;
+  minutes: number | null;
+  status: string;
+  region: string;
+  title: string;
+};
+
+/** Divide una línea CSV respetando las comillas. */
+function splitCsv(line: string): string[] {
+  const out: string[] = [];
+  let cur = "";
+  let quoted = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (quoted) {
+      if (c === '"' && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else if (c === '"') quoted = false;
+      else cur += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") {
+      out.push(cur);
+      cur = "";
+    } else cur += c;
+  }
+  out.push(cur);
+  return out;
+}
+
+/** Registro de incidencias (caídas, mantenimientos), más recientes primero. */
+export async function getIncidents(limit = 8): Promise<Result<Incident[]>> {
+  "use cache";
+  try {
+    const res = await fetch(`${ROBRUNSTATUS_URL}/data/incidents.csv`, { signal: AbortSignal.timeout(10_000) });
+    if (!res.ok) throw new Error(`robrunstatus ${res.status}`);
+    const rows = (await res.text())
+      .split(/\r?\n/)
+      .filter((l) => l && !l.startsWith("#"))
+      .slice(1)
+      .map(splitCsv);
+    const list = rows
+      .map(([id, started, resolved, minutes, status, region, title]) => ({
+        id: Number(id),
+        startedAt: started,
+        resolvedAt: resolved || null,
+        minutes: minutes ? Number(minutes) : null,
+        status: status ?? "",
+        region: region ?? "",
+        title: title ?? "",
+      }))
+      .filter((r) => Number.isFinite(r.id) && r.startedAt && r.title)
+      .sort((a, b) => b.startedAt.localeCompare(a.startedAt))
+      .slice(0, limit);
+    cacheLife({ stale: 300, revalidate: 600, expire: 86400 });
+    return { ok: true, data: list };
+  } catch {
+    cacheLife(ERROR_LIFE);
+    return { ok: false };
+  }
+}
+
+export type ServerEstimate =
+  | { known: false; reason: "not_reported" | "bad_id" | "unknown" }
+  | { known: true; id: string; openedAt: string; nextWipeAt: string; exact: boolean; raided: boolean };
+
+/** Normaliza lo que escribe el jugador ("eu 6107", "EU-6107", "us1234") a "EU 6107". */
+export function normalizeServerId(input: string): string | null {
+  const m = input.trim().toUpperCase().match(/^(EU|US)(?:-0)?[\s-]*(\d{1,5})$/);
+  return m ? `${m[1]} ${m[2]}` : null;
+}
+
+/** Hora de apertura y del próximo wipe de un servidor concreto. */
+export async function estimateServer(id: string): Promise<Result<ServerEstimate>> {
+  "use cache";
+  try {
+    const res = await fetch(`${ROBRUNSTATUS_URL}/api/server-estimate?id=${encodeURIComponent(id)}`, {
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) throw new Error(`robrunstatus ${res.status}`);
+    const j = (await res.json()) as {
+      known?: boolean;
+      reason?: string;
+      id?: string;
+      opened_ms?: number;
+      next_wipe_ms?: number;
+      exact?: boolean;
+      raided?: boolean;
+    };
+    cacheLife({ stale: 60, revalidate: 60, expire: 600 });
+    if (j.known && typeof j.opened_ms === "number" && typeof j.next_wipe_ms === "number") {
+      return {
+        ok: true,
+        data: {
+          known: true,
+          id: (j.id ?? id).replace(/-0(?= )/, ""),
+          openedAt: new Date(j.opened_ms).toISOString(),
+          nextWipeAt: new Date(j.next_wipe_ms).toISOString(),
+          exact: j.exact === true,
+          raided: j.raided === true,
+        },
+      };
+    }
+    const reason = j.reason === "not_reported" || j.reason === "bad_id" ? j.reason : "unknown";
+    return { ok: true, data: { known: false, reason } };
   } catch {
     cacheLife(ERROR_LIFE);
     return { ok: false };

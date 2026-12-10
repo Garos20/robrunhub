@@ -67,7 +67,7 @@ export function ItemsBrowser({ items }: { items: Item[] }) {
                   reset();
                 }}
                 className={cn(
-                  "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors",
+                  "inline-flex shrink-0 items-center gap-1.5 font-heading font-semibold tracking-wider uppercase border px-3 py-1.5 text-sm transition-colors",
                   active
                     ? "border-primary bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:border-primary/50 hover:text-foreground",
@@ -145,7 +145,7 @@ export function ItemsBrowser({ items }: { items: Item[] }) {
                 <Link
                   href={`/items/${item.slug}`}
                   className={cn(
-                    "group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all hover:-translate-y-0.5",
+                    "group flex h-full flex-col overflow-hidden hud-panel transition-all hover:-translate-y-0.5",
                     style.border,
                   )}
                 >
@@ -164,7 +164,7 @@ export function ItemsBrowser({ items }: { items: Item[] }) {
                     {item.rarity && (
                       <span
                         className={cn(
-                          "absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-background/70 px-1.5 py-0.5 text-[0.65rem] font-medium backdrop-blur",
+                          "absolute top-2 left-2 inline-flex items-center gap-1 font-heading font-semibold tracking-wider uppercase bg-background/70 px-1.5 py-0.5 text-[0.65rem] font-medium backdrop-blur",
                           style.text,
                         )}
                       >
@@ -198,7 +198,7 @@ export function ItemsBrowser({ items }: { items: Item[] }) {
         <button
           type="button"
           onClick={() => setShown((s) => s + PAGE)}
-          className="mx-auto rounded-full border px-5 py-2 text-sm transition-colors hover:border-primary/60 hover:text-primary"
+          className="mx-auto font-heading font-semibold tracking-wider uppercase border px-5 py-2 text-sm transition-colors hover:border-primary/60 hover:text-primary"
         >
           {t("showMore", { count: Math.min(PAGE, visible.length - shown) })}
         </button>

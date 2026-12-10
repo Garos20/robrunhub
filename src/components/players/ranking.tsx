@@ -25,7 +25,7 @@ export async function Ranking({ page }: { page: number }) {
   const offset = (page - 1) * RANKING_PAGE_SIZE;
   return (
     <div className="flex flex-col gap-4">
-      <ol className="divide-y overflow-hidden rounded-xl border bg-card">
+      <ol className="divide-y overflow-hidden hud-panel">
         <li className="grid grid-cols-[3rem_1fr_auto] gap-3 px-4 py-2 text-xs text-muted-foreground sm:grid-cols-[3rem_1fr_8rem_8rem]">
           <span>{t("rank")}</span>
           <span>{t("player")}</span>

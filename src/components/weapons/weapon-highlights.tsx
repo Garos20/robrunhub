@@ -59,7 +59,7 @@ export async function WeaponHighlights({ weapons }: { weapons: Weapon[] }) {
           <Link
             key={stat}
             href={`/weapons/${best.weapon.slug}`}
-            className="group relative flex flex-col gap-1 overflow-hidden rounded-2xl border bg-card p-4 transition-colors hover:border-primary/50"
+            className="group relative flex flex-col gap-1 overflow-hidden hud-panel p-4 transition-colors hover:border-primary/50"
           >
             <GameImage
               src={best.weapon.weapon_marks.find((m) => m.mark === best.mark)?.image_url ?? best.weapon.image_url}

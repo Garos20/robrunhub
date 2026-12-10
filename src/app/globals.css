@@ -7,9 +7,13 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-oswald);
+  --font-sans: var(--font-barlow);
+  --font-mono: var(--font-jetbrains);
+  --font-heading: var(--font-barlow-condensed);
+  --font-display: var(--font-stencil);
+  --color-hazard: var(--hazard);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -55,9 +59,9 @@
  */
 :root,
 .dark {
-  --background: oklch(0.13 0.004 60);
+  --background: oklch(0.115 0.004 60);
   --foreground: oklch(0.96 0.005 80);
-  --card: oklch(0.18 0.005 60);
+  --card: oklch(0.155 0.005 60);
   --card-foreground: oklch(0.96 0.005 80);
   --popover: oklch(0.17 0.005 60);
   --popover-foreground: oklch(0.96 0.005 80);
@@ -70,7 +74,7 @@
   --accent: oklch(0.26 0.02 75);
   --accent-foreground: oklch(0.9 0.1 82);
   --destructive: oklch(0.65 0.2 25);
-  --border: oklch(1 0 0 / 9%);
+  --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 14%);
   --ring: oklch(0.8 0.15 78 / 60%);
   /* chart-1 validado (dataviz) contra la superficie de tarjeta: L dentro de 0.48–0.70, contraste ≥ 3:1 */
@@ -79,7 +83,11 @@
   --chart-3: oklch(0.88 0.1 95);
   --chart-4: oklch(0.55 0.02 60);
   --chart-5: oklch(0.65 0.2 25);
-  --radius: 0.5rem;
+  --radius: 0.125rem;
+  /* HUD: amarillo de peligro, rojo de alarma y verde de "en línea" */
+  --hazard: oklch(0.84 0.16 86);
+  --danger: oklch(0.63 0.21 27);
+  --ok: oklch(0.74 0.16 152);
   /* Comparador: 3 colores validados para daltonismo sobre la tarjeta oscura */
   --slot-1: #d28e05;
   --slot-2: #338ced;
@@ -111,4 +119,118 @@
   h1, h2, h3 {
     @apply font-heading tracking-wide;
   }
+}
+
+/* ───────────────────────── HUD de atraco ─────────────────────────
+ * Piezas visuales propias de la web: fondo con rejilla y grano,
+ * paneles con esquina cortada, franjas de peligro y rótulos tipo plantilla.
+ */
+@layer base {
+  body {
+    background-color: var(--background);
+    background-image:
+      radial-gradient(ellipse 70% 45% at 50% -8%, oklch(0.8 0.15 78 / 0.07), transparent 70%),
+      linear-gradient(oklch(1 0 0 / 0.022) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(1 0 0 / 0.022) 1px, transparent 1px);
+    background-size: 100% 100%, 56px 56px, 56px 56px;
+    background-attachment: fixed;
+  }
+  /* Grano de película por encima de todo (no capta clics) */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1 {
+    @apply font-display tracking-normal;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+/* Panel con la esquina superior derecha cortada, marca ámbar arriba a la izquierda
+ * y escuadra abajo a la izquierda. */
+@layer components {
+  .hud-panel {
+    --cut: 14px;
+    --mark: var(--primary);
+    position: relative;
+    border: 1px solid var(--border);
+    background-color: var(--panel-bg, var(--card));
+    background-origin: border-box;
+    background-image:
+      linear-gradient(to bottom left, transparent calc(50% - 1px), oklch(1 0 0 / 0.16) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+      linear-gradient(var(--mark) 0 0),
+      linear-gradient(var(--mark) 0 0),
+      linear-gradient(var(--mark) 0 0),
+      linear-gradient(180deg, oklch(1 0 0 / 0.025), transparent 40%);
+    background-size: var(--cut) var(--cut), 28px 2px, 2px 12px, 12px 2px, 100% 100%;
+    background-position: top right, top left, bottom left, bottom left, 0 0;
+    background-repeat: no-repeat;
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+}
+
+/* Corte en dos esquinas para botones y placas sólidas */
+@utility hud-cut {
+  --cut: 10px;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+/* Franjas de peligro amarillas y negras */
+@utility hazard {
+  background-image: repeating-linear-gradient(-45deg, var(--hazard) 0 8px, oklch(0.12 0 0) 8px 16px);
+}
+
+/* Rótulo pequeño de panel: condensado, mayúsculas y espaciado */
+@layer components {
+  .hud-label {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+}
+
+/* Líneas de monitor sobre fotos */
+@utility scanlines {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 2px, oklch(0 0 0 / 0.28) 2px 3px);
+}
+
+/* Brillo ámbar para cifras destacadas */
+@utility glow {
+  text-shadow: 0 0 18px oklch(0.8 0.15 78 / 0.45), 0 0 2px oklch(0.8 0.15 78 / 0.6);
+}
+
+/* Cinta en directo que se desplaza */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@utility animate-ticker {
+  animation: ticker 60s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Barrido de luz al pasar sobre tarjetas de sección */
+@keyframes sweep {
+  from { transform: translateX(-120%) skewX(-20deg); }
+  to { transform: translateX(220%) skewX(-20deg); }
 }

@@ -53,7 +53,7 @@ async function ItemDetail({ params }: Pick<Props, "params">) {
 
   return (
     <article className="flex flex-col gap-8">
-      <header className={cn("relative grid gap-6 overflow-hidden rounded-3xl border bg-card p-6 md:grid-cols-[auto_1fr] md:items-center md:p-8", style.border)}>
+      <header className={cn("relative grid gap-6 overflow-hidden hud-panel p-6 md:grid-cols-[auto_1fr] md:items-center md:p-8", style.border)}>
         <div aria-hidden className={cn("absolute inset-0 bg-gradient-to-br to-transparent to-60%", style.glow)} />
         <div className="relative mx-auto flex size-48 items-center justify-center md:size-56">
           <div aria-hidden className={cn("absolute inset-6 rounded-full blur-3xl", style.dot, "opacity-20")} />
@@ -68,14 +68,14 @@ async function ItemDetail({ params }: Pick<Props, "params">) {
         <div className="relative flex flex-col gap-3">
           <p className="flex flex-wrap items-center gap-2 text-sm">
             {item.rarity && (
-              <span className={cn("inline-flex items-center gap-1.5 rounded-full border bg-background/60 px-2.5 py-0.5 font-medium", style.text, style.border)}>
+              <span className={cn("inline-flex items-center gap-1.5 font-heading font-semibold tracking-wider uppercase border bg-background/60 px-2.5 py-0.5 font-medium", style.text, style.border)}>
                 <span className={cn("size-2 rounded-full", style.dot)} aria-hidden />
                 {t(`rarities.${item.rarity}`)}
               </span>
             )}
             <Link
               href={{ pathname: "/items" }}
-              className="inline-flex items-center gap-1.5 rounded-full border bg-background/60 px-2.5 py-0.5 text-muted-foreground hover:text-foreground"
+              className="inline-flex items-center gap-1.5 font-heading font-semibold tracking-wider uppercase border bg-background/60 px-2.5 py-0.5 text-muted-foreground hover:text-foreground"
             >
               <Icon className="size-3.5" aria-hidden />
               {t(`categories.${item.category}`)}
@@ -123,7 +123,7 @@ async function ItemDetail({ params }: Pick<Props, "params">) {
                 <li key={r.id}>
                   <Link
                     href={`/items/${r.slug}`}
-                    className={cn("group flex h-full flex-col items-center gap-2 rounded-2xl border bg-card p-3 text-center", rs.border)}
+                    className={cn("group flex h-full flex-col items-center gap-2 hud-panel p-3 text-center", rs.border)}
                   >
                     <GameImage
                       src={r.image_url}

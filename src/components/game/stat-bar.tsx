@@ -28,9 +28,9 @@ export function StatBar({
           {children && <span className="font-medium text-foreground">{children}</span>}
         </div>
       )}
-      <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+      <div className="h-2 overflow-hidden bg-muted">
         <div
-          className="h-full rounded-full transition-[width] duration-500"
+          className="h-full transition-[width] duration-500"
           style={{ width: `${pct}%`, backgroundColor: color }}
         />
       </div>

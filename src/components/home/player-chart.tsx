@@ -46,20 +46,20 @@ export function PlayerChart({ series }: { series: PlayerSeries }) {
   const hasData = points.length >= 2;
 
   return (
-    <section className="flex min-w-0 flex-col gap-4 rounded-xl border bg-card p-5">
+    <section className="hud-panel flex min-w-0 flex-col gap-5 p-5 md:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-sans text-sm font-medium tracking-normal text-muted-foreground normal-case">
-            {t("title")}
-          </h2>
+          <h2 className="hud-label">{t("title")}</h2>
           {hasData && (
-            <p className="mt-1 text-sm">
-              <span className="text-muted-foreground">{t("peakInRange")}: </span>
-              <span className="font-semibold tabular-nums">{number.format(peak)}</span>
+            <p className="mt-2 flex items-baseline gap-3">
+              <span className="font-display text-5xl leading-none font-black text-primary tabular-nums glow">
+                {number.format(peak)}
+              </span>
+              <span className="hud-label">{t("peakInRange")}</span>
             </p>
           )}
         </div>
-        <div role="group" aria-label={t("rangeLabel")} className="flex rounded-lg border p-0.5">
+        <div role="group" aria-label={t("rangeLabel")} className="flex border bg-black/40 p-0.5">
           {PLAYER_RANGES.map((r) => (
             <button
               key={r}
@@ -67,9 +67,9 @@ export function PlayerChart({ series }: { series: PlayerSeries }) {
               aria-pressed={range === r}
               onClick={() => setRange(r)}
               className={cn(
-                "rounded-md px-3 py-1 text-xs font-medium transition-colors",
+                "px-3.5 py-1.5 font-heading text-xs font-bold tracking-[0.15em] uppercase transition-colors",
                 range === r
-                  ? "bg-accent text-accent-foreground"
+                  ? "bg-primary text-primary-foreground"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -79,7 +79,7 @@ export function PlayerChart({ series }: { series: PlayerSeries }) {
         </div>
       </div>
 
-      <div className="h-64 w-full">
+      <div className="h-72 w-full">
         {!hasData ? (
           <p className="flex h-full items-center justify-center rounded-lg border border-dashed px-6 text-center text-sm text-muted-foreground">
             {t("empty")}
@@ -89,15 +89,15 @@ export function PlayerChart({ series }: { series: PlayerSeries }) {
             <AreaChart data={points} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
               <defs>
                 <linearGradient id="players-fill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="var(--chart-1)" stopOpacity={0.35} />
+                  <stop offset="0%" stopColor="var(--chart-1)" stopOpacity={0.45} />
                   <stop offset="100%" stopColor="var(--chart-1)" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid vertical={false} stroke="var(--border)" />
+              <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="2 6" />
               <XAxis
                 dataKey="t"
                 tickFormatter={(v: string) => axisDate.format(new Date(v))}
-                tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
+                tick={{ fill: "var(--muted-foreground)", fontSize: 11, fontFamily: "var(--font-jetbrains)" }}
                 tickLine={false}
                 axisLine={false}
                 minTickGap={32}
@@ -105,17 +105,17 @@ export function PlayerChart({ series }: { series: PlayerSeries }) {
               <YAxis
                 width={44}
                 tickFormatter={(v: number) => compact.format(v)}
-                tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
+                tick={{ fill: "var(--muted-foreground)", fontSize: 11, fontFamily: "var(--font-jetbrains)" }}
                 tickLine={false}
                 axisLine={false}
               />
               <Tooltip
-                cursor={{ stroke: "var(--muted-foreground)", strokeDasharray: "3 3" }}
+                cursor={{ stroke: "var(--primary)", strokeDasharray: "3 3" }}
                 content={({ active, payload }) => {
                   const p = payload?.[0]?.payload as (typeof points)[number] | undefined;
                   if (!active || !p) return null;
                   return (
-                    <div className="rounded-lg border bg-popover px-3 py-2 text-xs shadow-md">
+                    <div className="border border-primary/40 bg-popover/95 px-3 py-2 font-mono text-xs shadow-lg backdrop-blur">
                       <p className="mb-1 text-muted-foreground">{fullDate.format(new Date(p.t))}</p>
                       <p>
                         {t("average")}:{" "}

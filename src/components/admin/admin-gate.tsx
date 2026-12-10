@@ -28,7 +28,7 @@ export async function AdminGate({ authError = false, children }: { authError?: b
 
   if (!isAdmin) {
     return (
-      <div className="flex flex-col items-start gap-4 rounded-xl border bg-card p-6">
+      <div className="flex flex-col items-start gap-4 hud-panel p-6">
         <p className="text-sm">{t("notAllowed")}</p>
         {signOutForm}
       </div>

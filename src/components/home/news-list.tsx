@@ -1,7 +1,9 @@
-import { ExternalLinkIcon } from "lucide-react";
+import { ArrowUpRightIcon } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { LoadError } from "@/components/common/load-error";
+import { SectionTitle } from "@/components/common/section-title";
 import { getSteamNews } from "@/lib/steam";
+import { cn } from "@/lib/utils";
 
 export async function NewsList() {
   const [t, format, result] = await Promise.all([
@@ -11,44 +13,58 @@ export async function NewsList() {
   ]);
 
   return (
-    <section>
-      <h2 className="text-xl font-semibold uppercase">{t("title")}</h2>
-      <div className="mt-4">
-        {!result.ok ? (
-          <LoadError />
-        ) : result.data.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{t("empty")}</p>
-        ) : (
-          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {result.data.map((item) => (
-              <li key={item.id}>
+    <section aria-labelledby="home-news">
+      <SectionTitle index="03" id="home-news" title={t("title")} />
+      {!result.ok ? (
+        <LoadError />
+      ) : result.data.length === 0 ? (
+        <p className="text-sm text-muted-foreground">{t("empty")}</p>
+      ) : (
+        <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {result.data.map((item, i) => {
+            const lead = i === 0;
+            return (
+              <li key={item.id} className={cn(lead && "md:col-span-2 lg:row-span-2")}>
                 <a
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-full flex-col rounded-xl border bg-card p-5 transition-colors hover:border-primary/50"
+                  className={cn(
+                    "hud-panel group flex h-full flex-col gap-3 p-5 transition-colors hover:border-primary/40",
+                    lead && "p-6 md:p-8",
+                    lead && "[--panel-bg:oklch(0.17_0.03_75)]",
+                  )}
                 >
-                  <time dateTime={item.date} className="text-xs text-muted-foreground">
-                    {format.dateTime(new Date(item.date), { dateStyle: "medium" })}
-                  </time>
-                  <span className="mt-1 font-semibold leading-snug group-hover:text-primary">
+                  <span className="flex items-center gap-3">
+                    <time dateTime={item.date} className="font-mono text-xs text-primary uppercase">
+                      {format.dateTime(new Date(item.date), { dateStyle: "medium" })}
+                    </time>
+                    {lead && <span className="hazard h-2 w-10" aria-hidden />}
+                    {lead && <span className="hud-label text-foreground">{t("latest")}</span>}
+                  </span>
+                  <span
+                    className={cn(
+                      "leading-tight font-bold group-hover:text-primary",
+                      lead ? "font-display text-4xl font-black uppercase md:text-5xl" : "font-heading text-xl uppercase",
+                    )}
+                  >
                     {item.title}
                   </span>
                   {item.excerpt && (
-                    <span className="mt-2 line-clamp-3 text-sm text-muted-foreground">
+                    <span className={cn("text-sm text-muted-foreground", lead ? "line-clamp-6 md:text-base" : "line-clamp-3")}>
                       {item.excerpt}
                     </span>
                   )}
-                  <span className="mt-auto inline-flex items-center gap-1 pt-3 text-xs text-primary">
+                  <span className="mt-auto inline-flex items-center gap-1 pt-2 font-heading text-sm font-semibold tracking-wider text-primary uppercase">
                     {t("readMore")}
-                    <ExternalLinkIcon className="size-3" aria-hidden />
+                    <ArrowUpRightIcon className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
                   </span>
                 </a>
               </li>
-            ))}
-          </ul>
-        )}
-      </div>
+            );
+          })}
+        </ul>
+      )}
     </section>
   );
 }

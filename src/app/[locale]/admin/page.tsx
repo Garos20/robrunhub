@@ -26,7 +26,7 @@ async function Section({ table }: { table: "weapons" | "heists" }) {
       {rows.length === 0 ? (
         <p className="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">{t("empty")}</p>
       ) : (
-        <ul className="divide-y rounded-xl border bg-card">
+        <ul className="divide-y hud-panel">
           {rows.map((row) => {
             const name = localized({ ...row, description_en: null, description_es: null }, locale).name;
             return (

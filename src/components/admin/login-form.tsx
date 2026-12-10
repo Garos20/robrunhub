@@ -17,7 +17,7 @@ export function LoginForm({ authError }: { authError: boolean }) {
   });
 
   return (
-    <form action={action} className="flex max-w-sm flex-col gap-4 rounded-xl border bg-card p-6">
+    <form action={action} className="flex max-w-sm flex-col gap-4 hud-panel p-6">
       <div>
         <h2 className="text-xl font-semibold uppercase">{t("loginTitle")}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{t("loginHint")}</p>

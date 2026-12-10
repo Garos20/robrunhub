@@ -74,12 +74,12 @@ async function WeaponDetail({ params }: Pick<Props, "params">) {
           <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
             {weapon.category ? t(`categories.${weapon.category}`) : <PendingValue />}
             {weapon.beginner_pick && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">
+              <span className="inline-flex items-center gap-1 font-heading font-semibold tracking-wider uppercase bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">
                 <SparklesIcon className="size-3" aria-hidden />
                 {t("beginnerPick")}
               </span>
             )}
-            {weapon.loot_only && <span className="rounded-full border bg-background/60 px-2 py-0.5 text-xs">{t("lootOnly")}</span>}
+            {weapon.loot_only && <span className="font-heading font-semibold tracking-wider uppercase border bg-background/60 px-2 py-0.5 text-xs">{t("lootOnly")}</span>}
           </p>
           <h1 className="text-5xl font-bold uppercase md:text-7xl">{weapon.name_en}</h1>
           {description && <p className="max-w-xl text-muted-foreground">{description}</p>}
@@ -121,7 +121,7 @@ async function WeaponDetail({ params }: Pick<Props, "params">) {
       </header>
 
       {base && (
-        <section aria-labelledby="stats" className="rounded-2xl border bg-card p-5">
+        <section aria-labelledby="stats" className="hud-panel p-5">
           <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="stats" className="text-lg font-semibold uppercase">
               {t("stats")} <span className="text-sm text-muted-foreground">Mk{base.mark}</span>
@@ -149,7 +149,7 @@ async function WeaponDetail({ params }: Pick<Props, "params">) {
               const up = (key: "magazine" | "range_m") =>
                 prev && m[key] !== null && prev[key] !== null && m[key]! > prev[key]! ? m[key]! - prev[key]! : 0;
               return (
-                <li key={m.mark} className="relative flex flex-col gap-3 rounded-2xl border bg-card p-4">
+                <li key={m.mark} className="relative flex flex-col gap-3 hud-panel p-4">
                   {i > 0 && (
                     <ArrowRightIcon
                       className="absolute top-1/2 -left-3 hidden size-5 -translate-y-1/2 rounded-full bg-background text-primary md:block"
@@ -160,7 +160,7 @@ async function WeaponDetail({ params }: Pick<Props, "params">) {
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-heading text-2xl tracking-wide">Mk{m.mark}</span>
                     {!weapon.loot_only && (
-                      <span className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs text-muted-foreground" title={t("tier")}>
+                      <span className="inline-flex items-center gap-1 font-heading font-semibold tracking-wider uppercase border px-2 py-0.5 text-xs text-muted-foreground" title={t("tier")}>
                         <MapPinIcon className="size-3" aria-hidden />
                         {m.district_tier === null ? <PendingValue /> : t("tierShort", { tier: m.district_tier })}
                       </span>

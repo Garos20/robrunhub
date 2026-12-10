@@ -117,7 +117,7 @@ function HeistCard({ heist, tier }: { heist: Heist; tier: HeistTier }) {
   const { loot_min: min, loot_max: max } = heist;
 
   return (
-    <li className="group flex flex-col gap-4 rounded-2xl border bg-card p-4 transition-colors hover:border-primary/40">
+    <li className="group flex flex-col gap-4 hud-panel p-4 transition-colors hover:border-primary/40">
       <div className="flex items-start gap-3">
         <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-xl border", style.bg, style.ring)}>
           <Place className={cn("size-5", style.text)} aria-hidden />
@@ -174,14 +174,14 @@ function HeistCard({ heist, tier }: { heist: Heist; tier: HeistTier }) {
 
       <div className="mt-auto flex flex-wrap gap-1.5">
         {heist.gear.length === 0 ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2.5 py-1 text-xs text-emerald-400">
+          <span className="inline-flex items-center gap-1.5 font-heading font-semibold tracking-wider uppercase bg-emerald-400/10 px-2.5 py-1 text-xs text-emerald-400">
             {t("noGearNeeded")}
           </span>
         ) : (
           heist.gear.map((g) => {
             const GearIcon = GEAR_ICONS[g];
             return (
-              <span key={g} className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs">
+              <span key={g} className="inline-flex items-center gap-1.5 font-heading font-semibold tracking-wider uppercase border px-2.5 py-1 text-xs">
                 <GearIcon className="size-3.5 text-muted-foreground" aria-hidden />
                 {t(`gearLabels.${g}`)}
               </span>
@@ -221,7 +221,7 @@ export function HeistsList({ heists }: { heists: Heist[] }) {
             aria-pressed={district === d}
             onClick={() => setDistrict(d)}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm transition-colors",
+              "inline-flex items-center gap-1.5 font-heading font-semibold tracking-wider uppercase border px-3 py-1 text-sm transition-colors",
               district === d
                 ? "border-primary bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:border-primary/50 hover:text-foreground",

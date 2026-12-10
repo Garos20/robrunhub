@@ -131,7 +131,7 @@ export function WeaponCompare({ weapons }: { weapons: Weapon[] }) {
           return (
             <div
               key={v.weapon.id}
-              className="relative flex flex-col gap-2 overflow-hidden rounded-2xl border bg-card p-4 sm:min-h-36 sm:gap-3"
+              className="relative flex flex-col gap-2 overflow-hidden hud-panel p-4 sm:min-h-36 sm:gap-3"
               style={{ boxShadow: `inset 0 3px 0 ${color}` }}
             >
               <div
@@ -208,7 +208,7 @@ export function WeaponCompare({ weapons }: { weapons: Weapon[] }) {
             key={p.id}
             type="button"
             onClick={() => setKeys([...p.keys])}
-            className="rounded-full border bg-card px-3 py-1 text-sm transition-colors hover:border-primary/60 hover:text-primary"
+            className="font-heading font-semibold tracking-wider uppercase border bg-card px-3 py-1 text-sm transition-colors hover:border-primary/60 hover:text-primary"
           >
             {t(`presets.${p.id}`)}
           </button>
@@ -226,7 +226,7 @@ export function WeaponCompare({ weapons }: { weapons: Weapon[] }) {
               <span
                 key={v.key}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm",
+                  "inline-flex items-center gap-2 font-heading font-semibold tracking-wider uppercase border px-3 py-1.5 text-sm",
                   wins[i] === topWins && topWins > 0 && "border-primary/60 bg-accent",
                 )}
               >
@@ -242,7 +242,7 @@ export function WeaponCompare({ weapons }: { weapons: Weapon[] }) {
 
           <div className="grid gap-3 sm:grid-cols-2">
             {MARK_STATS.map((s) => (
-              <div key={s} className="rounded-2xl border bg-card p-4">
+              <div key={s} className="hud-panel p-4">
                 <div className="mb-3 flex items-baseline justify-between gap-2">
                   <h3 className="font-sans text-sm font-semibold tracking-normal normal-case">{tw(`statLabels.${s}`)}</h3>
                   {!HIGHER_IS_BETTER[s] && <span className="text-xs text-muted-foreground">{t("lowerBetter")}</span>}
@@ -305,7 +305,7 @@ export function WeaponCompare({ weapons }: { weapons: Weapon[] }) {
               aria-pressed={filter === c}
               onClick={() => setFilter(c)}
               className={cn(
-                "rounded-full border px-3 py-1 text-sm transition-colors",
+                "font-heading font-semibold tracking-wider uppercase border px-3 py-1 text-sm transition-colors",
                 filter === c
                   ? "border-primary bg-primary text-primary-foreground"
                   : "text-muted-foreground hover:border-primary/50 hover:text-foreground",
@@ -330,7 +330,7 @@ export function WeaponCompare({ weapons }: { weapons: Weapon[] }) {
                     disabled={disabled}
                     aria-pressed={active}
                     className={cn(
-                      "relative flex w-full flex-col items-center gap-2 rounded-xl border bg-card px-2 pt-4 pb-3 transition-all",
+                      "relative flex w-full flex-col items-center gap-2 hud-panel px-2 pt-4 pb-3 transition-all",
                       active ? "border-transparent" : "hover:-translate-y-0.5 hover:border-primary/50",
                       disabled && "cursor-not-allowed opacity-40 hover:translate-y-0 hover:border-border",
                     )}

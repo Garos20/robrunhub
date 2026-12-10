@@ -46,7 +46,7 @@ export function LocaleSwitcher() {
         }
       >
         <LanguagesIcon />
-        <span className="uppercase">{locale}</span>
+        <span className="font-mono text-xs uppercase">{locale}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuRadioGroup

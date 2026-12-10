@@ -24,16 +24,17 @@ export function MobileNav() {
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden"
+            className="lg:hidden"
             aria-label={t("openMenu")}
           />
         }
       >
         <MenuIcon className="size-5" />
       </SheetTrigger>
-      <SheetContent side="left" closeLabel={t("closeMenu")}>
+      <SheetContent side="left" closeLabel={t("closeMenu")} className="border-r-primary/30">
+        <div aria-hidden className="hazard h-1.5 w-full" />
         <SheetHeader>
-          <SheetTitle className="font-heading text-lg tracking-wide">
+          <SheetTitle className="hud-label text-primary">
             {t("menuTitle")}
           </SheetTitle>
         </SheetHeader>

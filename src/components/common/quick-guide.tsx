@@ -9,7 +9,7 @@ export async function QuickGuide({ beginner, veteran }: { beginner: string[]; ve
     { title: t("veteran"), items: veteran, Icon: SwordsIcon },
   ];
   return (
-    <section aria-labelledby="quick-guide" className="rounded-xl border bg-card p-5">
+    <section aria-labelledby="quick-guide" className="hud-panel p-5">
       <h2 id="quick-guide" className="text-lg font-semibold uppercase">
         {t("title")}
       </h2>

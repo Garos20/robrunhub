@@ -23,8 +23,8 @@ export function PlaytimeChart({ snapshots }: { snapshots: PlaytimeSnapshot[] }) 
   const hasData = points.length >= 2;
 
   return (
-    <section className="flex flex-col gap-4 rounded-xl border bg-card p-5">
-      <h2 className="font-sans text-sm font-medium tracking-normal text-muted-foreground normal-case">
+    <section className="flex flex-col gap-4 hud-panel p-5">
+      <h2 className="hud-label">
         {t("chartTitle")}
       </h2>
       <div className="h-56 w-full">

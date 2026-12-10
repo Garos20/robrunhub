@@ -27,8 +27,8 @@ async function Catalog() {
 export default async function ItemsPage() {
   const [t, tc] = await Promise.all([getTranslations("Items"), getTranslations("Common")]);
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 md:py-14">
-      <PageHeader title={t("title")} subtitle={t("subtitle")} image="/backgrounds/items.webp" />
+    <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 md:py-14">
+      <PageHeader title={t("title")} subtitle={t("subtitle")} image="/backgrounds/items.webp" navKey="items" />
       <Suspense fallback={<SkeletonBlock className="h-[32rem]" />}>
         <Catalog />
       </Suspense>

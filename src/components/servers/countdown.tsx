@@ -21,12 +21,13 @@ function subscribe(onChange: () => void) {
 const nowSeconds = () => Math.floor(Date.now() / 1000);
 const noTime = () => null;
 
-/** Cuenta atrás hasta `target`, calculada solo en el navegador. */
-export function Countdown({ target }: { target: string }) {
+/** Cuenta atrás hasta `target`, calculada solo en el navegador. Con `bare` muestra solo el reloj. */
+export function Countdown({ target, bare = false }: { target: string; bare?: boolean }) {
   const t = useTranslations("Servers");
   const now = useSyncExternalStore(subscribe, nowSeconds, noTime);
 
   if (now === null) return <span className="inline-block h-5 w-24 animate-pulse rounded bg-muted/50" />;
   const left = new Date(target).getTime() - now * 1000;
-  return <span className="tabular-nums">{left <= 0 ? t("wipeNow") : t("countdown", { time: parts(left) })}</span>;
+  if (left <= 0) return <span>{t("wipeNow")}</span>;
+  return <span className="tabular-nums">{bare ? parts(left) : t("countdown", { time: parts(left) })}</span>;
 }

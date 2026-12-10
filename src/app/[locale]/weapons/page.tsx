@@ -40,9 +40,10 @@ export default async function WeaponsPage() {
   const [t, tc] = await Promise.all([getTranslations("Weapons"), getTranslations("Common")]);
   const glossary = ["dps", "damage", "pellets", "range", "tier"] as const;
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 md:py-14">
+    <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 md:py-14">
       <PageHeader
         image="/backgrounds/weapons.webp"
+        navKey="weapons"
         title={t("title")}
         subtitle={t("subtitle")}
         actions={

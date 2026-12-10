@@ -1,36 +1,66 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
+import { getTranslations } from "next-intl/server";
+import { mainNav, type NavItem } from "@/config/nav";
+import { cn } from "@/lib/utils";
 
 /**
- * Cabecera de página. Con `image` se convierte en un banner con una captura del juego de fondo.
+ * Cabecera de página tipo pantalla de HUD. Con `image` lleva una captura del juego de fondo;
+ * con `navKey` muestra el número de sección del menú.
  */
-export function PageHeader({
+export async function PageHeader({
   title,
   subtitle,
   actions,
   image,
+  navKey,
 }: {
   title: string;
   subtitle?: string;
   actions?: ReactNode;
   image?: string;
+  navKey?: NavItem["key"];
 }) {
-  const content = (
-    <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div className="max-w-2xl">
-        <h1 className="text-4xl font-bold uppercase drop-shadow-lg md:text-6xl">{title}</h1>
-        {subtitle && <p className="mt-2 text-muted-foreground [text-shadow:0_1px_8px_rgb(0_0_0/0.8)]">{subtitle}</p>}
-      </div>
-      {actions}
-    </div>
-  );
-  if (!image) return content;
+  const t = await getTranslations("Common");
+  const index = navKey ? mainNav.findIndex((n) => n.key === navKey) : -1;
+
   return (
-    <div className="relative -mx-4 overflow-hidden border-y px-4 pt-24 pb-6 sm:mx-0 sm:rounded-3xl sm:border sm:px-8 sm:pt-32 sm:pb-8">
-      <Image src={image} alt="" fill priority unoptimized sizes="100vw" className="object-cover" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-background via-background/75 to-background/10" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-background/80 via-transparent to-transparent" />
-      {content}
-    </div>
+    <header
+      className={cn(
+        "hud-panel relative -mx-4 overflow-hidden px-5 pb-7 [--cut:24px] [--panel-bg:oklch(0.09_0_0)] sm:mx-0 sm:px-8 sm:pb-9",
+        image ? "pt-28 sm:pt-36" : "pt-10",
+      )}
+    >
+      {image && (
+        <>
+          <Image src={image} alt="" fill priority unoptimized sizes="100vw" className="object-cover opacity-90" />
+          <div aria-hidden className="absolute inset-0 scanlines opacity-50" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/10 to-transparent" />
+        </>
+      )}
+      {index >= 0 && (
+        <p className="absolute top-5 left-5 flex items-center gap-2 sm:left-8">
+          <span className="font-mono text-xs text-primary">
+            {"//"} {String(index + 1).padStart(2, "0")}
+          </span>
+          <span className="hud-label text-foreground/70">{t("sector")}</span>
+        </p>
+      )}
+      <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="max-w-3xl">
+          <h1 className="text-6xl leading-[0.85] font-black uppercase drop-shadow-[0_4px_20px_rgb(0_0_0/0.9)] md:text-8xl">
+            {title}
+          </h1>
+          {subtitle && (
+            <p className="mt-4 max-w-2xl text-base text-foreground/80 [text-shadow:0_1px_8px_rgb(0_0_0/0.9)] md:text-lg">
+              {subtitle}
+            </p>
+          )}
+        </div>
+        {actions && <div className="relative shrink-0">{actions}</div>}
+      </div>
+      <span aria-hidden className="hazard absolute right-0 bottom-0 h-1.5 w-40" />
+    </header>
   );
 }

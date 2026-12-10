@@ -15,7 +15,7 @@ export function PlayerSearch() {
   });
 
   return (
-    <form action={action} className="flex flex-col gap-3 rounded-xl border bg-card p-5">
+    <form action={action} className="flex flex-col gap-3 hud-panel p-5">
       <input type="hidden" name="locale" value={locale} />
       <label htmlFor="player-q" className="text-sm font-medium">
         {t("searchLabel")}

@@ -6,7 +6,10 @@
   },
   "Brand": {
     "name": "RobRun Hub",
-    "home": "Go to home page"
+    "home": "Go to home page",
+    "initials": "RR",
+    "logoTop": "RobRun",
+    "logoBottom": "Hub"
   },
   "Nav": {
     "label": "Main navigation",
@@ -28,7 +31,17 @@
   },
   "Footer": {
     "disclaimer": "Unofficial fan site. Not affiliated with or endorsed by Kefir. Rob Run and its content belong to their respective owners.",
-    "copyright": "© RobRun Hub · Made by the community"
+    "copyright": "© RobRun Hub · Made by the community",
+    "tagline": "The ROB RUN community's ops centre: live players, loot, weapons, heists and servers.",
+    "sections": "Sections",
+    "dataSources": "Data sources",
+    "sources": {
+      "steam": "Steam",
+      "wiki": "ROB RUN Wiki",
+      "status": "ROB RUN Status"
+    },
+    "dataVersion": "Game data v{version}",
+    "watermark": "RobRun"
   },
   "Guide": {
     "title": "Quick guide",
@@ -46,19 +59,23 @@
     "source": "Source",
     "openSteam": "View on Steam",
     "moreInfo": "More info",
-    "gameVersion": "Data from version {version}. It may change with patches."
+    "gameVersion": "Data from version {version}. It may change with patches.",
+    "sector": "Sector"
   },
   "Home": {
     "eyebrow": "Community hub",
-    "title": "Everything you need for your next score",
+    "title": "Everything you need for your next <hl>score</hl>",
     "subtitle": "Live players, weapons, heists and servers for ROB RUN.",
-    "sectionsTitle": "Sections",
+    "sectionsTitle": "Pick your target",
     "weaponsDescription": "All 17 weapons with damage, range and cost.",
     "compareDescription": "Put 2 or 3 weapons head to head.",
     "heistsDescription": "28 heists: loot, time and gear needed.",
     "playersDescription": "Hours played and ranking for any Steam profile.",
     "serversDescription": "Game status and the next wipe.",
-    "itemsDescription": "500+ items with their rarity and what the fence pays."
+    "itemsDescription": "500+ items with their rarity and what the fence pays.",
+    "ctaPrimary": "Browse the loot",
+    "ctaSecondary": "Server status",
+    "activityTitle": "Activity"
   },
   "LivePlayers": {
     "title": "Players online now",
@@ -81,7 +98,8 @@
   "News": {
     "title": "Latest news and patches",
     "readMore": "Read on Steam",
-    "empty": "No recent news."
+    "empty": "No recent news.",
+    "latest": "Latest"
   },
   "Weapons": {
     "title": "Weapons",
@@ -299,7 +317,7 @@
   },
   "Servers": {
     "title": "Servers",
-    "subtitle": "Game status, reported problems and the next wipe.",
+    "subtitle": "Live status, fresh servers, your server's wipe and outage history.",
     "status": "Status",
     "states": {
       "ok": "Online",
@@ -312,22 +330,46 @@
     "peak24h": "24 h peak",
     "peakAll": "All-time peak",
     "peakAllDate": "on {date}",
-    "nextWipe": "Next wipe",
     "regions": {
       "eu": "Europe (EU)",
       "us": "United States (US)"
     },
     "countdown": "in {time}",
     "wipeNow": "right now",
-    "estimated": "Estimated",
     "reports": "Reported problems",
-    "reportsLast15": "{count, plural, =0 {No reports} one {# report} other {# reports}} in the last 15 min",
-    "topReport": "Most reported: {reason}",
     "recentWipes": "Recent wipes",
-    "launch": "Launch",
     "stale": "The data may be out of date.",
     "credit": "Data from <source>ROB RUN Status</source> (CC BY 4.0 licence). Status inferred from public signals: Kefir doesn't publish its server status.",
-    "noServerPopulation": "Per-server population isn't public; only tools with private access have it."
+    "noServerPopulation": "Per-server population isn't public; only tools with private access have it.",
+    "reportsWindow": "player reports in the last 15 minutes",
+    "topReportLabel": "Most reported",
+    "lastIncident": "Latest incident",
+    "freshServers": "Next batch of fresh servers in",
+    "incidents": "Incident log",
+    "incidentsNote": "Titles as published by ROB RUN Status.",
+    "minutes": "{count} min",
+    "historyTitle": "History",
+    "lookup": {
+      "title": "Find your server",
+      "label": "Server ID",
+      "placeholder": "E.g. EU 6107",
+      "submit": "Search",
+      "intro": "Type your server's ID and we'll tell you when it opened and how long until its wipe.",
+      "howTo": "The ID is shown in the game's server list, for example \"EU 6107\" or \"US 1234\".",
+      "wipeRule": "Every server wipes 7 days after it opens: whatever you have on it is lost.",
+      "error": "Couldn't check right now. Try again in a minute.",
+      "reasons": {
+        "not_reported": "That server isn't registered on ROB RUN Status yet. Try again later.",
+        "bad_id": "That ID isn't valid. Use the format EU 1234 or US 1234.",
+        "unknown": "There's no data for that server."
+      },
+      "opened": "Opened",
+      "wipeAt": "Wipe",
+      "wipeIn": "Wipe in",
+      "approx": "Approximate",
+      "lifeStart": "Opened",
+      "lifeEnd": "Wipe"
+    }
   },
   "Admin": {
     "title": "Admin",
@@ -453,5 +495,15 @@
       "names": "Names are in English, as in the game files."
     },
     "sources": "Source: <wiki>ROB RUN Wiki</wiki> (catalog taken from the game files). Every item links to its original page."
+  },
+  "Ticker": {
+    "live": "Live",
+    "status": "Status",
+    "players": "Players",
+    "peak24h": "24 h peak",
+    "freshEu": "New EU servers",
+    "freshUs": "New US servers",
+    "peakAll": "Record",
+    "reports": "Reports 15 min"
   }
 }
