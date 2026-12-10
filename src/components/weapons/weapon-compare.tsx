@@ -22,6 +22,7 @@ import {
 } from "@/lib/types/game";
 import { cn } from "@/lib/utils";
 import { WeaponIcon } from "./weapon-icon";
+import { GameImage } from "@/components/game/game-image";
 
 const SLOTS = [0, 1, 2] as const;
 const SLOT_COLORS = ["var(--slot-1)", "var(--slot-2)", "var(--slot-3)"];
@@ -154,7 +155,12 @@ export function WeaponCompare({ weapons }: { weapons: Weapon[] }) {
                   <XIcon className="size-4" />
                 </button>
               </div>
-              <WeaponIcon category={v.weapon.category} className="hidden h-10 w-28 self-center sm:block" />
+              <GameImage
+                src={v.mark.image_url ?? v.weapon.image_url}
+                alt={v.weapon.name_en}
+                className="absolute top-2 right-10 size-16 sm:static sm:size-24 sm:self-center"
+                fallback={<WeaponIcon category={v.weapon.category} className="hidden h-10 w-28 self-center sm:block" />}
+              />
               <div className="flex items-end justify-between gap-2">
                 <div className="min-w-0">
                   <Link
@@ -338,9 +344,16 @@ export function WeaponCompare({ weapons }: { weapons: Weapon[] }) {
                         {slot + 1}
                       </span>
                     )}
-                    <WeaponIcon
-                      category={w.category}
-                      className={cn("h-7 w-20", active ? "text-foreground" : "text-muted-foreground")}
+                    <GameImage
+                      src={w.image_url}
+                      alt=""
+                      className={cn("size-16 transition-transform", active ? "scale-110" : "opacity-80")}
+                      fallback={
+                        <WeaponIcon
+                          category={w.category}
+                          className={cn("h-7 w-20", active ? "text-foreground" : "text-muted-foreground")}
+                        />
+                      }
                     />
                     <span className="font-heading text-sm tracking-wide uppercase">{w.name_en}</span>
                   </button>

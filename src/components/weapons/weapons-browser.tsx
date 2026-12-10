@@ -23,6 +23,7 @@ import {
 } from "@/lib/types/game";
 import { cn } from "@/lib/utils";
 import { WeaponIcon } from "./weapon-icon";
+import { GameImage } from "@/components/game/game-image";
 
 const CARD_STATS: MarkStat[] = ["dps", "damage", "range_m"];
 
@@ -117,10 +118,17 @@ export function WeaponsBrowser({ weapons }: { weapons: Weapon[] }) {
                   href={`/weapons/${w.slug}`}
                   className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5"
                 >
-                  <div className="relative flex h-24 items-center justify-center bg-gradient-to-br from-accent/70 via-card to-card">
-                    <WeaponIcon
-                      category={w.category}
-                      className="h-12 w-32 text-muted-foreground transition-colors group-hover:text-primary"
+                  <div className="relative flex h-32 items-center justify-center bg-gradient-to-br from-accent/70 via-card to-card">
+                    <GameImage
+                      src={w.image_url}
+                      alt={w.name_en}
+                      className="size-32 transition-transform duration-300 group-hover:scale-110"
+                      fallback={
+                        <WeaponIcon
+                          category={w.category}
+                          className="h-12 w-32 text-muted-foreground transition-colors group-hover:text-primary"
+                        />
+                      }
                     />
                     <div className="absolute top-2.5 right-2.5">
                       {w.beginner_pick ? (

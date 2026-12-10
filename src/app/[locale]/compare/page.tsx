@@ -35,7 +35,7 @@ export default async function ComparePage() {
   ]);
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 md:py-14">
-      <PageHeader title={t("title")} subtitle={t("subtitle")} />
+      <PageHeader title={t("title")} subtitle={t("subtitle")} image="/backgrounds/weapons.webp" />
       <Suspense fallback={<SkeletonBlock className="h-40" />}>
         <Comparator />
       </Suspense>

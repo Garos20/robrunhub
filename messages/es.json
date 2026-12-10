@@ -18,7 +18,8 @@
     "closeMenu": "Cerrar menú",
     "menuTitle": "Menú",
     "players": "Jugadores",
-    "servers": "Servidores"
+    "servers": "Servidores",
+    "items": "Objetos"
   },
   "LocaleSwitcher": {
     "label": "Cambiar idioma",
@@ -56,7 +57,8 @@
     "compareDescription": "Pon 2 o 3 armas cara a cara.",
     "heistsDescription": "28 robos: botín, tiempo y equipo necesario.",
     "playersDescription": "Horas jugadas y ranking de cualquier perfil de Steam.",
-    "serversDescription": "Estado del juego y próximo wipe."
+    "serversDescription": "Estado del juego y próximo wipe.",
+    "itemsDescription": "Más de 500 objetos con su rareza y lo que paga el perista."
   },
   "LivePlayers": {
     "title": "Jugadores conectados ahora",
@@ -164,7 +166,9 @@
       "dps": "Más daño por segundo",
       "range_m": "Más alcance",
       "magazine": "Cargador más grande"
-    }
+    },
+    "fenceSale": "Venta al perista",
+    "fenceSaleHint": "Lo que te paga el perista por cada versión."
   },
   "Compare": {
     "title": "Comparador",
@@ -388,5 +392,66 @@
     "title": "Página no encontrada",
     "body": "Aquí no hay botín. La página que buscas no existe o se ha movido.",
     "back": "Volver al inicio"
+  },
+  "Items": {
+    "title": "Objetos",
+    "subtitle": "Todos los objetos del juego con su rareza y lo que paga el perista.",
+    "search": "Buscar objeto",
+    "category": "Categoría",
+    "allCategories": "Todos",
+    "rarity": "Rareza",
+    "allRarities": "Todas",
+    "sortBy": "Ordenar",
+    "sortPriceDesc": "Precio: mayor primero",
+    "sortPriceAsc": "Precio: menor primero",
+    "sortName": "Nombre",
+    "count": "{count, plural, =0 {Ningún objeto} one {# objeto} other {# objetos}}",
+    "noResults": "Ningún objeto coincide con la búsqueda.",
+    "empty": "Todavía no hay objetos en la base de datos.",
+    "showMore": "Ver {count} más",
+    "money": "{value} $",
+    "upTo": "hasta {value} $",
+    "noFencePrice": "Sin precio de perista",
+    "fencePrice": "Precio del perista",
+    "fenceHint": "Mínimo y máximo que paga el perista.",
+    "weaponLink": "Ver estadísticas de {name}",
+    "related": "Parecidos",
+    "back": "Objetos",
+    "imageCredit": "Imágenes del juego © Kefir.",
+    "categories": {
+      "weapons": "Armas",
+      "ammo": "Munición",
+      "grenades": "Granadas",
+      "weapon_care": "Mantenimiento de armas",
+      "armor": "Armaduras",
+      "medical": "Medicina",
+      "keys": "Llaves",
+      "break_in": "Herramientas de robo",
+      "tools": "Herramientas",
+      "security": "Seguridad",
+      "valuables": "Objetos de valor",
+      "cargo": "Cargamentos",
+      "lab": "Laboratorio",
+      "workbenches": "Bancos de trabajo",
+      "vehicles": "Vehículos",
+      "car_upgrades": "Mejoras de coche",
+      "buildings": "Edificios",
+      "property": "Casa y parcela",
+      "documents": "Documentos",
+      "misc": "Otros"
+    },
+    "rarities": {
+      "common": "Común",
+      "uncommon": "Poco común",
+      "epic": "Épico",
+      "legendary": "Legendario",
+      "exotic": "Exótico"
+    },
+    "glossary": {
+      "fence": "Precio del perista: lo mínimo y lo máximo que paga por el objeto. El máximo es 1,5 veces el mínimo.",
+      "noPrice": "Los objetos sin precio no tienen precio de perista en los datos del juego.",
+      "names": "Los nombres están en inglés, como en los archivos del juego."
+    },
+    "sources": "Fuente: <wiki>ROB RUN Wiki</wiki> (catálogo sacado de los archivos del juego). Cada ficha enlaza a su página original."
   }
 }

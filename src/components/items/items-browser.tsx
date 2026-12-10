@@ -1,0 +1,208 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { BoxIcon, SearchIcon } from "lucide-react";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { GameImage } from "@/components/game/game-image";
+import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
+import { Link } from "@/i18n/navigation";
+import { compareNullable, normalize } from "@/lib/text";
+import { ITEM_CATEGORIES, itemName, RARITIES, type Item, type ItemCategory, type Rarity } from "@/lib/types/items";
+import { cn } from "@/lib/utils";
+import { CATEGORY_ICONS, NO_RARITY, RARITY_STYLE } from "./item-style";
+
+const PAGE = 60;
+type Sort = "price_desc" | "price_asc" | "name";
+
+export function ItemsBrowser({ items }: { items: Item[] }) {
+  const t = useTranslations("Items");
+  const locale = useLocale();
+  const format = useFormatter();
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<ItemCategory | "all">("all");
+  const [rarity, setRarity] = useState<Rarity | "all">("all");
+  const [sort, setSort] = useState<Sort>("price_desc");
+  const [shown, setShown] = useState(PAGE);
+
+  const counts = useMemo(() => {
+    const c = new Map<ItemCategory, number>();
+    for (const i of items) c.set(i.category, (c.get(i.category) ?? 0) + 1);
+    return c;
+  }, [items]);
+
+  const visible = useMemo(() => {
+    const q = normalize(query.trim());
+    return items
+      .filter(
+        (i) =>
+          (category === "all" || i.category === category) &&
+          (rarity === "all" || i.rarity === rarity) &&
+          (!q || normalize(i.name_en).includes(q) || (i.name_es && normalize(i.name_es).includes(q))),
+      )
+      .sort((a, b) =>
+        sort === "name"
+          ? itemName(a, locale).localeCompare(itemName(b, locale))
+          : compareNullable(a.fence_max, b.fence_max, sort === "price_desc"),
+      );
+  }, [items, query, category, rarity, sort, locale]);
+
+  const reset = () => setShown(PAGE);
+
+  return (
+    <div className="flex flex-col gap-5">
+      {/* Categorías con icono */}
+      <div className="-mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+        <div className="flex w-max gap-2 sm:w-auto sm:flex-wrap" role="group" aria-label={t("category")}>
+          {(["all", ...ITEM_CATEGORIES.filter((c) => counts.has(c))] as const).map((c) => {
+            const Icon = c === "all" ? BoxIcon : CATEGORY_ICONS[c];
+            const active = category === c;
+            return (
+              <button
+                key={c}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  setCategory(c);
+                  reset();
+                }}
+                className={cn(
+                  "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors",
+                  active
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:border-primary/50 hover:text-foreground",
+                )}
+              >
+                <Icon className="size-3.5" aria-hidden />
+                {c === "all" ? t("allCategories") : t(`categories.${c}`)}
+                <span className="text-xs opacity-60">{c === "all" ? items.length : counts.get(c)}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto]">
+        <label className="relative">
+          <span className="sr-only">{t("search")}</span>
+          <SearchIcon
+            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+            aria-hidden
+          />
+          <Input
+            type="search"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              reset();
+            }}
+            placeholder={t("search")}
+            className="h-9 pl-9"
+          />
+        </label>
+        <label className="flex items-center gap-2 text-sm">
+          <span className="shrink-0 text-muted-foreground">{t("rarity")}</span>
+          <NativeSelect
+            value={rarity}
+            onChange={(e) => {
+              setRarity(e.target.value as Rarity | "all");
+              reset();
+            }}
+            className="flex-1 sm:w-36"
+          >
+            <option value="all">{t("allRarities")}</option>
+            {RARITIES.map((r) => (
+              <option key={r} value={r}>
+                {t(`rarities.${r}`)}
+              </option>
+            ))}
+          </NativeSelect>
+        </label>
+        <label className="flex items-center gap-2 text-sm">
+          <span className="shrink-0 text-muted-foreground">{t("sortBy")}</span>
+          <NativeSelect value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="flex-1 sm:w-44">
+            <option value="price_desc">{t("sortPriceDesc")}</option>
+            <option value="price_asc">{t("sortPriceAsc")}</option>
+            <option value="name">{t("sortName")}</option>
+          </NativeSelect>
+        </label>
+      </div>
+
+      <p className="text-sm text-muted-foreground" aria-live="polite">
+        {t("count", { count: visible.length })}
+      </p>
+
+      {visible.length === 0 ? (
+        <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{t("noResults")}</p>
+      ) : (
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {visible.slice(0, shown).map((item) => {
+            const style = item.rarity ? RARITY_STYLE[item.rarity] : NO_RARITY;
+            const Icon = CATEGORY_ICONS[item.category];
+            const name = itemName(item, locale);
+            return (
+              <li key={item.id}>
+                <Link
+                  href={`/items/${item.slug}`}
+                  className={cn(
+                    "group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all hover:-translate-y-0.5",
+                    style.border,
+                  )}
+                >
+                  <div
+                    className={cn(
+                      "relative flex aspect-[4/3] items-center justify-center bg-gradient-to-b to-transparent p-3",
+                      style.glow,
+                    )}
+                  >
+                    <GameImage
+                      src={item.image_url}
+                      alt={name}
+                      className="size-full max-h-28 transition-transform group-hover:scale-105"
+                      fallback={<Icon className="size-10 text-muted-foreground/50" aria-hidden />}
+                    />
+                    {item.rarity && (
+                      <span
+                        className={cn(
+                          "absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-background/70 px-1.5 py-0.5 text-[0.65rem] font-medium backdrop-blur",
+                          style.text,
+                        )}
+                      >
+                        <span className={cn("size-1.5 rounded-full", style.dot)} aria-hidden />
+                        {t(`rarities.${item.rarity}`)}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col gap-1 p-3">
+                    <p className="line-clamp-2 text-sm leading-tight font-semibold">{name}</p>
+                    <p className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                      <Icon className="size-3" aria-hidden />
+                      {t(`categories.${item.category}`)}
+                    </p>
+                    <p className="mt-auto pt-1 text-sm font-bold text-primary tabular-nums">
+                      {item.fence_max === null ? (
+                        <span className="text-xs font-normal text-muted-foreground">{t("noFencePrice")}</span>
+                      ) : (
+                        t("upTo", { value: format.number(item.fence_max) })
+                      )}
+                    </p>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      {shown < visible.length && (
+        <button
+          type="button"
+          onClick={() => setShown((s) => s + PAGE)}
+          className="mx-auto rounded-full border px-5 py-2 text-sm transition-colors hover:border-primary/60 hover:text-primary"
+        >
+          {t("showMore", { count: Math.min(PAGE, visible.length - shown) })}
+        </button>
+      )}
+    </div>
+  );
+}

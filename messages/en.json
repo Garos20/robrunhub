@@ -18,7 +18,8 @@
     "closeMenu": "Close menu",
     "menuTitle": "Menu",
     "players": "Players",
-    "servers": "Servers"
+    "servers": "Servers",
+    "items": "Items"
   },
   "LocaleSwitcher": {
     "label": "Change language",
@@ -56,7 +57,8 @@
     "compareDescription": "Put 2 or 3 weapons head to head.",
     "heistsDescription": "28 heists: loot, time and gear needed.",
     "playersDescription": "Hours played and ranking for any Steam profile.",
-    "serversDescription": "Game status and the next wipe."
+    "serversDescription": "Game status and the next wipe.",
+    "itemsDescription": "500+ items with their rarity and what the fence pays."
   },
   "LivePlayers": {
     "title": "Players online now",
@@ -164,7 +166,9 @@
       "dps": "Highest DPS",
       "range_m": "Longest range",
       "magazine": "Biggest magazine"
-    }
+    },
+    "fenceSale": "Fence price",
+    "fenceSaleHint": "What the fence pays you for each version."
   },
   "Compare": {
     "title": "Compare",
@@ -388,5 +392,66 @@
     "title": "Page not found",
     "body": "No loot here. The page you're looking for doesn't exist or has moved.",
     "back": "Back to home"
+  },
+  "Items": {
+    "title": "Items",
+    "subtitle": "Every item in the game with its rarity and what the fence pays.",
+    "search": "Search items",
+    "category": "Category",
+    "allCategories": "All",
+    "rarity": "Rarity",
+    "allRarities": "All",
+    "sortBy": "Sort",
+    "sortPriceDesc": "Price: high to low",
+    "sortPriceAsc": "Price: low to high",
+    "sortName": "Name",
+    "count": "{count, plural, =0 {No items} one {# item} other {# items}}",
+    "noResults": "No items match your search.",
+    "empty": "There are no items in the database yet.",
+    "showMore": "Show {count} more",
+    "money": "${value}",
+    "upTo": "up to ${value}",
+    "noFencePrice": "No fence price",
+    "fencePrice": "Fence price",
+    "fenceHint": "Lowest and highest price the fence pays.",
+    "weaponLink": "See {name} stats",
+    "related": "Similar items",
+    "back": "Items",
+    "imageCredit": "Game images © Kefir.",
+    "categories": {
+      "weapons": "Weapons",
+      "ammo": "Ammo",
+      "grenades": "Grenades",
+      "weapon_care": "Weapon care",
+      "armor": "Armor",
+      "medical": "Medical",
+      "keys": "Keys",
+      "break_in": "Break-in tools",
+      "tools": "Tools",
+      "security": "Security",
+      "valuables": "Valuables",
+      "cargo": "Cargo",
+      "lab": "Lab",
+      "workbenches": "Workbenches",
+      "vehicles": "Vehicles",
+      "car_upgrades": "Car upgrades",
+      "buildings": "Buildings",
+      "property": "Home & plot",
+      "documents": "Documents",
+      "misc": "Misc"
+    },
+    "rarities": {
+      "common": "Common",
+      "uncommon": "Uncommon",
+      "epic": "Epic",
+      "legendary": "Legendary",
+      "exotic": "Exotic"
+    },
+    "glossary": {
+      "fence": "Fence price: the lowest and highest the fence pays for the item. The highest is 1.5× the lowest.",
+      "noPrice": "Items without a price have no fence price in the game data.",
+      "names": "Names are in English, as in the game files."
+    },
+    "sources": "Source: <wiki>ROB RUN Wiki</wiki> (catalog taken from the game files). Every item links to its original page."
   }
 }

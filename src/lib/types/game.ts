@@ -25,6 +25,7 @@ export type WeaponMark = {
   range_m: number | null;
   research_cost: number | null;
   district_tier: number | null;
+  image_url: string | null;
 };
 
 export type Weapon = {

@@ -22,7 +22,7 @@ export default async function PlayersPage({ searchParams }: PageProps<"/[locale]
   const t = await getTranslations("Players");
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-8 px-4 py-10 md:py-14">
-      <PageHeader title={t("title")} subtitle={t("subtitle")} />
+      <PageHeader title={t("title")} subtitle={t("subtitle")} image="/backgrounds/players.webp" />
       <PlayerSearch />
       <section className="flex flex-col gap-4">
         <div>

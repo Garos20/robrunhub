@@ -42,3 +42,52 @@ const heists = seed.heists.map((h) => ({
 const { error: heistError } = await db.from("heists").upsert(heists, { onConflict: "slug" });
 if (heistError) fail("robos", heistError);
 console.log(`Robos: ${heists.length}`);
+
+// ── Objetos ── (catálogo de ROB RUN Wiki; se enlazan con las armas por el id del juego)
+const itemSeed = JSON.parse(readFileSync("supabase/seed/items.json", "utf8"));
+const { data: weaponRows, error: wError } = await db.from("weapons").select("id, slug, source_url");
+if (wError) fail("armas para objetos", wError);
+// p. ej. source_url ".../items/dp9_m1/" → prefijo "dp9"
+const prefixes = weaponRows.flatMap((w) => {
+  const m = w.source_url?.match(/items\/([a-z0-9]+)_m\d\/?$/);
+  return m ? [{ id: w.id, prefix: m[1] }] : [];
+});
+const items = itemSeed.items.map((item) => {
+  // "dp9_m1" o "weapon_dp9_mk2"
+  const m = item.game_id.match(/^(?:weapon_)?([a-z0-9]+)_mk?(\d)$/);
+  const weapon = m && prefixes.find((p) => p.prefix === m[1]);
+  return {
+    name_es: null,
+    ...item,
+    weapon_id: weapon ? weapon.id : null,
+    weapon_mark: weapon ? Number(m[2]) : null,
+  };
+});
+for (let i = 0; i < items.length; i += 200) {
+  const { error } = await db.from("items").upsert(items.slice(i, i + 200), { onConflict: "game_id" });
+  if (error) fail("objetos", error);
+}
+console.log(`Objetos: ${items.length} (${items.filter((i) => i.weapon_id).length} enlazados con armas)`);
+
+// Icono de cada versión de arma
+let marksWithIcon = 0;
+for (const item of items.filter((i) => i.weapon_id && i.image_url)) {
+  const { error } = await db
+    .from("weapon_marks")
+    .update({ image_url: item.image_url })
+    .eq("weapon_id", item.weapon_id)
+    .eq("mark", item.weapon_mark);
+  if (error) fail("icono de versión", error);
+  marksWithIcon++;
+}
+console.log(`Iconos de versiones de arma: ${marksWithIcon}`);
+
+// Imagen principal de cada arma = icono de su primera versión
+for (const w of weaponRows) {
+  const icon = items
+    .filter((i) => i.weapon_id === w.id && i.image_url)
+    .sort((a, b) => a.weapon_mark - b.weapon_mark)[0]?.image_url;
+  if (!icon) continue;
+  const { error } = await db.from("weapons").update({ image_url: icon }).eq("id", w.id);
+  if (error) fail(`imagen de ${w.slug}`, error);
+}

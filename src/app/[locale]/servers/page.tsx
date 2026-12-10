@@ -135,7 +135,7 @@ export default async function ServersPage() {
   const t = await getTranslations("Servers");
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 md:py-14">
-      <PageHeader title={t("title")} subtitle={t("subtitle")} />
+      <PageHeader title={t("title")} subtitle={t("subtitle")} image="/backgrounds/servers.webp" />
       <Suspense fallback={<SkeletonBlock className="h-80" />}>
         <StatusPanel />
       </Suspense>

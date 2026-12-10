@@ -31,7 +31,7 @@ export default async function HeistsPage() {
   const [t, tc] = await Promise.all([getTranslations("Heists"), getTranslations("Common")]);
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 md:py-14">
-      <PageHeader title={t("title")} subtitle={t("subtitle")} />
+      <PageHeader title={t("title")} subtitle={t("subtitle")} image="/backgrounds/heists.webp" />
       <QuickGuide beginner={t.raw("tips.beginner") as string[]} veteran={t.raw("tips.veteran") as string[]} />
       <Suspense fallback={<SkeletonBlock className="h-96" />}>
         <Heists />

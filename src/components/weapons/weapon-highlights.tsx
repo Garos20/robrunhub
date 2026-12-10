@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { comparableStat, type MarkStat, type Weapon } from "@/lib/types/game";
 import { StatValue } from "@/components/game/stat-value";
 import { WeaponIcon } from "./weapon-icon";
+import { GameImage } from "@/components/game/game-image";
 
 /** La mejor versión de cualquier arma en una estadística. */
 function top(weapons: Weapon[], stat: MarkStat) {
@@ -60,9 +61,16 @@ export async function WeaponHighlights({ weapons }: { weapons: Weapon[] }) {
             href={`/weapons/${best.weapon.slug}`}
             className="group relative flex flex-col gap-1 overflow-hidden rounded-2xl border bg-card p-4 transition-colors hover:border-primary/50"
           >
-            <WeaponIcon
-              category={best.weapon.category}
-              className="absolute -right-3 -bottom-1 h-14 w-36 text-muted/80 transition-colors group-hover:text-accent"
+            <GameImage
+              src={best.weapon.weapon_marks.find((m) => m.mark === best.mark)?.image_url ?? best.weapon.image_url}
+              alt=""
+              className="absolute -right-2 -bottom-3 size-28 opacity-60 transition-all group-hover:scale-105 group-hover:opacity-90"
+              fallback={
+                <WeaponIcon
+                  category={best.weapon.category}
+                  className="absolute -right-3 -bottom-1 h-14 w-36 text-muted/80 transition-colors group-hover:text-accent"
+                />
+              }
             />
             <p className="relative inline-flex items-center gap-1.5 text-xs text-muted-foreground">
               <Icon className="size-3.5 text-primary" aria-hidden />
