@@ -116,6 +116,7 @@ console.log(`Escalera de autoridad: ${authority.steps.length} escalones (${autho
 
 // ── Mapa del botín ── (después de los robos: cada edificio es un robo)
 const map = JSON.parse(readFileSync("supabase/seed/map.json", "utf8"));
+await db.from("map_points").delete().neq("id", "");
 const { error: delLoot } = await db.from("map_loot").delete().gt("points", 0);
 if (delLoot) fail("borrar mapa del botín", delLoot);
 const { error: delGroups } = await db.from("loot_groups").delete().neq("key", "");
@@ -125,3 +126,16 @@ if (groupError) fail("tipos de botín", groupError);
 const { error: lootError } = await db.from("map_loot").insert(map.loot);
 if (lootError) fail("mapa del botín", lootError);
 console.log(`Mapa del botín: ${map.loot.reduce((s, l) => s + l.points, 0)} puntos en ${map.loot.length} filas (${map.groups.length} tipos)`);
+
+// Puntos exactos y lugares de interés
+const { error: delPoints } = await db.from("map_points").delete().neq("id", "");
+if (delPoints) fail("borrar puntos del mapa", delPoints);
+const { error: delPois } = await db.from("map_pois").delete().neq("id", "");
+if (delPois) fail("borrar lugares del mapa", delPois);
+for (let i = 0; i < map.points.length; i += 500) {
+  const { error } = await db.from("map_points").insert(map.points.slice(i, i + 500));
+  if (error) fail("puntos del mapa", error);
+}
+const { error: poiError } = await db.from("map_pois").insert(map.pois);
+if (poiError) fail("lugares del mapa", poiError);
+console.log(`Mapa: ${map.points.length} puntos y ${map.pois.length} lugares`);

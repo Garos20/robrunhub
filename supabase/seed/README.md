@@ -41,10 +41,14 @@ perista e icono).
 - Las dos «Eagle» se distinguen por su descripción: grade_9 = 60 años (nivel 1), grade_5 = 120 años (nivel 2).
 - `Smile` y `Prayer` existen en el juego pero no están en la escalera: se muestran como pendientes.
 
-## map.json — Mapa del botín
+## map.json — Mapa interactivo
 
-- **Fuente:** datos abiertos de [ROB RUN Wiki](https://robrunwiki.com/en/data/) (`map-points.csv`, versión 0.7.0). Se cita en la página Mapa.
-- **Qué guardamos:** 927 puntos de botín agrupados por distrito, edificio (= `heists.slug`) y tipo de botín (`groups`, 23 tipos traducidos). `heist_slug: null` = en la calle.
-- **Qué no guardamos:** coordenadas ni el mapa de la wiki (no se pueden copiar). El mapa de la web (/map) es un dibujo propio, no a escala; las posiciones están en src/lib/map-layout.ts.
-- **Objetos de cada tipo:** `item_prefixes` (prefijos de `game_id`) o `item_category` (categoría entera). Es una relación aproximada: un tipo de botín dice qué clase de objetos sale ahí, no la probabilidad de cada uno.
-- Tablas: `loot_groups` y `map_loot`. Se cargan con `pnpm db:seed`.
+- **Fuente:** el mapa de [ROB RUN Wiki](https://robrunwiki.com/en/map/) (`city-data.json`, versión 0.7.0), **usado con permiso de la wiki**. Se cita con enlace en la página Mapa.
+- **Qué guardamos:**
+  - `points` (927): cada punto de botín con su posición exacta (`x`, `y`), clase (punto de registro, botín aleatorio, mueble o caja fuerte…), edificio (= `heists.slug`, `null` = en la calle) y lo que puede salir (`loot`: objeto, cantidad mín./máx. y pasos de registro).
+  - `pois` (77): lugares de interés (robos, tiendas, casas, peristas, contrabandistas, hospital, salidas, aparcamientos, cajas de fusibles) con descripción, trabajo especial, llaves y qué hay detrás de cada puerta, recargas y actividades. `confirmed: false` = lo cuentan los jugadores, sin confirmar.
+  - `groups` y `loot`: los 23 tipos de botín y el resumen por edificio de antes.
+- **Traducción:** los nombres y textos en español los pone nuestro script; los ids de objetos se enlazan con `items.game_id`. Si un objeto no está en el catálogo se deja con su id.
+- **Qué no copiamos:** ni la imagen del mapa ni los iconos ni el código de la wiki. El dibujo de la web (islas y edificios, en src/lib/map-geometry.ts) se genera a partir de las posiciones, y los iconos son de lucide.
+- **No mostramos** el campo `profit` de la wiki: no sabemos qué mide.
+- Tablas: `map_points`, `map_pois`, `loot_groups` y `map_loot`. Se cargan con `pnpm db:seed`.

@@ -2,14 +2,13 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { LoadError } from "@/components/common/load-error";
-import { PageHeader } from "@/components/common/page-header";
 import { SkeletonBlock } from "@/components/common/skeleton-block";
 import { ExternalLink, SourcesNote } from "@/components/common/sources-note";
 import { LootyBayMap } from "@/components/map/looty-bay-map";
 import { getHeists } from "@/lib/data/game";
 import { getItems } from "@/lib/data/items";
-import { getLootMap } from "@/lib/data/map";
-import { GAME_DATA_VERSION, ROBRUNWIKI_DATA_URL } from "@/lib/game-version";
+import { getMapData } from "@/lib/data/map";
+import { GAME_DATA_VERSION, ROBRUNWIKI_MAP_URL } from "@/lib/game-version";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Map");
@@ -17,33 +16,21 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function MapData() {
-  const [map, heists, items] = await Promise.all([getLootMap(), getHeists(), getItems()]);
+  const [map, heists, items] = await Promise.all([getMapData(), getHeists(), getItems()]);
   if (!map.ok || !heists.ok || !items.ok) return <LoadError />;
   return (
     <LootyBayMap
-      groups={map.data.groups}
-      loot={map.data.loot}
-      places={heists.data.map((h) => ({
-        slug: h.slug,
-        name_en: h.name_en,
-        name_es: h.name_es,
-        district: h.district,
-        loot_min: h.loot_min,
-        loot_max: h.loot_max,
-        time_seconds: h.time_seconds,
-        gear: h.gear,
-        description_en: h.description_en,
-        description_es: h.description_es,
-      }))}
-      items={items.data.map((i) => ({
-        slug: i.slug,
-        game_id: i.game_id,
-        category: i.category,
-        name_en: i.name_en,
-        name_es: i.name_es,
-        rarity: i.rarity,
-        image_url: i.image_url,
-        fence_max: i.fence_max,
+      data={map.data}
+      heists={heists.data.map(({ slug, loot_min, loot_max, time_seconds, gear }) => ({ slug, loot_min, loot_max, time_seconds, gear }))}
+      items={items.data.map(({ slug, game_id, category, name_en, name_es, rarity, image_url, fence_max }) => ({
+        slug,
+        game_id,
+        category,
+        name_en,
+        name_es,
+        rarity,
+        image_url,
+        fence_max,
       }))}
     />
   );
@@ -52,13 +39,19 @@ async function MapData() {
 export default async function MapPage() {
   const [t, tc] = await Promise.all([getTranslations("Map"), getTranslations("Common")]);
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 md:py-10">
-      <PageHeader title={t("title")} subtitle={t("subtitle")} navKey="map" />
-      <Suspense fallback={<SkeletonBlock className="aspect-[1000/650] w-full" />}>
+    <div className="mx-auto flex max-w-[110rem] flex-col gap-4 px-4 py-6 md:py-8">
+      <header className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <h1 className="flex items-center gap-3 text-5xl leading-none font-black uppercase md:text-6xl">
+          <span aria-hidden className="hazard h-6 w-10" />
+          {t("title")}
+        </h1>
+        <p className="max-w-xl text-sm text-muted-foreground sm:text-right">{t("subtitle")}</p>
+      </header>
+      <Suspense fallback={<SkeletonBlock className="h-[68dvh] w-full lg:h-[min(calc(100dvh-9rem),58rem)]" />}>
         <MapData />
       </Suspense>
       <SourcesNote>
-        <p>{t.rich("source", { wiki: (c) => <ExternalLink href={ROBRUNWIKI_DATA_URL}>{c}</ExternalLink> })}</p>
+        <p>{t.rich("source", { wiki: (c) => <ExternalLink href={ROBRUNWIKI_MAP_URL}>{c}</ExternalLink> })}</p>
         <p>{tc("gameVersion", { version: GAME_DATA_VERSION })}</p>
         <p>{t("drawingNote")}</p>
       </SourcesNote>

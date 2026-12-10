@@ -6,3 +6,6 @@ export const ROBRUNWIKI_HOME = "https://robrunwiki.com/";
 
 /** Datos abiertos de ROB RUN Wiki (mapa del botín). */
 export const ROBRUNWIKI_DATA_URL = "https://robrunwiki.com/en/data/";
+
+/** Mapa de ROB RUN Wiki (de donde salen las posiciones del nuestro, con su permiso). */
+export const ROBRUNWIKI_MAP_URL = "https://robrunwiki.com/en/map/";

@@ -14,9 +14,9 @@ import { getItemUses } from "@/lib/data/item-uses";
 import { getAuthoritySteps, getItem, getItems } from "@/lib/data/items";
 import { GAME_DATA_VERSION } from "@/lib/game-version";
 import { itemDescription, itemName } from "@/lib/types/items";
-import { itemInGroup, lootGroupName } from "@/lib/types/map";
-import { getHeists } from "@/lib/data/game";
-import { getLootMap } from "@/lib/data/map";
+import { localName } from "@/lib/types/map";
+import { getMapData } from "@/lib/data/map";
+import { DISTRICT_STYLE, type DistrictKey } from "@/lib/map-layout";
 import { cn } from "@/lib/utils";
 
 type Props = PageProps<"/[locale]/items/[slug]">;
@@ -30,17 +30,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 async function ItemDetail({ params }: Pick<Props, "params">) {
   const { slug } = await params;
-  const [t, tc, format, locale, result, all, uses, authority, map, heists] = await Promise.all([
+  const [t, tc, tm, format, locale, result, all, uses, authority, map] = await Promise.all([
     getTranslations("Items"),
     getTranslations("Common"),
+    getTranslations("Map"),
     getFormatter(),
     getLocale(),
     getItem(slug),
     getItems(),
     getItemUses(),
     getAuthoritySteps(),
-    getLootMap(),
-    getHeists(),
+    getMapData(),
   ]);
   if (!result.ok) return <LoadError />;
   const item = result.data;
@@ -52,20 +52,36 @@ async function ItemDetail({ params }: Pick<Props, "params">) {
   const money = (v: number) => t("money", { value: format.number(v) });
   const usedIn = uses.ok ? (uses.data[item.game_id] ?? []) : [];
   const description = itemDescription(item, locale);
-  // Dónde encontrarlo: edificios con botín de los tipos que encajan con este objeto
+  // Dónde encontrarlo: edificios (y calles) con puntos de botín donde sale este objeto, según el mapa
   const where = (() => {
-    if (!map.ok || !heists.ok) return { groups: [] as string[], places: [] as { slug: string; name: string; district: string | null; points: number }[] };
-    const groups = map.data.groups.filter((g) => itemInGroup(item, g));
-    const keys = new Set(groups.map((g) => g.key));
-    const byHeist = new Map<string, number>();
-    for (const l of map.data.loot) {
-      if (l.heist_slug && keys.has(l.loot_group)) byHeist.set(l.heist_slug, (byHeist.get(l.heist_slug) ?? 0) + l.points);
+    type Place = { key: string; name: string; district: string | null; points: number; query: Record<string, string> };
+    if (!map.ok) return { places: [] as Place[], total: 0 };
+    const byKey = new Map<string, Place>();
+    const poiByHeist = new Map(map.data.pois.filter((x) => x.heist_slug).map((x) => [x.heist_slug!, x]));
+    let total = 0;
+    for (const pt of map.data.points) {
+      if (!pt.loot.some((l) => l.item === item.game_id)) continue;
+      total++;
+      const poi = pt.heist_slug ? poiByHeist.get(pt.heist_slug) : undefined;
+      const key = pt.heist_slug ?? `street:${pt.district}`;
+      const cur = byKey.get(key) ?? {
+        key,
+        name: poi ? localName(poi, locale) : t("where.street"),
+        district: pt.district,
+        points: 0,
+        query: pt.heist_slug ? { place: pt.heist_slug } : { point: pt.id },
+      };
+      cur.points++;
+      byKey.set(key, cur);
     }
-    const places = heists.data
-      .filter((h) => byHeist.has(h.slug))
-      .map((h) => ({ slug: h.slug, name: (locale === "es" && h.name_es) || h.name_en, district: h.district, points: byHeist.get(h.slug)! }))
-      .sort((a, b) => b.points - a.points);
-    return { groups: groups.map((g) => lootGroupName(g, locale)), places };
+    // Lugares que la wiki da como «se puede encontrar» aunque no tengamos el punto exacto
+    for (const poi of map.data.pois) {
+      if (!poi.loot.includes(item.game_id)) continue;
+      const key = poi.heist_slug ?? poi.id;
+      if (!byKey.has(key))
+        byKey.set(key, { key, name: localName(poi, locale), district: poi.district, points: 0, query: { poi: poi.id } });
+    }
+    return { places: [...byKey.values()].sort((x, y) => y.points - x.points), total };
   })();
   const step = authority.ok ? authority.data.find((s) => s.tattoo_id === item.game_id) : undefined;
 
@@ -205,26 +221,41 @@ async function ItemDetail({ params }: Pick<Props, "params">) {
               {t("where.title")} <span className="text-primary">· {where.places.length}</span>
             </h2>
             <p className="text-sm text-muted-foreground">
-              {t("where.hint", { types: where.groups.join(", ") })}
+              {t("where.hint", { count: where.total })}
             </p>
           </div>
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {where.places.map((p) => (
-              <li key={p.slug}>
+              <li key={p.key}>
                 <Link
-                  href={{ pathname: "/map", query: { place: p.slug } }}
+                  href={{ pathname: "/map", query: p.query }}
                   className="group flex items-center gap-3 hud-panel p-3 transition-colors hover:border-primary/50"
                 >
                   <MapPinIcon className="size-4 shrink-0 text-primary" aria-hidden />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold group-hover:text-primary">{p.name}</span>
-                    {p.district && <span className="block text-xs text-muted-foreground">{p.district}</span>}
+                    {p.district && (
+                      <span className="block text-xs text-muted-foreground">
+                        {DISTRICT_STYLE[p.district as DistrictKey] ? tm(`districts.${DISTRICT_STYLE[p.district as DistrictKey].msg}` as never) : p.district}
+                      </span>
+                    )}
                   </span>
-                  <span className="font-mono text-xs text-muted-foreground">{t("where.points", { count: p.points })}</span>
+                  {p.points > 0 && (
+                    <span className="font-mono text-xs text-muted-foreground">{t("where.points", { count: p.points })}</span>
+                  )}
                 </Link>
               </li>
             ))}
           </ul>
+          {where.total > 0 && (
+            <Link
+              href={{ pathname: "/map", query: { item: item.game_id } }}
+              className="inline-flex w-fit items-center gap-2 border border-primary/50 px-3 py-1.5 text-sm text-primary hover:bg-primary/10"
+            >
+              <MapPinIcon className="size-4" aria-hidden />
+              {t("where.showAll", { count: where.total })}
+            </Link>
+          )}
         </section>
       )}
 
