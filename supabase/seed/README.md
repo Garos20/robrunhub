@@ -34,3 +34,9 @@ perista e icono).
 - `level`: cuando varios objetos de la misma categoría se llaman igual, el número final de su id es su nivel.
 - `name_es`: traducción propia de RobRun Hub (no oficial). El nombre original sigue en `name_en`.
 - Las llaves y herramientas se relacionan con los robos por `ITEM_GEAR` (`src/lib/types/items.ts`) y el equipo de cada robo.
+
+### Escalera de autoridad (`authority.json`)
+- Escalones de la prisión: años de autoridad (#), tatuaje que ofrece el tatuador, máscara de recompensa y desbloqueos de envíos.
+- Fuente: ROB RUN Wiki (https://robrunwiki.com/en/tools/authority/). Imágenes en `public/authority/`.
+- Las dos «Eagle» se distinguen por su descripción: grade_9 = 60 años (nivel 1), grade_5 = 120 años (nivel 2).
+- `Smile` y `Prayer` existen en el juego pero no están en la escalera: se muestran como pendientes.

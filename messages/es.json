@@ -527,7 +527,32 @@
     "byLocationHint": "Cada llave y herramienta sirve en varios robos. Toca una tarjeta para ver el robo.",
     "usedIn": "{count, plural, one {se usa en # robo} other {se usa en # robos}}",
     "usedInTitle": "Dónde se usa",
-    "usedInHint": "Robos que piden este objeto como equipo."
+    "usedInHint": "Robos que piden este objeto como equipo.",
+    "authority": {
+      "title": "Escalera de autoridad",
+      "intro": "Como en el juego: del primer tatuaje al último. Cada escalón pide más años de autoridad (#) y el tatuador de la prisión te ofrece un tatuaje nuevo. En el último te espera además una máscara legendaria.",
+      "howTitle": "Cómo se consiguen",
+      "how1": "Solo los hace el tatuador de la prisión. Se pagan con autoridad: los años de condena que has acumulado (#).",
+      "how2": "Ganas autoridad entregándote a los federales al final de un wipe: 1 año por cada 500.000 $ de valor final, hasta 40 años por wipe.",
+      "how3": "Además, 10 años una sola vez por pagar la deuda de Lenny.",
+      "how4": "La autoridad y los tatuajes no se pierden con los wipes.",
+      "myYears": "Mis años de autoridad",
+      "reachedCount": "{count} de {total} tatuajes desbloqueados",
+      "next": "Siguiente: {name} · {years, plural, one {falta # año} other {faltan # años}}",
+      "allDone": "¡Lo tienes todo desbloqueado!",
+      "tattooN": "Tatuaje {n}/{total}",
+      "cost": "{years, plural, one {# año} other {# años}} de autoridad",
+      "reached": "Conseguido",
+      "alsoUnlocks": "También desbloquea",
+      "unlockOnly": "Desbloquea en envíos",
+      "mask": "Máscara de recompensa",
+      "offLadderTitle": "Fuera de la escalera",
+      "offLadderHint": "Están en los archivos del juego, pero el tatuador no los ofrece en la escalera actual. Pendiente de confirmar cómo se consiguen.",
+      "pending": "Pendiente",
+      "howToGet": "Cómo se consigue",
+      "howShort": "Solo en el tatuador de la prisión. La autoridad se gana entregándote a los federales al final de cada wipe.",
+      "seeLadder": "Ver la escalera completa"
+    }
   },
   "Ticker": {
     "live": "En directo",

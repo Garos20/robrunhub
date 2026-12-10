@@ -527,7 +527,32 @@
     "byLocationHint": "Each key and tool works in several heists. Tap a card to see the heist.",
     "usedIn": "{count, plural, one {used in # heist} other {used in # heists}}",
     "usedInTitle": "Where it is used",
-    "usedInHint": "Heists that require this item as gear."
+    "usedInHint": "Heists that require this item as gear.",
+    "authority": {
+      "title": "Authority ladder",
+      "intro": "Just like in the game: from the first tattoo to the last. Each step asks for more years of authority (#) and the prison Tattoo Artist offers a new tattoo. The last one also comes with a legendary mask.",
+      "howTitle": "How to get them",
+      "how1": "Only the prison Tattoo Artist does them. You pay with authority: the jail years you have built up (#).",
+      "how2": "You earn authority by surrendering to the feds at the end of a wipe: 1 year per $500,000 of final value, up to 40 years per wipe.",
+      "how3": "Plus 10 years, once, for paying off Lenny's debt.",
+      "how4": "Authority and tattoos are kept across wipes.",
+      "myYears": "My authority years",
+      "reachedCount": "{count} of {total} tattoos unlocked",
+      "next": "Next: {name} · {years, plural, one {# year} other {# years}} to go",
+      "allDone": "You've unlocked everything!",
+      "tattooN": "Tattoo {n}/{total}",
+      "cost": "{years, plural, one {# year} other {# years}} of authority",
+      "reached": "Unlocked",
+      "alsoUnlocks": "Also unlocks",
+      "unlockOnly": "Unlocks in shipments",
+      "mask": "Reward mask",
+      "offLadderTitle": "Off the ladder",
+      "offLadderHint": "They're in the game files, but the Tattoo Artist doesn't offer them on the current ladder. How to get them is still to be confirmed.",
+      "pending": "Pending",
+      "howToGet": "How to get it",
+      "howShort": "Only from the prison Tattoo Artist. Authority is earned by surrendering to the feds at the end of each wipe.",
+      "seeLadder": "See the full ladder"
+    }
   },
   "Ticker": {
     "live": "Live",

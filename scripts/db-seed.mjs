@@ -59,6 +59,8 @@ const items = itemSeed.items.map((item) => {
   return {
     name_es: null,
     level: null,
+    description_en: null,
+    description_es: null,
     ...item,
     weapon_id: weapon ? weapon.id : null,
     weapon_mark: weapon ? Number(m[2]) : null,
@@ -103,3 +105,11 @@ for (const w of weaponRows) {
   const { error } = await db.from("weapons").update({ image_url: icon }).eq("id", w.id);
   if (error) fail(`imagen de ${w.slug}`, error);
 }
+
+// ── Escalera de autoridad ── (tatuajes y máscara de la prisión; después de los objetos)
+const authority = JSON.parse(readFileSync("supabase/seed/authority.json", "utf8"));
+const { error: delAuth } = await db.from("authority_steps").delete().gt("years", 0);
+if (delAuth) fail("borrar escalera de autoridad", delAuth);
+const { error: authError } = await db.from("authority_steps").insert(authority.steps);
+if (authError) fail("escalera de autoridad", authError);
+console.log(`Escalera de autoridad: ${authority.steps.length} escalones (${authority.steps.filter((s) => s.tattoo_id).length} tatuajes)`);

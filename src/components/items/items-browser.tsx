@@ -1,26 +1,31 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { BoxIcon, MapPinIcon, SearchIcon } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { GameImage } from "@/components/game/game-image";
+import { AuthorityLadder } from "./authority-ladder";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Link } from "@/i18n/navigation";
 import { compareNullable, normalize } from "@/lib/text";
-import { ITEM_CATEGORIES, itemName, RARITIES, type Item, type ItemCategory, type ItemUses, type Rarity } from "@/lib/types/items";
+import { ITEM_CATEGORIES, itemName, RARITIES, type AuthorityStep, type Item, type ItemCategory, type ItemUses, type Rarity } from "@/lib/types/items";
 import { cn } from "@/lib/utils";
 import { CATEGORY_ICONS, NO_RARITY, RARITY_STYLE } from "./item-style";
 
 const PAGE = 60;
 type Sort = "price_desc" | "price_asc" | "name";
 
-export function ItemsBrowser({ items, uses }: { items: Item[]; uses: ItemUses }) {
+export function ItemsBrowser({ items, uses, authority }: { items: Item[]; uses: ItemUses; authority: AuthorityStep[] }) {
   const t = useTranslations("Items");
   const locale = useLocale();
   const format = useFormatter();
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<ItemCategory | "all">("all");
+  const initialCategory = useSearchParams().get("category");
+  const [category, setCategory] = useState<ItemCategory | "all">(
+    ITEM_CATEGORIES.includes(initialCategory as ItemCategory) ? (initialCategory as ItemCategory) : "all",
+  );
   const [rarity, setRarity] = useState<Rarity | "all">("all");
   const [sort, setSort] = useState<Sort>("price_desc");
   const [shown, setShown] = useState(PAGE);
@@ -128,11 +133,15 @@ export function ItemsBrowser({ items, uses }: { items: Item[]; uses: ItemUses })
         </label>
       </div>
 
-      <p className="text-sm text-muted-foreground" aria-live="polite">
-        {t("count", { count: visible.length })}
-      </p>
+      {category !== "tattoos" && (
+        <p className="text-sm text-muted-foreground" aria-live="polite">
+          {t("count", { count: visible.length })}
+        </p>
+      )}
 
-      {visible.length === 0 ? (
+      {category === "tattoos" && authority.length > 0 ? (
+        <AuthorityLadder steps={authority} items={items} />
+      ) : visible.length === 0 ? (
         <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{t("noResults")}</p>
       ) : (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -203,7 +212,7 @@ export function ItemsBrowser({ items, uses }: { items: Item[]; uses: ItemUses })
         <KeyLocations items={visible.filter((i) => (uses[i.game_id]?.length ?? 0) > 0)} uses={uses} />
       )}
 
-      {shown < visible.length && (
+      {category !== "tattoos" && shown < visible.length && (
         <button
           type="button"
           onClick={() => setShown((s) => s + PAGE)}

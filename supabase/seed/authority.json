@@ -1,0 +1,481 @@
+{
+  "_info": {
+    "source": "ROB RUN Wiki — https://robrunwiki.com/en/tools/authority/ (datos del juego v0.7.0, revisados el 13-11-2026). Citar «ROB RUN Wiki» con enlace.",
+    "howToEarn": "La autoridad (años de condena, #) se gana entregándose a los federales al final de un wipe: 1 año por cada 500.000 $ de valor final, máximo 40 por wipe, y 10 años más una sola vez por pagar la deuda de Lenny. No se pierde con los wipes."
+  },
+  "steps": [
+    {
+      "years": 1,
+      "tattoo_id": "tattoo_set_0_grade_13",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": []
+    },
+    {
+      "years": 5,
+      "tattoo_id": "tattoo_set_0_grade_2",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "afak_1",
+          "name_en": "AFAK",
+          "name_es": "AFAK",
+          "item": true
+        }
+      ]
+    },
+    {
+      "years": 15,
+      "tattoo_id": "tattoo_set_0_grade_3",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "cb45_m1",
+          "name_en": "CB45 Mk1",
+          "name_es": "CB45 Mk1",
+          "item": true
+        }
+      ]
+    },
+    {
+      "years": 25,
+      "tattoo_id": null,
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "cb45_m2",
+          "name_en": "CB45 Mk2",
+          "name_es": "CB45 Mk2",
+          "item": true
+        }
+      ]
+    },
+    {
+      "years": 30,
+      "tattoo_id": null,
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "shelving_4",
+          "name_en": "Small Security Cabinet",
+          "name_es": "Armario de seguridad pequeño",
+          "item": true
+        }
+      ]
+    },
+    {
+      "years": 35,
+      "tattoo_id": null,
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "cb45_m3",
+          "name_en": "CB45 Mk3",
+          "name_es": "CB45 Mk3",
+          "item": true
+        }
+      ]
+    },
+    {
+      "years": 40,
+      "tattoo_id": "tattoo_set_0_grade_4",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": []
+    },
+    {
+      "years": 60,
+      "tattoo_id": "tattoo_set_0_grade_9",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "police_radio_1",
+          "name_en": "Police Radio",
+          "name_es": "Radio policial",
+          "item": true
+        }
+      ]
+    },
+    {
+      "years": 75,
+      "tattoo_id": null,
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "car_suspension_2",
+          "name_en": "Racing Rotor",
+          "name_es": "Disco de freno de carreras",
+          "item": true
+        }
+      ]
+    },
+    {
+      "years": 80,
+      "tattoo_id": "tattoo_set_0_grade_7",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": []
+    },
+    {
+      "years": 100,
+      "tattoo_id": "tattoo_set_0_grade_8",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": []
+    },
+    {
+      "years": 105,
+      "tattoo_id": null,
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "location_alarm_1",
+          "name_en": "Alarm System (Location)",
+          "name_es": "Sistema de alarma (local)",
+          "item": true
+        }
+      ]
+    },
+    {
+      "years": 120,
+      "tattoo_id": "tattoo_set_0_grade_5",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": []
+    },
+    {
+      "years": 140,
+      "tattoo_id": "tattoo_set_0_grade_11",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "shelving_5",
+          "name_en": "Medium Security Cabinet",
+          "name_es": "Armario de seguridad mediano",
+          "item": true
+        }
+      ]
+    },
+    {
+      "years": 160,
+      "tattoo_id": "tattoo_set_0_grade_10",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": []
+    },
+    {
+      "years": 180,
+      "tattoo_id": "tattoo_set_0_grade_12",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "starh_m1",
+          "name_en": "STAR-H Mk1",
+          "name_es": "STAR-H Mk1",
+          "item": true
+        }
+      ]
+    },
+    {
+      "years": 190,
+      "tattoo_id": null,
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "starh_m2",
+          "name_en": "STAR-H Mk2",
+          "name_es": "STAR-H Mk2",
+          "item": true
+        }
+      ]
+    },
+    {
+      "years": 200,
+      "tattoo_id": "tattoo_set_0_grade_1",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "starh_m3",
+          "name_en": "STAR-H Mk3",
+          "name_es": "STAR-H Mk3",
+          "item": true
+        }
+      ]
+    },
+    {
+      "years": 225,
+      "tattoo_id": null,
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "armor_plate_2",
+          "name_en": "Steel Plate II",
+          "name_es": "Placa de acero II",
+          "item": false
+        }
+      ]
+    },
+    {
+      "years": 240,
+      "tattoo_id": "tattoo_set_0_grade_18",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": []
+    },
+    {
+      "years": 275,
+      "tattoo_id": null,
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "car_police_radio_1",
+          "name_en": "Car Police Radio",
+          "name_es": "Radio policial de coche",
+          "item": true
+        }
+      ]
+    },
+    {
+      "years": 320,
+      "tattoo_id": "tattoo_set_0_grade_14",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": []
+    },
+    {
+      "years": 335,
+      "tattoo_id": null,
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "cargo_open_workbench_upgrade_additional_slot_2",
+          "name_en": "Laboratory Scales II",
+          "name_es": "Báscula de laboratorio II",
+          "item": false
+        }
+      ]
+    },
+    {
+      "years": 360,
+      "tattoo_id": "tattoo_set_0_grade_16",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": []
+    },
+    {
+      "years": 400,
+      "tattoo_id": "tattoo_set_0_grade_17",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": []
+    },
+    {
+      "years": 410,
+      "tattoo_id": null,
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "cargo_manifest_2_cumulative",
+          "name_en": "Cargo Sheet II",
+          "name_es": "Hoja de carga II",
+          "item": false
+        }
+      ]
+    },
+    {
+      "years": 440,
+      "tattoo_id": "tattoo_set_0_grade_21",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": []
+    },
+    {
+      "years": 480,
+      "tattoo_id": "tattoo_set_0_grade_20",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": []
+    },
+    {
+      "years": 500,
+      "tattoo_id": null,
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "shelving_6",
+          "name_en": "Large Security Cabinet",
+          "name_es": "Armario de seguridad grande",
+          "item": true
+        }
+      ]
+    },
+    {
+      "years": 520,
+      "tattoo_id": "tattoo_set_0_grade_19",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": []
+    },
+    {
+      "years": 560,
+      "tattoo_id": "tattoo_set_0_grade_23",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": []
+    },
+    {
+      "years": 600,
+      "tattoo_id": "tattoo_set_0_grade_24",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": []
+    },
+    {
+      "years": 700,
+      "tattoo_id": "tattoo_set_0_grade_25",
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": []
+    },
+    {
+      "years": 800,
+      "tattoo_id": "tattoo_set_0_grade_26",
+      "mask_name_en": "Silence",
+      "mask_name_es": "Silencio",
+      "mask_rarity": "legendary",
+      "mask_image": "/authority/mask-800.webp",
+      "unlocks": []
+    },
+    {
+      "years": 950,
+      "tattoo_id": null,
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "drm14_m1",
+          "name_en": "DRM-14 Mk1",
+          "name_es": "DRM-14 Mk1",
+          "item": true
+        }
+      ]
+    },
+    {
+      "years": 975,
+      "tattoo_id": null,
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "drm14_m2",
+          "name_en": "DRM-14 Mk2",
+          "name_es": "DRM-14 Mk2",
+          "item": false
+        }
+      ]
+    },
+    {
+      "years": 1000,
+      "tattoo_id": null,
+      "mask_name_en": null,
+      "mask_name_es": null,
+      "mask_rarity": null,
+      "mask_image": null,
+      "unlocks": [
+        {
+          "id": "drm14_m3",
+          "name_en": "DRM-14 Mk3",
+          "name_es": "DRM-14 Mk3",
+          "item": false
+        }
+      ]
+    }
+  ]
+}

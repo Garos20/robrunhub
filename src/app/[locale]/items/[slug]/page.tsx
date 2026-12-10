@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { ArrowLeftIcon, ArrowRightIcon, CoinsIcon, MapPinIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, CoinsIcon, MapPinIcon, PenToolIcon } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { LoadError } from "@/components/common/load-error";
@@ -11,9 +11,9 @@ import { PendingValue } from "@/components/game/pending-value";
 import { CATEGORY_ICONS, NO_RARITY, RARITY_STYLE } from "@/components/items/item-style";
 import { Link } from "@/i18n/navigation";
 import { getItemUses } from "@/lib/data/item-uses";
-import { getItem, getItems } from "@/lib/data/items";
+import { getAuthoritySteps, getItem, getItems } from "@/lib/data/items";
 import { GAME_DATA_VERSION } from "@/lib/game-version";
-import { itemName } from "@/lib/types/items";
+import { itemDescription, itemName } from "@/lib/types/items";
 import { cn } from "@/lib/utils";
 
 type Props = PageProps<"/[locale]/items/[slug]">;
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 async function ItemDetail({ params }: Pick<Props, "params">) {
   const { slug } = await params;
-  const [t, tc, format, locale, result, all, uses] = await Promise.all([
+  const [t, tc, format, locale, result, all, uses, authority] = await Promise.all([
     getTranslations("Items"),
     getTranslations("Common"),
     getFormatter(),
@@ -35,6 +35,7 @@ async function ItemDetail({ params }: Pick<Props, "params">) {
     getItem(slug),
     getItems(),
     getItemUses(),
+    getAuthoritySteps(),
   ]);
   if (!result.ok) return <LoadError />;
   const item = result.data;
@@ -45,6 +46,8 @@ async function ItemDetail({ params }: Pick<Props, "params">) {
   const Icon = CATEGORY_ICONS[item.category];
   const money = (v: number) => t("money", { value: format.number(v) });
   const usedIn = uses.ok ? (uses.data[item.game_id] ?? []) : [];
+  const description = itemDescription(item, locale);
+  const step = authority.ok ? authority.data.find((s) => s.tattoo_id === item.game_id) : undefined;
 
   // Objetos de la misma categoría con precio parecido.
   const related = all.ok
@@ -91,7 +94,33 @@ async function ItemDetail({ params }: Pick<Props, "params">) {
           </p>
           <h1 className="text-5xl leading-[0.9] font-black uppercase md:text-7xl">{name}</h1>
           {name !== item.name_en && <p className="-mt-1 font-mono text-xs text-muted-foreground">{item.name_en}</p>}
+          {description && <p className="max-w-2xl leading-relaxed text-muted-foreground">{description}</p>}
 
+          {item.category === "tattoos" ? (
+            <div className="mt-2 flex flex-col gap-1 border bg-background/60 p-4">
+              <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                <PenToolIcon className="size-3.5 text-primary" aria-hidden />
+                {t("authority.howToGet")}
+              </p>
+              {step ? (
+                <>
+                  <p className="font-display text-4xl leading-none font-black text-primary tabular-nums">
+                    {t("authority.cost", { years: step.years })}
+                  </p>
+                  <p className="text-xs text-muted-foreground">{t("authority.howShort")}</p>
+                  <Link
+                    href={{ pathname: "/items", query: { category: "tattoos" }, hash: `authority-${step.years}` }}
+                    className="mt-1 inline-flex w-fit items-center gap-1.5 text-sm text-primary hover:underline"
+                  >
+                    {t("authority.seeLadder")}
+                    <ArrowRightIcon className="size-4" aria-hidden />
+                  </Link>
+                </>
+              ) : (
+                <p className="text-sm text-muted-foreground">{t("authority.offLadderHint")}</p>
+              )}
+            </div>
+          ) : (
           <div className="mt-2 flex flex-col gap-1 rounded-2xl border bg-background/60 p-4">
             <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
               <CoinsIcon className="size-3.5 text-primary" aria-hidden />
@@ -108,6 +137,7 @@ async function ItemDetail({ params }: Pick<Props, "params">) {
             )}
             <p className="text-xs text-muted-foreground">{t("fenceHint")}</p>
           </div>
+          )}
 
           {item.weapon && (
             <Link

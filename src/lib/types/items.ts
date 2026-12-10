@@ -44,6 +44,8 @@ export type Item = {
   weapon_mark: number | null;
   /** Nivel cuando varios objetos se llaman igual (1, 2, 3…). */
   level: number | null;
+  description_en: string | null;
+  description_es: string | null;
 };
 
 export type ItemWithWeapon = Item & { weapon: { slug: string; name_en: string } | null };
@@ -68,3 +70,17 @@ export type HeistUse = { slug: string; name_en: string; name_es: string | null; 
 
 /** Para cada id de objeto, los robos donde se usa. */
 export type ItemUses = Record<string, HeistUse[]>;
+
+/** Escalón de la escalera de autoridad de la prisión (años de condena, #). */
+export type AuthorityStep = {
+  years: number;
+  tattoo_id: string | null;
+  mask_name_en: string | null;
+  mask_name_es: string | null;
+  mask_rarity: Rarity | null;
+  mask_image: string | null;
+  unlocks: { id: string; name_en: string; name_es: string; item: boolean }[];
+};
+
+export const itemDescription = (item: Pick<Item, "description_en" | "description_es">, locale: string) =>
+  (locale === "es" && item.description_es) || item.description_en;
