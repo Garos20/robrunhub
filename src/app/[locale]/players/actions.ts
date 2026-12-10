@@ -1,8 +1,9 @@
 "use server";
 
-import { updateTag } from "next/cache";
+import { revalidateTag, updateTag } from "next/cache";
+import { after } from "next/server";
 import { redirect } from "@/i18n/navigation";
-import { lastChecked, refreshPlayers, resolveSteamId, SteamLookupError } from "@/lib/steam-players";
+import { discoverFriends, lastChecked, refreshPlayers, resolveSteamId, SteamLookupError } from "@/lib/steam-players";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export type LookupState =
@@ -29,11 +30,21 @@ export async function lookupPlayer(_prev: LookupState, formData: FormData): Prom
     }
     const { data } = await createAdminClient()
       .from("steam_players")
-      .select("is_public")
+      .select("is_public, friends_scanned_at")
       .eq("steam_id", steamId)
       .maybeSingle();
     if (!data) return { status: "error", code: "not_found" };
     if (!data.is_public) return { status: "error", code: "private" };
+    // Después de responder: sus amigos con ROB RUN y perfil público entran en el ranking.
+    if (!data.friends_scanned_at) {
+      after(async () => {
+        try {
+          if ((await discoverFriends(steamId)) > 0) revalidateTag("steam-players", "max");
+        } catch {
+          // Se reintentará en la tarea diaria.
+        }
+      });
+    }
   } catch (e) {
     if (e instanceof SteamLookupError) return { status: "error", code: e.code };
     return { status: "error", code: "steam_error" };

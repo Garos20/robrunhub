@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/common/page-header";
 import { SkeletonBlock } from "@/components/common/skeleton-block";
 import { ExternalLink, SourcesNote } from "@/components/common/sources-note";
 import { ItemsBrowser } from "@/components/items/items-browser";
+import { getItemUses } from "@/lib/data/item-uses";
 import { getItems } from "@/lib/data/items";
 import { GAME_DATA_VERSION, ROBRUNWIKI_ITEMS_URL } from "@/lib/game-version";
 
@@ -16,12 +17,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function Catalog() {
-  const [t, result] = await Promise.all([getTranslations("Items"), getItems()]);
+  const [t, result, uses] = await Promise.all([getTranslations("Items"), getItems(), getItemUses()]);
   if (!result.ok) return <LoadError />;
   if (result.data.length === 0) {
     return <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{t("empty")}</p>;
   }
-  return <ItemsBrowser items={result.data} />;
+  return <ItemsBrowser items={result.data} uses={uses.ok ? uses.data : {}} />;
 }
 
 export default async function ItemsPage() {
@@ -40,6 +41,7 @@ export default async function ItemsPage() {
       <SourcesNote>
         <p>{t.rich("sources", { wiki: (c) => <ExternalLink href={ROBRUNWIKI_ITEMS_URL}>{c}</ExternalLink> })}</p>
         <p>{tc("gameVersion", { version: GAME_DATA_VERSION })}</p>
+        <p>{t("translationNote")}</p>
       </SourcesNote>
     </div>
   );

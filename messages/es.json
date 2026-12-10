@@ -286,8 +286,8 @@
       "no_key": "La búsqueda de jugadores aún no está configurada en el servidor (falta STEAM_API_KEY).",
       "steam_error": "Steam no responde ahora mismo. Inténtalo de nuevo en un momento."
     },
-    "rankingTitle": "Ranking: más horas jugadas",
-    "rankingHint": "Jugadores buscados en la web con perfil público. Se actualiza cada día.",
+    "rankingTitle": "Top 100 en horas",
+    "rankingHint": "Los perfiles públicos que conocemos: los que se buscan en la web y sus amigos de Steam que juegan a ROB RUN. Se actualiza cada día.",
     "rankingEmpty": "Todavía no hay nadie en el ranking. ¡Busca tu perfil y sé el primero!",
     "rank": "Puesto",
     "player": "Jugador",
@@ -312,8 +312,10 @@
     "viewOnSteam": "Ver perfil en Steam",
     "notFound": "Este jugador no está en la web o su perfil es privado. Búscalo para añadirlo.",
     "privacyTitle": "Privacidad",
-    "privacy": "Solo mostramos datos públicos de Steam. Para salir del ranking, pon tus detalles de juego en privado: desaparecerás en la siguiente actualización diaria.",
-    "source": "Datos: Steam Web API. Las horas solo existen desde que Steam las cuenta; no hay estadísticas de partida (robos, dinero…) porque el juego no las publica."
+    "privacy": "Solo usamos datos públicos de Steam. Para salir del ranking, pon tus detalles de juego en privado (Steam → Editar perfil → Privacidad): desaparecerás en la siguiente actualización diaria.",
+    "source": "Datos: Steam Web API. Las horas solo existen desde que Steam las cuenta; no hay estadísticas de partida (robos, dinero…) porque el juego no las publica.",
+    "trackedCount": "{count} perfiles en seguimiento",
+    "howItGrows": "Steam no publica una lista mundial de jugadores ni de horas, así que nadie puede tener un ranking mundial completo. El nuestro crece solo: cada vez que alguien busca su perfil, añadimos a sus amigos que tienen ROB RUN, han jugado y tienen el perfil público. Cada día también miramos los amigos de los que más juegan."
   },
   "Servers": {
     "title": "Servidores",
@@ -369,6 +371,29 @@
       "approx": "Aproximado",
       "lifeStart": "Apertura",
       "lifeEnd": "Wipe"
+    },
+    "list": {
+      "title": "Lista de servidores",
+      "intro": "Servidores activos que la comunidad ha buscado en la web, con su antigüedad y cuánto les queda hasta el wipe. Busca el tuyo arriba para añadirlo. La población de cada servidor no es pública, por eso no aparece.",
+      "empty": "Todavía no hay servidores en la lista. Busca el tuyo arriba y será el primero.",
+      "noResults": "Ningún servidor coincide con la búsqueda.",
+      "region": "Región",
+      "all": "Todos",
+      "search": "Buscar por ID (p. ej. 6107)",
+      "sort": "Ordenar",
+      "sortNewest": "Más nuevos",
+      "sortWipe": "Wipe más cercano",
+      "id": "ID",
+      "life": "Vida del servidor",
+      "lifeLabel": "{pct} % de la semana de vida",
+      "age": "Antigüedad",
+      "wipeIn": "Wipe en",
+      "ago": "hace {span}",
+      "new": "Nuevo",
+      "spanDays": "{d} d {h} h",
+      "spanHours": "{h} h {m} min",
+      "spanMinutes": "{m} min",
+      "showMore": "Ver {count} más"
     }
   },
   "Admin": {
@@ -480,7 +505,8 @@
       "buildings": "Edificios",
       "property": "Casa y parcela",
       "documents": "Documentos",
-      "misc": "Otros"
+      "tattoos": "Tatuajes",
+      "junk": "Chatarra"
     },
     "rarities": {
       "common": "Común",
@@ -492,9 +518,16 @@
     "glossary": {
       "fence": "Precio del perista: lo mínimo y lo máximo que paga por el objeto. El máximo es 1,5 veces el mínimo.",
       "noPrice": "Los objetos sin precio no tienen precio de perista en los datos del juego.",
-      "names": "Los nombres están en inglés, como en los archivos del juego."
+      "names": "Los nombres en español son una traducción nuestra; el nombre original en inglés aparece en cada ficha."
     },
-    "sources": "Fuente: <wiki>ROB RUN Wiki</wiki> (catálogo sacado de los archivos del juego). Cada ficha enlaza a su página original."
+    "sources": "Fuente: <wiki>ROB RUN Wiki</wiki> (catálogo sacado de los archivos del juego). Cada ficha enlaza a su página original.",
+    "level": "Nivel {n}",
+    "translationNote": "Nombres en español traducidos por RobRun Hub: pueden no coincidir exactamente con los del juego.",
+    "byLocation": "Por ubicación",
+    "byLocationHint": "Cada llave y herramienta sirve en varios robos. Toca una tarjeta para ver el robo.",
+    "usedIn": "{count, plural, one {se usa en # robo} other {se usa en # robos}}",
+    "usedInTitle": "Dónde se usa",
+    "usedInHint": "Robos que piden este objeto como equipo."
   },
   "Ticker": {
     "live": "En directo",

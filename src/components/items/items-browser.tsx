@@ -1,21 +1,21 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BoxIcon, SearchIcon } from "lucide-react";
+import { BoxIcon, MapPinIcon, SearchIcon } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { GameImage } from "@/components/game/game-image";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Link } from "@/i18n/navigation";
 import { compareNullable, normalize } from "@/lib/text";
-import { ITEM_CATEGORIES, itemName, RARITIES, type Item, type ItemCategory, type Rarity } from "@/lib/types/items";
+import { ITEM_CATEGORIES, itemName, RARITIES, type Item, type ItemCategory, type ItemUses, type Rarity } from "@/lib/types/items";
 import { cn } from "@/lib/utils";
 import { CATEGORY_ICONS, NO_RARITY, RARITY_STYLE } from "./item-style";
 
 const PAGE = 60;
 type Sort = "price_desc" | "price_asc" | "name";
 
-export function ItemsBrowser({ items }: { items: Item[] }) {
+export function ItemsBrowser({ items, uses }: { items: Item[]; uses: ItemUses }) {
   const t = useTranslations("Items");
   const locale = useLocale();
   const format = useFormatter();
@@ -175,6 +175,11 @@ export function ItemsBrowser({ items }: { items: Item[] }) {
                   </div>
                   <div className="flex flex-1 flex-col gap-1 p-3">
                     <p className="line-clamp-2 text-sm leading-tight font-semibold">{name}</p>
+                    {item.level !== null && (
+                      <p className="w-fit border border-primary/40 px-1.5 font-mono text-[10px] text-primary uppercase">
+                        {t("level", { n: item.level })}
+                      </p>
+                    )}
                     <p className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                       <Icon className="size-3" aria-hidden />
                       {t(`categories.${item.category}`)}
@@ -194,6 +199,10 @@ export function ItemsBrowser({ items }: { items: Item[] }) {
         </ul>
       )}
 
+      {(category === "keys" || category === "break_in" || category === "tools") && (
+        <KeyLocations items={visible.filter((i) => (uses[i.game_id]?.length ?? 0) > 0)} uses={uses} />
+      )}
+
       {shown < visible.length && (
         <button
           type="button"
@@ -204,5 +213,54 @@ export function ItemsBrowser({ items }: { items: Item[] }) {
         </button>
       )}
     </div>
+  );
+}
+
+/** Cada llave o herramienta, una tarjeta por robo donde se usa (como en el juego). */
+function KeyLocations({ items, uses }: { items: Item[]; uses: ItemUses }) {
+  const t = useTranslations("Items");
+  const locale = useLocale();
+  if (items.length === 0) return null;
+  return (
+    <section aria-labelledby="by-location" className="flex flex-col gap-4">
+      <div>
+        <h2 id="by-location" className="flex items-center gap-3 font-display text-3xl font-black uppercase">
+          <span aria-hidden className="hazard h-3 w-8" />
+          {t("byLocation")}
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">{t("byLocationHint")}</p>
+      </div>
+      {items.map((item) => {
+        const style = item.rarity ? RARITY_STYLE[item.rarity] : NO_RARITY;
+        const name = itemName(item, locale);
+        const list = uses[item.game_id] ?? [];
+        return (
+          <div key={item.id} className="flex flex-col gap-2">
+            <p className="hud-label text-foreground">
+              {name} · {t("usedIn", { count: list.length })}
+            </p>
+            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+              {list.map((h) => (
+                <li key={h.slug}>
+                  <Link
+                    href={{ pathname: "/heists", hash: h.slug }}
+                    className={cn("group flex h-full items-center gap-3 hud-panel p-3 transition-colors hover:border-primary/50", style.border)}
+                  >
+                    <GameImage src={item.image_url} alt="" className="size-12 shrink-0" fallback={<BoxIcon className="size-8 text-muted-foreground/50" aria-hidden />} />
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm font-semibold">{name}</span>
+                      <span className="flex items-center gap-1 text-xs text-muted-foreground group-hover:text-primary">
+                        <MapPinIcon className="size-3 shrink-0" aria-hidden />
+                        <span className="truncate">{(locale === "es" && h.name_es) || h.name_en}</span>
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </section>
   );
 }

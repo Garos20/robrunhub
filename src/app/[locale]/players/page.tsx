@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { MoreInfo } from "@/components/common/more-info";
 import { PageHeader } from "@/components/common/page-header";
+import { SectionTitle } from "@/components/common/section-title";
 import { SkeletonBlock } from "@/components/common/skeleton-block";
 import { PlayerSearch } from "@/components/players/player-search";
 import { Ranking } from "@/components/players/ranking";
@@ -21,13 +22,13 @@ async function RankingPage({ searchParams }: Pick<PageProps<"/[locale]/players">
 export default async function PlayersPage({ searchParams }: PageProps<"/[locale]/players">) {
   const t = await getTranslations("Players");
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-8 px-4 py-10 md:py-14">
+    <div className="mx-auto flex max-w-5xl flex-col gap-10 px-4 py-10 md:py-14">
       <PageHeader title={t("title")} subtitle={t("subtitle")} image="/backgrounds/players.webp" navKey="players" />
       <PlayerSearch />
       <section className="flex flex-col gap-4">
         <div>
-          <h2 className="text-xl font-semibold uppercase">{t("rankingTitle")}</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{t("rankingHint")}</p>
+          <SectionTitle index="01" title={t("rankingTitle")} />
+          <p className="-mt-3 text-sm text-muted-foreground">{t("rankingHint")}</p>
         </div>
         <Suspense fallback={<SkeletonBlock className="h-96" />}>
           <RankingPage searchParams={searchParams} />
@@ -35,6 +36,7 @@ export default async function PlayersPage({ searchParams }: PageProps<"/[locale]
       </section>
       <MoreInfo>
         <p>{t("whyNoName")}</p>
+        <p>{t("howItGrows")}</p>
         <p>{t("privacy")}</p>
         <p>{t("source")}</p>
       </MoreInfo>

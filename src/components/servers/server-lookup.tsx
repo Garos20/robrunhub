@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { LoaderIcon, SearchIcon } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
 import { Countdown } from "./countdown";
 
 type Estimate =
@@ -20,6 +21,7 @@ const subscribe = (cb: () => void) => {
 export function ServerLookup() {
   const t = useTranslations("Servers.lookup");
   const format = useFormatter();
+  const router = useRouter();
   const [value, setValue] = useState("");
   const [state, setState] = useState<State>({ status: "idle" });
   const now = useSyncExternalStore(subscribe, () => Math.floor(Date.now() / 30_000) * 30_000, () => null);
@@ -32,7 +34,10 @@ export function ServerLookup() {
       const res = await fetch(`/api/server-estimate?id=${encodeURIComponent(value)}`);
       if (res.status === 400) return setState({ status: "done", data: { known: false, reason: "bad_id" } });
       if (!res.ok) throw new Error();
-      setState({ status: "done", data: (await res.json()) as Estimate });
+      const data = (await res.json()) as Estimate;
+      setState({ status: "done", data });
+      // El servidor se guarda en la lista comunitaria: se vuelve a pedir la página para verlo.
+      if (data.known) setTimeout(() => router.refresh(), 1500);
     } catch {
       setState({ status: "error" });
     }

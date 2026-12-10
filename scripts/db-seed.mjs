@@ -58,6 +58,7 @@ const items = itemSeed.items.map((item) => {
   const weapon = m && prefixes.find((p) => p.prefix === m[1]);
   return {
     name_es: null,
+    level: null,
     ...item,
     weapon_id: weapon ? weapon.id : null,
     weapon_mark: weapon ? Number(m[2]) : null,
@@ -68,6 +69,17 @@ for (let i = 0; i < items.length; i += 200) {
   if (error) fail("objetos", error);
 }
 console.log(`Objetos: ${items.length} (${items.filter((i) => i.weapon_id).length} enlazados con armas)`);
+
+// Quitar los objetos que ya no están en la semilla (entradas internas retiradas)
+const { data: existing, error: exError } = await db.from("items").select("game_id");
+if (exError) fail("objetos existentes", exError);
+const keep = new Set(items.map((i) => i.game_id));
+const stale = existing.map((r) => r.game_id).filter((id) => !keep.has(id));
+for (let i = 0; i < stale.length; i += 100) {
+  const { error } = await db.from("items").delete().in("game_id", stale.slice(i, i + 100));
+  if (error) fail("borrar objetos retirados", error);
+}
+if (stale.length) console.log(`Objetos retirados: ${stale.length}`);
 
 // Icono de cada versión de arma
 let marksWithIcon = 0;

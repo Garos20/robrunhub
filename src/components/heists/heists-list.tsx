@@ -117,7 +117,7 @@ function HeistCard({ heist, tier }: { heist: Heist; tier: HeistTier }) {
   const { loot_min: min, loot_max: max } = heist;
 
   return (
-    <li className="group flex flex-col gap-4 hud-panel p-4 transition-colors hover:border-primary/40">
+    <li id={heist.slug} className="group flex scroll-mt-28 flex-col gap-4 hud-panel p-4 transition-colors hover:border-primary/40 target:border-primary">
       <div className="flex items-start gap-3">
         <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-xl border", style.bg, style.ring)}>
           <Place className={cn("size-5", style.text)} aria-hidden />

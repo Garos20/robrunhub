@@ -286,8 +286,8 @@
       "no_key": "Player search isn't set up on the server yet (STEAM_API_KEY is missing).",
       "steam_error": "Steam isn't responding right now. Please try again in a moment."
     },
-    "rankingTitle": "Ranking: most hours played",
-    "rankingHint": "Players looked up on the site with a public profile. Updated daily.",
+    "rankingTitle": "Top 100 by hours",
+    "rankingHint": "The public profiles we know: those searched on the site and their Steam friends who play ROB RUN. Updated daily.",
     "rankingEmpty": "Nobody is in the ranking yet. Look up your profile and be the first!",
     "rank": "Rank",
     "player": "Player",
@@ -312,8 +312,10 @@
     "viewOnSteam": "View Steam profile",
     "notFound": "This player isn't on the site or their profile is private. Search for them to add them.",
     "privacyTitle": "Privacy",
-    "privacy": "We only show public Steam data. To leave the ranking, set your game details to private: you'll disappear at the next daily update.",
-    "source": "Data: Steam Web API. Hours only exist since Steam started counting them; there are no match stats (heists, money…) because the game doesn't publish them."
+    "privacy": "We only use public Steam data. To leave the ranking, set your game details to private (Steam → Edit profile → Privacy): you'll disappear at the next daily update.",
+    "source": "Data: Steam Web API. Hours only exist since Steam started counting them; there are no match stats (heists, money…) because the game doesn't publish them.",
+    "trackedCount": "{count} profiles tracked",
+    "howItGrows": "Steam doesn't publish a worldwide list of players or hours, so nobody can have a complete global ranking. Ours grows by itself: whenever someone searches their profile, we add their friends who own ROB RUN, have played it and have a public profile. Every day we also check the friends of the top players."
   },
   "Servers": {
     "title": "Servers",
@@ -369,6 +371,29 @@
       "approx": "Approximate",
       "lifeStart": "Opened",
       "lifeEnd": "Wipe"
+    },
+    "list": {
+      "title": "Server list",
+      "intro": "Active servers the community has looked up on the site, with their age and how long until their wipe. Search yours above to add it. Per-server population isn't public, so it isn't shown.",
+      "empty": "No servers in the list yet. Search yours above and it'll be the first.",
+      "noResults": "No server matches your search.",
+      "region": "Region",
+      "all": "All",
+      "search": "Search by ID (e.g. 6107)",
+      "sort": "Sort",
+      "sortNewest": "Newest",
+      "sortWipe": "Wipe soonest",
+      "id": "ID",
+      "life": "Server life",
+      "lifeLabel": "{pct}% of its week of life",
+      "age": "Age",
+      "wipeIn": "Wipe in",
+      "ago": "{span} ago",
+      "new": "New",
+      "spanDays": "{d} d {h} h",
+      "spanHours": "{h} h {m} min",
+      "spanMinutes": "{m} min",
+      "showMore": "Show {count} more"
     }
   },
   "Admin": {
@@ -480,7 +505,8 @@
       "buildings": "Buildings",
       "property": "Home & plot",
       "documents": "Documents",
-      "misc": "Misc"
+      "tattoos": "Tattoos",
+      "junk": "Junk"
     },
     "rarities": {
       "common": "Common",
@@ -492,9 +518,16 @@
     "glossary": {
       "fence": "Fence price: the lowest and highest the fence pays for the item. The highest is 1.5× the lowest.",
       "noPrice": "Items without a price have no fence price in the game data.",
-      "names": "Names are in English, as in the game files."
+      "names": "Names come from the game files."
     },
-    "sources": "Source: <wiki>ROB RUN Wiki</wiki> (catalog taken from the game files). Every item links to its original page."
+    "sources": "Source: <wiki>ROB RUN Wiki</wiki> (catalog taken from the game files). Every item links to its original page.",
+    "level": "Level {n}",
+    "translationNote": "Spanish names are translated by RobRun Hub and may not match the game exactly.",
+    "byLocation": "By location",
+    "byLocationHint": "Each key and tool works in several heists. Tap a card to see the heist.",
+    "usedIn": "{count, plural, one {used in # heist} other {used in # heists}}",
+    "usedInTitle": "Where it is used",
+    "usedInHint": "Heists that require this item as gear."
   },
   "Ticker": {
     "live": "Live",

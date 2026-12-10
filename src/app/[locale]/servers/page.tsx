@@ -7,7 +7,9 @@ import { PageHeader } from "@/components/common/page-header";
 import { SectionTitle } from "@/components/common/section-title";
 import { SkeletonBlock } from "@/components/common/skeleton-block";
 import { Countdown } from "@/components/servers/countdown";
+import { ServerList } from "@/components/servers/server-list";
 import { ServerLookup } from "@/components/servers/server-lookup";
+import { getActiveServers } from "@/lib/data/game-servers";
 import { getIncidents, getRecentWipes, getServerStatus, ROBRUNSTATUS_URL, type ServerStatus } from "@/lib/robrunstatus";
 import { cn } from "@/lib/utils";
 
@@ -180,6 +182,12 @@ async function History() {
   );
 }
 
+async function CommunityList() {
+  const result = await getActiveServers();
+  if (!result.ok) return <LoadError />;
+  return <ServerList servers={result.data} />;
+}
+
 export default async function ServersPage() {
   const t = await getTranslations("Servers");
   return (
@@ -202,8 +210,16 @@ export default async function ServersPage() {
         </div>
       </section>
 
+      <section aria-labelledby="servers-list">
+        <SectionTitle index="02" id="servers-list" title={t("list.title")} />
+        <p className="-mt-3 mb-5 max-w-3xl text-sm text-muted-foreground">{t("list.intro")}</p>
+        <Suspense fallback={<SkeletonBlock className="h-96" />}>
+          <CommunityList />
+        </Suspense>
+      </section>
+
       <section aria-labelledby="servers-history">
-        <SectionTitle index="02" id="servers-history" title={t("historyTitle")} />
+        <SectionTitle index="03" id="servers-history" title={t("historyTitle")} />
         <Suspense fallback={<SkeletonBlock className="h-80" />}>
           <History />
         </Suspense>

@@ -1,6 +1,5 @@
 import {
   BombIcon,
-  BoxIcon,
   CarIcon,
   CircleDotIcon,
   CrosshairIcon,
@@ -15,8 +14,10 @@ import {
   HouseIcon,
   KeyIcon,
   PackageIcon,
+  PenToolIcon,
   ShieldIcon,
   SirenIcon,
+  Trash2Icon,
   WarehouseIcon,
   WrenchIcon,
   type LucideIcon,
@@ -43,7 +44,8 @@ export const CATEGORY_ICONS: Record<ItemCategory, LucideIcon> = {
   buildings: WarehouseIcon,
   property: HouseIcon,
   documents: FileTextIcon,
-  misc: BoxIcon,
+  tattoos: PenToolIcon,
+  junk: Trash2Icon,
 };
 
 // Colores de rareza (como en el juego: de gris a rojo). Siempre van con el nombre escrito.

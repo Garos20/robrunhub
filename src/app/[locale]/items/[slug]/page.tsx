@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { ArrowLeftIcon, ArrowRightIcon, CoinsIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, CoinsIcon, MapPinIcon } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { LoadError } from "@/components/common/load-error";
@@ -10,6 +10,7 @@ import { GameImage } from "@/components/game/game-image";
 import { PendingValue } from "@/components/game/pending-value";
 import { CATEGORY_ICONS, NO_RARITY, RARITY_STYLE } from "@/components/items/item-style";
 import { Link } from "@/i18n/navigation";
+import { getItemUses } from "@/lib/data/item-uses";
 import { getItem, getItems } from "@/lib/data/items";
 import { GAME_DATA_VERSION } from "@/lib/game-version";
 import { itemName } from "@/lib/types/items";
@@ -26,13 +27,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 async function ItemDetail({ params }: Pick<Props, "params">) {
   const { slug } = await params;
-  const [t, tc, format, locale, result, all] = await Promise.all([
+  const [t, tc, format, locale, result, all, uses] = await Promise.all([
     getTranslations("Items"),
     getTranslations("Common"),
     getFormatter(),
     getLocale(),
     getItem(slug),
     getItems(),
+    getItemUses(),
   ]);
   if (!result.ok) return <LoadError />;
   const item = result.data;
@@ -42,6 +44,7 @@ async function ItemDetail({ params }: Pick<Props, "params">) {
   const style = item.rarity ? RARITY_STYLE[item.rarity] : NO_RARITY;
   const Icon = CATEGORY_ICONS[item.category];
   const money = (v: number) => t("money", { value: format.number(v) });
+  const usedIn = uses.ok ? (uses.data[item.game_id] ?? []) : [];
 
   // Objetos de la misma categoría con precio parecido.
   const related = all.ok
@@ -80,8 +83,14 @@ async function ItemDetail({ params }: Pick<Props, "params">) {
               <Icon className="size-3.5" aria-hidden />
               {t(`categories.${item.category}`)}
             </Link>
+            {item.level !== null && (
+              <span className="border border-primary/40 bg-background/60 px-2.5 py-0.5 font-mono text-xs text-primary uppercase">
+                {t("level", { n: item.level })}
+              </span>
+            )}
           </p>
-          <h1 className="text-4xl font-bold uppercase md:text-6xl">{name}</h1>
+          <h1 className="text-5xl leading-[0.9] font-black uppercase md:text-7xl">{name}</h1>
+          {name !== item.name_en && <p className="-mt-1 font-mono text-xs text-muted-foreground">{item.name_en}</p>}
 
           <div className="mt-2 flex flex-col gap-1 rounded-2xl border bg-background/60 p-4">
             <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -111,6 +120,33 @@ async function ItemDetail({ params }: Pick<Props, "params">) {
           )}
         </div>
       </header>
+
+      {usedIn.length > 0 && (
+        <section aria-labelledby="used-in" className="flex flex-col gap-3">
+          <div>
+            <h2 id="used-in" className="font-display text-3xl font-black uppercase">
+              {t("usedInTitle")} <span className="text-primary">· {usedIn.length}</span>
+            </h2>
+            <p className="text-sm text-muted-foreground">{t("usedInHint")}</p>
+          </div>
+          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {usedIn.map((h) => (
+              <li key={h.slug}>
+                <Link
+                  href={{ pathname: "/heists", hash: h.slug }}
+                  className="group flex items-center gap-3 hud-panel p-3 transition-colors hover:border-primary/50"
+                >
+                  <MapPinIcon className="size-4 shrink-0 text-primary" aria-hidden />
+                  <span className="min-w-0 flex-1 truncate text-sm font-semibold group-hover:text-primary">
+                    {(locale === "es" && h.name_es) || h.name_en}
+                  </span>
+                  <ArrowRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section aria-labelledby="related" className="flex flex-col gap-3">
@@ -151,6 +187,7 @@ async function ItemDetail({ params }: Pick<Props, "params">) {
         )}
         <p>{tc("gameVersion", { version: GAME_DATA_VERSION })}</p>
         <p>{t("imageCredit")}</p>
+        {locale === "es" && item.name_es && <p>{t("translationNote")}</p>}
       </SourcesNote>
     </article>
   );

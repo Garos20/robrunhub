@@ -2,8 +2,8 @@
  "_info": {
   "source": "ROB RUN Wiki — https://robrunwiki.com/en/data/ (items.csv, archivos del juego v0.7.0). Condición: citar «ROB RUN Wiki» con enlace a la página de cada objeto.",
   "images": "Iconos del juego (© Kefir) obtenidos de https://robrunwiki.com/icons/<game_id>.png y convertidos a WebP",
-  "excluded": "Categorías NPC y «Muebles y objetos» (no son objetos del inventario).",
-  "changes": "Categorías y rarezas traducidas a claves propias; precios sin cambios."
+  "excluded": "Categorías NPC y «Muebles y objetos» (no son objetos del inventario) y 6 entradas internas: skin_center_sample_offer, vendor_card, vendor_tree_unknown_item, tattoo_unlock, tattoo_unlock_point, drill_target.",
+  "changes": "Categorías y rarezas traducidas a claves propias; tatuajes y chatarra en categorías propias; nivel sacado del id cuando varios objetos se llaman igual; algunos nombres aclarados; nombres en español traducidos por RobRun Hub (no oficiales). Precios sin cambios."
  },
  "items": [
   {
@@ -15,7 +15,9 @@
    "fence_min": 1500,
    "fence_max": 2250,
    "image_url": "/items/action_camera_1_cumulative.webp",
-   "source_url": "https://robrunwiki.com/items/action_camera_1_cumulative/"
+   "source_url": "https://robrunwiki.com/items/action_camera_1_cumulative/",
+   "name_es": "Cámara de acción",
+   "level": null
   },
   {
    "game_id": "afak_1",
@@ -26,7 +28,9 @@
    "fence_min": 200,
    "fence_max": 300,
    "image_url": "/items/afak_1.webp",
-   "source_url": "https://robrunwiki.com/items/afak_1/"
+   "source_url": "https://robrunwiki.com/items/afak_1/",
+   "name_es": "AFAK",
+   "level": null
   },
   {
    "game_id": "alcohol_10",
@@ -37,7 +41,9 @@
    "fence_min": 4760,
    "fence_max": 7140,
    "image_url": "/items/alcohol_10.webp",
-   "source_url": "https://robrunwiki.com/items/alcohol_10/"
+   "source_url": "https://robrunwiki.com/items/alcohol_10/",
+   "name_es": "Botella Old Pocket",
+   "level": null
   },
   {
    "game_id": "alcohol_11",
@@ -48,7 +54,9 @@
    "fence_min": 5360,
    "fence_max": 8040,
    "image_url": "/items/alcohol_11.webp",
-   "source_url": "https://robrunwiki.com/items/alcohol_11/"
+   "source_url": "https://robrunwiki.com/items/alcohol_11/",
+   "name_es": "Botella Rosefield",
+   "level": null
   },
   {
    "game_id": "alcohol_12",
@@ -59,7 +67,9 @@
    "fence_min": 23960,
    "fence_max": 35940,
    "image_url": "/items/alcohol_12.webp",
-   "source_url": "https://robrunwiki.com/items/alcohol_12/"
+   "source_url": "https://robrunwiki.com/items/alcohol_12/",
+   "name_es": "Botella Krystal Authority",
+   "level": null
   },
   {
    "game_id": "alcohol_13",
@@ -70,7 +80,9 @@
    "fence_min": 27140,
    "fence_max": 40710,
    "image_url": "/items/alcohol_13.webp",
-   "source_url": "https://robrunwiki.com/items/alcohol_13/"
+   "source_url": "https://robrunwiki.com/items/alcohol_13/",
+   "name_es": "Botella Amber Shift",
+   "level": null
   },
   {
    "game_id": "alcohol_14",
@@ -81,7 +93,9 @@
    "fence_min": 26160,
    "fence_max": 39240,
    "image_url": "/items/alcohol_14.webp",
-   "source_url": "https://robrunwiki.com/items/alcohol_14/"
+   "source_url": "https://robrunwiki.com/items/alcohol_14/",
+   "name_es": "Botella Velvet Dynasty",
+   "level": null
   },
   {
    "game_id": "alcohol_15",
@@ -92,7 +106,9 @@
    "fence_min": 200000,
    "fence_max": 300000,
    "image_url": "/items/alcohol_15.webp",
-   "source_url": "https://robrunwiki.com/items/alcohol_15/"
+   "source_url": "https://robrunwiki.com/items/alcohol_15/",
+   "name_es": "Botella King’s Reserve",
+   "level": null
   },
   {
    "game_id": "alcohol_1",
@@ -103,7 +119,9 @@
    "fence_min": 306,
    "fence_max": 459,
    "image_url": "/items/alcohol_1.webp",
-   "source_url": "https://robrunwiki.com/items/alcohol_1/"
+   "source_url": "https://robrunwiki.com/items/alcohol_1/",
+   "name_es": "Botella Black Pirate",
+   "level": null
   },
   {
    "game_id": "alcohol_2",
@@ -114,7 +132,9 @@
    "fence_min": 4590,
    "fence_max": 6885,
    "image_url": "/items/alcohol_2.webp",
-   "source_url": "https://robrunwiki.com/items/alcohol_2/"
+   "source_url": "https://robrunwiki.com/items/alcohol_2/",
+   "name_es": "Botella Happy Forester",
+   "level": null
   },
   {
    "game_id": "alcohol_3",
@@ -125,7 +145,9 @@
    "fence_min": 330,
    "fence_max": 495,
    "image_url": "/items/alcohol_3.webp",
-   "source_url": "https://robrunwiki.com/items/alcohol_3/"
+   "source_url": "https://robrunwiki.com/items/alcohol_3/",
+   "name_es": "Botella Diamond Breeze",
+   "level": null
   },
   {
    "game_id": "alcohol_4",
@@ -136,7 +158,9 @@
    "fence_min": 290,
    "fence_max": 435,
    "image_url": "/items/alcohol_4.webp",
-   "source_url": "https://robrunwiki.com/items/alcohol_4/"
+   "source_url": "https://robrunwiki.com/items/alcohol_4/",
+   "name_es": "Botella Krystal Light",
+   "level": null
   },
   {
    "game_id": "alcohol_5",
@@ -147,7 +171,9 @@
    "fence_min": 27700,
    "fence_max": 41550,
    "image_url": "/items/alcohol_5.webp",
-   "source_url": "https://robrunwiki.com/items/alcohol_5/"
+   "source_url": "https://robrunwiki.com/items/alcohol_5/",
+   "name_es": "Botella Golden Jaguar",
+   "level": null
   },
   {
    "game_id": "alcohol_6",
@@ -158,7 +184,9 @@
    "fence_min": 5116,
    "fence_max": 7674,
    "image_url": "/items/alcohol_6.webp",
-   "source_url": "https://robrunwiki.com/items/alcohol_6/"
+   "source_url": "https://robrunwiki.com/items/alcohol_6/",
+   "name_es": "Botella Eclipse",
+   "level": null
   },
   {
    "game_id": "alcohol_7",
@@ -169,7 +197,9 @@
    "fence_min": 312,
    "fence_max": 468,
    "image_url": "/items/alcohol_7.webp",
-   "source_url": "https://robrunwiki.com/items/alcohol_7/"
+   "source_url": "https://robrunwiki.com/items/alcohol_7/",
+   "name_es": "Botella de vino fino",
+   "level": null
   },
   {
    "game_id": "alcohol_8",
@@ -180,7 +210,9 @@
    "fence_min": 344,
    "fence_max": 516,
    "image_url": "/items/alcohol_8.webp",
-   "source_url": "https://robrunwiki.com/items/alcohol_8/"
+   "source_url": "https://robrunwiki.com/items/alcohol_8/",
+   "name_es": "Botella de Severka",
+   "level": null
   },
   {
    "game_id": "alcohol_9",
@@ -191,7 +223,9 @@
    "fence_min": 316,
    "fence_max": 474,
    "image_url": "/items/alcohol_9.webp",
-   "source_url": "https://robrunwiki.com/items/alcohol_9/"
+   "source_url": "https://robrunwiki.com/items/alcohol_9/",
+   "name_es": "Botella Omega",
+   "level": null
   },
   {
    "game_id": "alcohol_box_1",
@@ -202,7 +236,9 @@
    "fence_min": 50,
    "fence_max": 75,
    "image_url": "/items/alcohol_box_1.webp",
-   "source_url": "https://robrunwiki.com/items/alcohol_box_1/"
+   "source_url": "https://robrunwiki.com/items/alcohol_box_1/",
+   "name_es": "Alcohol",
+   "level": null
   },
   {
    "game_id": "antique_1",
@@ -213,7 +249,9 @@
    "fence_min": 4300,
    "fence_max": 6450,
    "image_url": "/items/antique_1.webp",
-   "source_url": "https://robrunwiki.com/items/antique_1/"
+   "source_url": "https://robrunwiki.com/items/antique_1/",
+   "name_es": "Estatua de deidad",
+   "level": null
   },
   {
    "game_id": "antique_2",
@@ -224,7 +262,9 @@
    "fence_min": 4666,
    "fence_max": 6999,
    "image_url": "/items/antique_2.webp",
-   "source_url": "https://robrunwiki.com/items/antique_2/"
+   "source_url": "https://robrunwiki.com/items/antique_2/",
+   "name_es": "Estatua de gato dorado",
+   "level": null
   },
   {
    "game_id": "antique_3",
@@ -235,7 +275,9 @@
    "fence_min": 286,
    "fence_max": 429,
    "image_url": "/items/antique_3.webp",
-   "source_url": "https://robrunwiki.com/items/antique_3/"
+   "source_url": "https://robrunwiki.com/items/antique_3/",
+   "name_es": "Figura de madera",
+   "level": null
   },
   {
    "game_id": "antique_4",
@@ -246,7 +288,9 @@
    "fence_min": 27420,
    "fence_max": 41130,
    "image_url": "/items/antique_4.webp",
-   "source_url": "https://robrunwiki.com/items/antique_4/"
+   "source_url": "https://robrunwiki.com/items/antique_4/",
+   "name_es": "Estatua de doncella de piedra",
+   "level": null
   },
   {
    "game_id": "antique_5",
@@ -257,7 +301,9 @@
    "fence_min": 346,
    "fence_max": 519,
    "image_url": "/items/antique_5.webp",
-   "source_url": "https://robrunwiki.com/items/antique_5/"
+   "source_url": "https://robrunwiki.com/items/antique_5/",
+   "name_es": "Tótem de madera",
+   "level": null
   },
   {
    "game_id": "antique_6",
@@ -268,7 +314,9 @@
    "fence_min": 320,
    "fence_max": 480,
    "image_url": "/items/antique_6.webp",
-   "source_url": "https://robrunwiki.com/items/antique_6/"
+   "source_url": "https://robrunwiki.com/items/antique_6/",
+   "name_es": "Jarra de cobre",
+   "level": null
   },
   {
    "game_id": "antique_set_1",
@@ -279,7 +327,9 @@
    "fence_min": 50,
    "fence_max": 75,
    "image_url": "/items/antique_set_1.webp",
-   "source_url": "https://robrunwiki.com/items/antique_set_1/"
+   "source_url": "https://robrunwiki.com/items/antique_set_1/",
+   "name_es": "Antigüedades baratas",
+   "level": null
   },
   {
    "game_id": "apscalar_m1",
@@ -290,7 +340,9 @@
    "fence_min": 46000,
    "fence_max": 69000,
    "image_url": "/items/apscalar_m1.webp",
-   "source_url": "https://robrunwiki.com/items/apscalar_m1/"
+   "source_url": "https://robrunwiki.com/items/apscalar_m1/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "apscalar_m2",
@@ -301,7 +353,9 @@
    "fence_min": 46000,
    "fence_max": 69000,
    "image_url": "/items/apscalar_m2.webp",
-   "source_url": "https://robrunwiki.com/items/apscalar_m2/"
+   "source_url": "https://robrunwiki.com/items/apscalar_m2/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "apscalar_m3",
@@ -312,7 +366,9 @@
    "fence_min": 46000,
    "fence_max": 69000,
    "image_url": "/items/apscalar_m3.webp",
-   "source_url": "https://robrunwiki.com/items/apscalar_m3/"
+   "source_url": "https://robrunwiki.com/items/apscalar_m3/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "armor_plate_1",
@@ -323,7 +379,9 @@
    "fence_min": 400,
    "fence_max": 600,
    "image_url": "/items/armor_plate_1.webp",
-   "source_url": "https://robrunwiki.com/items/armor_plate_1/"
+   "source_url": "https://robrunwiki.com/items/armor_plate_1/",
+   "name_es": "Placa de acero",
+   "level": null
   },
   {
    "game_id": "atm",
@@ -334,7 +392,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/atm.webp",
-   "source_url": "https://robrunwiki.com/items/atm/"
+   "source_url": "https://robrunwiki.com/items/atm/",
+   "name_es": "Cajero automático",
+   "level": null
   },
   {
    "game_id": "auto_flipper_1",
@@ -345,7 +405,9 @@
    "fence_min": 64000,
    "fence_max": 96000,
    "image_url": "/items/auto_flipper_1.webp",
-   "source_url": "https://robrunwiki.com/items/auto_flipper_1/"
+   "source_url": "https://robrunwiki.com/items/auto_flipper_1/",
+   "name_es": "Inhibidor",
+   "level": null
   },
   {
    "game_id": "bank_cargo_cashbag",
@@ -356,7 +418,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/bank_cargo_cashbag.webp",
-   "source_url": "https://robrunwiki.com/items/bank_cargo_cashbag/"
+   "source_url": "https://robrunwiki.com/items/bank_cargo_cashbag/",
+   "name_es": "Saco de dinero del banco",
+   "level": null
   },
   {
    "game_id": "baseball_card_1",
@@ -367,7 +431,9 @@
    "fence_min": 22556,
    "fence_max": 33834,
    "image_url": "/items/baseball_card_1.webp",
-   "source_url": "https://robrunwiki.com/items/baseball_card_1/"
+   "source_url": "https://robrunwiki.com/items/baseball_card_1/",
+   "name_es": "Cromo de Eason McKinley",
+   "level": null
   },
   {
    "game_id": "baseball_card_2",
@@ -378,7 +444,9 @@
    "fence_min": 210,
    "fence_max": 315,
    "image_url": "/items/baseball_card_2.webp",
-   "source_url": "https://robrunwiki.com/items/baseball_card_2/"
+   "source_url": "https://robrunwiki.com/items/baseball_card_2/",
+   "name_es": "Cromo de Damon Strickland",
+   "level": null
   },
   {
    "game_id": "baseball_card_3",
@@ -389,7 +457,9 @@
    "fence_min": 216,
    "fence_max": 324,
    "image_url": "/items/baseball_card_3.webp",
-   "source_url": "https://robrunwiki.com/items/baseball_card_3/"
+   "source_url": "https://robrunwiki.com/items/baseball_card_3/",
+   "name_es": "Cromo de Maxwell Rivers",
+   "level": null
   },
   {
    "game_id": "baseball_card_4",
@@ -400,7 +470,9 @@
    "fence_min": 3120,
    "fence_max": 4680,
    "image_url": "/items/baseball_card_4.webp",
-   "source_url": "https://robrunwiki.com/items/baseball_card_4/"
+   "source_url": "https://robrunwiki.com/items/baseball_card_4/",
+   "name_es": "Cromo de Trent Carver",
+   "level": null
   },
   {
    "game_id": "baseball_card_5",
@@ -411,7 +483,9 @@
    "fence_min": 3376,
    "fence_max": 5064,
    "image_url": "/items/baseball_card_5.webp",
-   "source_url": "https://robrunwiki.com/items/baseball_card_5/"
+   "source_url": "https://robrunwiki.com/items/baseball_card_5/",
+   "name_es": "Cromo de Bradley Sanderson",
+   "level": null
   },
   {
    "game_id": "baseball_card_6",
@@ -422,7 +496,9 @@
    "fence_min": 217320,
    "fence_max": 325980,
    "image_url": "/items/baseball_card_6.webp",
-   "source_url": "https://robrunwiki.com/items/baseball_card_6/"
+   "source_url": "https://robrunwiki.com/items/baseball_card_6/",
+   "name_es": "Cromo de Harley Wanger",
+   "level": null
   },
   {
    "game_id": "battle_pass_random_safe_key",
@@ -433,7 +509,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/battle_pass_random_safe_key/"
+   "source_url": "https://robrunwiki.com/items/battle_pass_random_safe_key/",
+   "name_es": "Llave de caja fuerte aleatoria",
+   "level": null
   },
   {
    "game_id": "blade_1",
@@ -444,7 +522,9 @@
    "fence_min": 504,
    "fence_max": 756,
    "image_url": "/items/blade_1.webp",
-   "source_url": "https://robrunwiki.com/items/blade_1/"
+   "source_url": "https://robrunwiki.com/items/blade_1/",
+   "name_es": "Cuchillo de colección Imperial",
+   "level": null
   },
   {
    "game_id": "blade_2",
@@ -455,7 +535,9 @@
    "fence_min": 590,
    "fence_max": 885,
    "image_url": "/items/blade_2.webp",
-   "source_url": "https://robrunwiki.com/items/blade_2/"
+   "source_url": "https://robrunwiki.com/items/blade_2/",
+   "name_es": "Cuchillo de colección Aeron",
+   "level": null
   },
   {
    "game_id": "blade_3",
@@ -466,7 +548,9 @@
    "fence_min": 5008,
    "fence_max": 7512,
    "image_url": "/items/blade_3.webp",
-   "source_url": "https://robrunwiki.com/items/blade_3/"
+   "source_url": "https://robrunwiki.com/items/blade_3/",
+   "name_es": "Cuchillo de colección Streamline",
+   "level": null
   },
   {
    "game_id": "blade_4",
@@ -477,7 +561,9 @@
    "fence_min": 5248,
    "fence_max": 7872,
    "image_url": "/items/blade_4.webp",
-   "source_url": "https://robrunwiki.com/items/blade_4/"
+   "source_url": "https://robrunwiki.com/items/blade_4/",
+   "name_es": "Cuchillo de colección Cyber",
+   "level": null
   },
   {
    "game_id": "blade_5",
@@ -488,7 +574,9 @@
    "fence_min": 27784,
    "fence_max": 41676,
    "image_url": "/items/blade_5.webp",
-   "source_url": "https://robrunwiki.com/items/blade_5/"
+   "source_url": "https://robrunwiki.com/items/blade_5/",
+   "name_es": "Cuchillo de colección Nightfall",
+   "level": null
   },
   {
    "game_id": "blade_6",
@@ -499,7 +587,9 @@
    "fence_min": 199784,
    "fence_max": 299676,
    "image_url": "/items/blade_6.webp",
-   "source_url": "https://robrunwiki.com/items/blade_6/"
+   "source_url": "https://robrunwiki.com/items/blade_6/",
+   "name_es": "Cuchillo de colección Shade",
+   "level": null
   },
   {
    "game_id": "bolt_cutter_1",
@@ -510,7 +600,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/bolt_cutter_1.webp",
-   "source_url": "https://robrunwiki.com/items/bolt_cutter_1/"
+   "source_url": "https://robrunwiki.com/items/bolt_cutter_1/",
+   "name_es": "Cizalla",
+   "level": null
   },
   {
    "game_id": "builder_cargo_charge_workbench_evaporator_slot",
@@ -521,7 +613,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/builder_cargo_charge_workbench_evaporator_slot/"
+   "source_url": "https://robrunwiki.com/items/builder_cargo_charge_workbench_evaporator_slot/",
+   "name_es": "Evaporador mejorado",
+   "level": null
   },
   {
    "game_id": "builder_cargo_charge_workbench_fan_slot",
@@ -532,7 +626,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/builder_cargo_charge_workbench_fan_slot.webp",
-   "source_url": "https://robrunwiki.com/items/builder_cargo_charge_workbench_fan_slot/"
+   "source_url": "https://robrunwiki.com/items/builder_cargo_charge_workbench_fan_slot/",
+   "name_es": "Ventilador",
+   "level": null
   },
   {
    "game_id": "builder_cargo_charge_workbench_glow_lamp_slot",
@@ -543,7 +639,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/builder_cargo_charge_workbench_glow_lamp_slot.webp",
-   "source_url": "https://robrunwiki.com/items/builder_cargo_charge_workbench_glow_lamp_slot/"
+   "source_url": "https://robrunwiki.com/items/builder_cargo_charge_workbench_glow_lamp_slot/",
+   "name_es": "Lámpara de cultivo",
+   "level": null
   },
   {
    "game_id": "builder_cargo_charge_workbench_lab_freezer_slot",
@@ -554,7 +652,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/builder_cargo_charge_workbench_lab_freezer_slot.webp",
-   "source_url": "https://robrunwiki.com/items/builder_cargo_charge_workbench_lab_freezer_slot/"
+   "source_url": "https://robrunwiki.com/items/builder_cargo_charge_workbench_lab_freezer_slot/",
+   "name_es": "Congelador industrial",
+   "level": null
   },
   {
    "game_id": "builder_cargo_charge_workbench_refrigerant_slot",
@@ -565,7 +665,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/builder_cargo_charge_workbench_refrigerant_slot/"
+   "source_url": "https://robrunwiki.com/items/builder_cargo_charge_workbench_refrigerant_slot/",
+   "name_es": "Refrigerante mejorado",
+   "level": null
   },
   {
    "game_id": "builder_cargo_charge_workbench_slot",
@@ -576,7 +678,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/builder_cargo_charge_workbench_slot.webp",
-   "source_url": "https://robrunwiki.com/items/builder_cargo_charge_workbench_slot/"
+   "source_url": "https://robrunwiki.com/items/builder_cargo_charge_workbench_slot/",
+   "name_es": "Bancal",
+   "level": null
   },
   {
    "game_id": "builder_cargo_charge_workbench_water_pump_slot",
@@ -587,7 +691,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/builder_cargo_charge_workbench_water_pump_slot.webp",
-   "source_url": "https://robrunwiki.com/items/builder_cargo_charge_workbench_water_pump_slot/"
+   "source_url": "https://robrunwiki.com/items/builder_cargo_charge_workbench_water_pump_slot/",
+   "name_es": "Bomba de agua",
+   "level": null
   },
   {
    "game_id": "builder_cargo_exchange_workbench_additional_slot",
@@ -598,7 +704,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/builder_cargo_exchange_workbench_additional_slot.webp",
-   "source_url": "https://robrunwiki.com/items/builder_cargo_exchange_workbench_additional_slot/"
+   "source_url": "https://robrunwiki.com/items/builder_cargo_exchange_workbench_additional_slot/",
+   "name_es": "Huecos adicionales",
+   "level": null
   },
   {
    "game_id": "builder_cargo_exchange_workbench_speedup",
@@ -609,7 +717,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/builder_cargo_exchange_workbench_speedup.webp",
-   "source_url": "https://robrunwiki.com/items/builder_cargo_exchange_workbench_speedup/"
+   "source_url": "https://robrunwiki.com/items/builder_cargo_exchange_workbench_speedup/",
+   "name_es": "Impresora de etiquetas",
+   "level": null
   },
   {
    "game_id": "builder_cargo_production_workbench_converter_slot",
@@ -620,7 +730,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/builder_cargo_production_workbench_converter_slot/"
+   "source_url": "https://robrunwiki.com/items/builder_cargo_production_workbench_converter_slot/",
+   "name_es": "Convertidor",
+   "level": null
   },
   {
    "game_id": "builder_cargo_production_workbench_engine_slot",
@@ -631,7 +743,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/builder_cargo_production_workbench_engine_slot/"
+   "source_url": "https://robrunwiki.com/items/builder_cargo_production_workbench_engine_slot/",
+   "name_es": "Motor industrial",
+   "level": null
   },
   {
    "game_id": "builder_cargo_production_workbench_thermometer_slot",
@@ -642,7 +756,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/builder_cargo_production_workbench_thermometer_slot/"
+   "source_url": "https://robrunwiki.com/items/builder_cargo_production_workbench_thermometer_slot/",
+   "name_es": "Termómetro",
+   "level": null
   },
   {
    "game_id": "builder_defense_panel",
@@ -653,7 +769,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/builder_defense_panel/"
+   "source_url": "https://robrunwiki.com/items/builder_defense_panel/",
+   "name_es": "Sistema de seguridad",
+   "level": null
   },
   {
    "game_id": "builder_first_aid_cabinet",
@@ -664,7 +782,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/builder_first_aid_cabinet.webp",
-   "source_url": "https://robrunwiki.com/items/builder_first_aid_cabinet/"
+   "source_url": "https://robrunwiki.com/items/builder_first_aid_cabinet/",
+   "name_es": "Botiquín de pared",
+   "level": null
   },
   {
    "game_id": "builder_special_module_slot",
@@ -675,7 +795,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/builder_special_module_slot/"
+   "source_url": "https://robrunwiki.com/items/builder_special_module_slot/",
+   "name_es": "Módulo especial",
+   "level": null
   },
   {
    "game_id": "buletti_soltempra",
@@ -686,7 +808,9 @@
    "fence_min": 4000000,
    "fence_max": 6000000,
    "image_url": "/items/buletti_soltempra.webp",
-   "source_url": "https://robrunwiki.com/items/buletti_soltempra/"
+   "source_url": "https://robrunwiki.com/items/buletti_soltempra/",
+   "name_es": "Buletti Soltempra",
+   "level": null
   },
   {
    "game_id": "burner_1",
@@ -697,7 +821,9 @@
    "fence_min": 348,
    "fence_max": 522,
    "image_url": "/items/burner_1.webp",
-   "source_url": "https://robrunwiki.com/items/burner_1/"
+   "source_url": "https://robrunwiki.com/items/burner_1/",
+   "name_es": "Hornillo de camping",
+   "level": null
   },
   {
    "game_id": "burner_2",
@@ -708,7 +834,9 @@
    "fence_min": 5220,
    "fence_max": 7830,
    "image_url": "/items/burner_2.webp",
-   "source_url": "https://robrunwiki.com/items/burner_2/"
+   "source_url": "https://robrunwiki.com/items/burner_2/",
+   "name_es": "Hornillo de campaña",
+   "level": null
   },
   {
    "game_id": "burner_3",
@@ -719,7 +847,9 @@
    "fence_min": 32904,
    "fence_max": 49356,
    "image_url": "/items/burner_3.webp",
-   "source_url": "https://robrunwiki.com/items/burner_3/"
+   "source_url": "https://robrunwiki.com/items/burner_3/",
+   "name_es": "Hornillo de alta precisión",
+   "level": null
   },
   {
    "game_id": "bush_drugs_1",
@@ -730,7 +860,9 @@
    "fence_min": 4000,
    "fence_max": 6000,
    "image_url": "/items/bush_drugs_1.webp",
-   "source_url": "https://robrunwiki.com/items/bush_drugs_1/"
+   "source_url": "https://robrunwiki.com/items/bush_drugs_1/",
+   "name_es": "Paquete de cosecha",
+   "level": null
   },
   {
    "game_id": "camera_1",
@@ -741,7 +873,9 @@
    "fence_min": 156,
    "fence_max": 234,
    "image_url": "/items/camera_1.webp",
-   "source_url": "https://robrunwiki.com/items/camera_1/"
+   "source_url": "https://robrunwiki.com/items/camera_1/",
+   "name_es": "Cámara EOS 900",
+   "level": null
   },
   {
    "game_id": "camera_2",
@@ -752,7 +886,9 @@
    "fence_min": 210,
    "fence_max": 315,
    "image_url": "/items/camera_2.webp",
-   "source_url": "https://robrunwiki.com/items/camera_2/"
+   "source_url": "https://robrunwiki.com/items/camera_2/",
+   "name_es": "Cámara ISE S770",
+   "level": null
   },
   {
    "game_id": "camera_3",
@@ -763,7 +899,9 @@
    "fence_min": 2496,
    "fence_max": 3744,
    "image_url": "/items/camera_3.webp",
-   "source_url": "https://robrunwiki.com/items/camera_3/"
+   "source_url": "https://robrunwiki.com/items/camera_3/",
+   "name_es": "Cámara CIRCUM 360",
+   "level": null
   },
   {
    "game_id": "car_cargo_1",
@@ -774,7 +912,9 @@
    "fence_min": 34600,
    "fence_max": 51900,
    "image_url": "/items/car_cargo_1.webp",
-   "source_url": "https://robrunwiki.com/items/car_cargo_1/"
+   "source_url": "https://robrunwiki.com/items/car_cargo_1/",
+   "name_es": "Baca",
+   "level": null
   },
   {
    "game_id": "car_cargo_2",
@@ -785,7 +925,9 @@
    "fence_min": 140000,
    "fence_max": 210000,
    "image_url": "/items/car_cargo_2.webp",
-   "source_url": "https://robrunwiki.com/items/car_cargo_2/"
+   "source_url": "https://robrunwiki.com/items/car_cargo_2/",
+   "name_es": "Baca reforzada",
+   "level": null
   },
   {
    "game_id": "car_device_1",
@@ -796,7 +938,9 @@
    "fence_min": 280,
    "fence_max": 420,
    "image_url": "/items/car_device_1.webp",
-   "source_url": "https://robrunwiki.com/items/car_device_1/"
+   "source_url": "https://robrunwiki.com/items/car_device_1/",
+   "name_es": "Cámara de salpicadero económica",
+   "level": null
   },
   {
    "game_id": "car_device_2",
@@ -807,7 +951,9 @@
    "fence_min": 440,
    "fence_max": 660,
    "image_url": "/items/car_device_2.webp",
-   "source_url": "https://robrunwiki.com/items/car_device_2/"
+   "source_url": "https://robrunwiki.com/items/car_device_2/",
+   "name_es": "Cámara de salpicadero",
+   "level": null
   },
   {
    "game_id": "car_device_3",
@@ -818,7 +964,9 @@
    "fence_min": 3520,
    "fence_max": 5280,
    "image_url": "/items/car_device_3.webp",
-   "source_url": "https://robrunwiki.com/items/car_device_3/"
+   "source_url": "https://robrunwiki.com/items/car_device_3/",
+   "name_es": "Cámara de salpicadero premium",
+   "level": null
   },
   {
    "game_id": "car_device_4",
@@ -829,7 +977,9 @@
    "fence_min": 4080,
    "fence_max": 6120,
    "image_url": "/items/car_device_4.webp",
-   "source_url": "https://robrunwiki.com/items/car_device_4/"
+   "source_url": "https://robrunwiki.com/items/car_device_4/",
+   "name_es": "Radio de coche barata",
+   "level": null
   },
   {
    "game_id": "car_device_5",
@@ -840,7 +990,9 @@
    "fence_min": 21280,
    "fence_max": 31920,
    "image_url": "/items/car_device_5.webp",
-   "source_url": "https://robrunwiki.com/items/car_device_5/"
+   "source_url": "https://robrunwiki.com/items/car_device_5/",
+   "name_es": "Radio de coche",
+   "level": null
   },
   {
    "game_id": "car_device_6",
@@ -851,7 +1003,9 @@
    "fence_min": 25680,
    "fence_max": 38520,
    "image_url": "/items/car_device_6.webp",
-   "source_url": "https://robrunwiki.com/items/car_device_6/"
+   "source_url": "https://robrunwiki.com/items/car_device_6/",
+   "name_es": "Radio de coche premium",
+   "level": null
   },
   {
    "game_id": "car_ecu_1",
@@ -862,7 +1016,9 @@
    "fence_min": 5600,
    "fence_max": 8400,
    "image_url": "/items/car_ecu_1.webp",
-   "source_url": "https://robrunwiki.com/items/car_ecu_1/"
+   "source_url": "https://robrunwiki.com/items/car_ecu_1/",
+   "name_es": "Centralita",
+   "level": null
   },
   {
    "game_id": "car_ecu_2",
@@ -873,7 +1029,9 @@
    "fence_min": 30000,
    "fence_max": 45000,
    "image_url": "/items/car_ecu_2.webp",
-   "source_url": "https://robrunwiki.com/items/car_ecu_2/"
+   "source_url": "https://robrunwiki.com/items/car_ecu_2/",
+   "name_es": "Centralita mejorada",
+   "level": null
   },
   {
    "game_id": "car_ecu_3",
@@ -884,7 +1042,9 @@
    "fence_min": 132000,
    "fence_max": 198000,
    "image_url": "/items/car_ecu_3.webp",
-   "source_url": "https://robrunwiki.com/items/car_ecu_3/"
+   "source_url": "https://robrunwiki.com/items/car_ecu_3/",
+   "name_es": "Centralita de alto rendimiento",
+   "level": null
   },
   {
    "game_id": "car_engine_cooling_1",
@@ -895,7 +1055,9 @@
    "fence_min": 28800,
    "fence_max": 43200,
    "image_url": "/items/car_engine_cooling_1.webp",
-   "source_url": "https://robrunwiki.com/items/car_engine_cooling_1/"
+   "source_url": "https://robrunwiki.com/items/car_engine_cooling_1/",
+   "name_es": "Intercooler",
+   "level": null
   },
   {
    "game_id": "car_engine_cooling_2",
@@ -906,7 +1068,9 @@
    "fence_min": 108000,
    "fence_max": 162000,
    "image_url": "/items/car_engine_cooling_2.webp",
-   "source_url": "https://robrunwiki.com/items/car_engine_cooling_2/"
+   "source_url": "https://robrunwiki.com/items/car_engine_cooling_2/",
+   "name_es": "Intercooler mejorado",
+   "level": null
   },
   {
    "game_id": "car_garage_1",
@@ -917,7 +1081,9 @@
    "fence_min": 10000,
    "fence_max": 15000,
    "image_url": "/items/car_garage_1.webp",
-   "source_url": "https://robrunwiki.com/items/car_garage_1/"
+   "source_url": "https://robrunwiki.com/items/car_garage_1/",
+   "name_es": "Garaje",
+   "level": null
   },
   {
    "game_id": "car_garage_2",
@@ -928,7 +1094,9 @@
    "fence_min": 28000,
    "fence_max": 42000,
    "image_url": "/items/car_garage_2.webp",
-   "source_url": "https://robrunwiki.com/items/car_garage_2/"
+   "source_url": "https://robrunwiki.com/items/car_garage_2/",
+   "name_es": "Garaje grande",
+   "level": null
   },
   {
    "game_id": "car_inventory_1",
@@ -939,7 +1107,9 @@
    "fence_min": 480,
    "fence_max": 720,
    "image_url": "/items/car_inventory_1.webp",
-   "source_url": "https://robrunwiki.com/items/car_inventory_1/"
+   "source_url": "https://robrunwiki.com/items/car_inventory_1/",
+   "name_es": "Bolsas de maletero",
+   "level": null
   },
   {
    "game_id": "car_inventory_2",
@@ -950,7 +1120,9 @@
    "fence_min": 28200,
    "fence_max": 42300,
    "image_url": "/items/car_inventory_2.webp",
-   "source_url": "https://robrunwiki.com/items/car_inventory_2/"
+   "source_url": "https://robrunwiki.com/items/car_inventory_2/",
+   "name_es": "Bolsas de maletero grandes",
+   "level": null
   },
   {
    "game_id": "car_inventory_3",
@@ -961,7 +1133,9 @@
    "fence_min": 108000,
    "fence_max": 162000,
    "image_url": "/items/car_inventory_3.webp",
-   "source_url": "https://robrunwiki.com/items/car_inventory_3/"
+   "source_url": "https://robrunwiki.com/items/car_inventory_3/",
+   "name_es": "Bolsas de maletero amplias",
+   "level": null
   },
   {
    "game_id": "car_parts_parts_1",
@@ -972,7 +1146,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/car_parts_parts_1/"
+   "source_url": "https://robrunwiki.com/items/car_parts_parts_1/",
+   "name_es": "Emblema de Royal Motors",
+   "level": null
   },
   {
    "game_id": "car_parts_parts_2",
@@ -983,7 +1159,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/car_parts_parts_2/"
+   "source_url": "https://robrunwiki.com/items/car_parts_parts_2/",
+   "name_es": "Faro de coche",
+   "level": null
   },
   {
    "game_id": "car_parts_parts_3",
@@ -994,7 +1172,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/car_parts_parts_3/"
+   "source_url": "https://robrunwiki.com/items/car_parts_parts_3/",
+   "name_es": "Gato hidráulico",
+   "level": null
   },
   {
    "game_id": "car_parts_parts_4",
@@ -1005,7 +1185,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/car_parts_parts_4/"
+   "source_url": "https://robrunwiki.com/items/car_parts_parts_4/",
+   "name_es": "DW-04",
+   "level": null
   },
   {
    "game_id": "car_parts_parts_5",
@@ -1016,7 +1198,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/car_parts_parts_5/"
+   "source_url": "https://robrunwiki.com/items/car_parts_parts_5/",
+   "name_es": "Volante",
+   "level": null
   },
   {
    "game_id": "car_parts_parts_6",
@@ -1027,7 +1211,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/car_parts_parts_6/"
+   "source_url": "https://robrunwiki.com/items/car_parts_parts_6/",
+   "name_es": "Bujías",
+   "level": null
   },
   {
    "game_id": "car_parts_parts_7",
@@ -1038,7 +1224,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/car_parts_parts_7/"
+   "source_url": "https://robrunwiki.com/items/car_parts_parts_7/",
+   "name_es": "Compresor de coche",
+   "level": null
   },
   {
    "game_id": "car_parts_parts_8",
@@ -1049,18 +1237,22 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/car_parts_parts_8/"
+   "source_url": "https://robrunwiki.com/items/car_parts_parts_8/",
+   "name_es": "Compresor de coche premium",
+   "level": null
   },
   {
    "game_id": "car_police_radio_1",
    "slug": "car-police-radio-1",
-   "name_en": "Police Radio",
+   "name_en": "Car Police Radio",
    "category": "tools",
    "rarity": "legendary",
    "fence_min": 120000,
    "fence_max": 180000,
    "image_url": "/items/car_police_radio_1.webp",
-   "source_url": "https://robrunwiki.com/items/car_police_radio_1/"
+   "source_url": "https://robrunwiki.com/items/car_police_radio_1/",
+   "name_es": "Radio policial de coche",
+   "level": null
   },
   {
    "game_id": "car_spare_parts_1",
@@ -1071,7 +1263,9 @@
    "fence_min": 50,
    "fence_max": 75,
    "image_url": "/items/car_spare_parts_1.webp",
-   "source_url": "https://robrunwiki.com/items/car_spare_parts_1/"
+   "source_url": "https://robrunwiki.com/items/car_spare_parts_1/",
+   "name_es": "Piezas de coche",
+   "level": null
   },
   {
    "game_id": "car_steering_rack_1",
@@ -1082,7 +1276,9 @@
    "fence_min": 27200,
    "fence_max": 40800,
    "image_url": "/items/car_steering_rack_1.webp",
-   "source_url": "https://robrunwiki.com/items/car_steering_rack_1/"
+   "source_url": "https://robrunwiki.com/items/car_steering_rack_1/",
+   "name_es": "Cremallera de dirección",
+   "level": null
   },
   {
    "game_id": "car_steering_rack_2",
@@ -1093,7 +1289,9 @@
    "fence_min": 108000,
    "fence_max": 162000,
    "image_url": "/items/car_steering_rack_2.webp",
-   "source_url": "https://robrunwiki.com/items/car_steering_rack_2/"
+   "source_url": "https://robrunwiki.com/items/car_steering_rack_2/",
+   "name_es": "Cremallera de dirección reforzada",
+   "level": null
   },
   {
    "game_id": "car_suspension_1",
@@ -1104,7 +1302,9 @@
    "fence_min": 4600,
    "fence_max": 6900,
    "image_url": "/items/car_suspension_1.webp",
-   "source_url": "https://robrunwiki.com/items/car_suspension_1/"
+   "source_url": "https://robrunwiki.com/items/car_suspension_1/",
+   "name_es": "Disco de freno",
+   "level": null
   },
   {
    "game_id": "car_suspension_2",
@@ -1115,7 +1315,9 @@
    "fence_min": 24600,
    "fence_max": 36900,
    "image_url": "/items/car_suspension_2.webp",
-   "source_url": "https://robrunwiki.com/items/car_suspension_2/"
+   "source_url": "https://robrunwiki.com/items/car_suspension_2/",
+   "name_es": "Disco de freno de carreras",
+   "level": null
   },
   {
    "game_id": "car_trinket_1",
@@ -1126,7 +1328,9 @@
    "fence_min": 160,
    "fence_max": 240,
    "image_url": "/items/car_trinket_1.webp",
-   "source_url": "https://robrunwiki.com/items/car_trinket_1/"
+   "source_url": "https://robrunwiki.com/items/car_trinket_1/",
+   "name_es": "Dados colgantes",
+   "level": null
   },
   {
    "game_id": "car_trinket_2",
@@ -1137,7 +1341,9 @@
    "fence_min": 180,
    "fence_max": 270,
    "image_url": "/items/car_trinket_2.webp",
-   "source_url": "https://robrunwiki.com/items/car_trinket_2/"
+   "source_url": "https://robrunwiki.com/items/car_trinket_2/",
+   "name_es": "Ambientador",
+   "level": null
   },
   {
    "game_id": "car_trinket_3",
@@ -1148,7 +1354,9 @@
    "fence_min": 2560,
    "fence_max": 3840,
    "image_url": "/items/car_trinket_3.webp",
-   "source_url": "https://robrunwiki.com/items/car_trinket_3/"
+   "source_url": "https://robrunwiki.com/items/car_trinket_3/",
+   "name_es": "Perfume de coche",
+   "level": null
   },
   {
    "game_id": "car_trinket_4",
@@ -1159,7 +1367,9 @@
    "fence_min": 2200,
    "fence_max": 3300,
    "image_url": "/items/car_trinket_4.webp",
-   "source_url": "https://robrunwiki.com/items/car_trinket_4/"
+   "source_url": "https://robrunwiki.com/items/car_trinket_4/",
+   "name_es": "Llavero de piloto",
+   "level": null
   },
   {
    "game_id": "car_trinket_5",
@@ -1170,7 +1380,9 @@
    "fence_min": 20160,
    "fence_max": 30240,
    "image_url": "/items/car_trinket_5.webp",
-   "source_url": "https://robrunwiki.com/items/car_trinket_5/"
+   "source_url": "https://robrunwiki.com/items/car_trinket_5/",
+   "name_es": "Muñeco cabezón de pitbull",
+   "level": null
   },
   {
    "game_id": "car_trinket_6",
@@ -1181,7 +1393,9 @@
    "fence_min": 192160,
    "fence_max": 288240,
    "image_url": "/items/car_trinket_6.webp",
-   "source_url": "https://robrunwiki.com/items/car_trinket_6/"
+   "source_url": "https://robrunwiki.com/items/car_trinket_6/",
+   "name_es": "Colgante de peluche para coche",
+   "level": null
   },
   {
    "game_id": "car_turbocharger_1",
@@ -1192,7 +1406,9 @@
    "fence_min": 31800,
    "fence_max": 47700,
    "image_url": "/items/car_turbocharger_1.webp",
-   "source_url": "https://robrunwiki.com/items/car_turbocharger_1/"
+   "source_url": "https://robrunwiki.com/items/car_turbocharger_1/",
+   "name_es": "Kit turbo",
+   "level": null
   },
   {
    "game_id": "car_turbocharger_2",
@@ -1203,7 +1419,9 @@
    "fence_min": 95200,
    "fence_max": 142800,
    "image_url": "/items/car_turbocharger_2.webp",
-   "source_url": "https://robrunwiki.com/items/car_turbocharger_2/"
+   "source_url": "https://robrunwiki.com/items/car_turbocharger_2/",
+   "name_es": "Kit turbo mejorado",
+   "level": null
   },
   {
    "game_id": "cargo_alcohol_grade_1",
@@ -1214,7 +1432,9 @@
    "fence_min": 10000,
    "fence_max": 12500,
    "image_url": "/items/cargo_alcohol_grade_1.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_alcohol_grade_1/"
+   "source_url": "https://robrunwiki.com/items/cargo_alcohol_grade_1/",
+   "name_es": "Carga de contrabando",
+   "level": null
   },
   {
    "game_id": "cargo_alcohol_grade_2",
@@ -1225,7 +1445,9 @@
    "fence_min": 35000,
    "fence_max": 43750,
    "image_url": "/items/cargo_alcohol_grade_2.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_alcohol_grade_2/"
+   "source_url": "https://robrunwiki.com/items/cargo_alcohol_grade_2/",
+   "name_es": "Carga premium",
+   "level": null
   },
   {
    "game_id": "cargo_alcohol_grade_3",
@@ -1236,7 +1458,9 @@
    "fence_min": 40000,
    "fence_max": 50000,
    "image_url": "/items/cargo_alcohol_grade_3.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_alcohol_grade_3/"
+   "source_url": "https://robrunwiki.com/items/cargo_alcohol_grade_3/",
+   "name_es": "Carga de rarezas",
+   "level": null
   },
   {
    "game_id": "cargo_box",
@@ -1247,7 +1471,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_box.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_box/"
+   "source_url": "https://robrunwiki.com/items/cargo_box/",
+   "name_es": "Caja sellada",
+   "level": null
   },
   {
    "game_id": "cargo_bush_growing_1",
@@ -1258,7 +1484,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_bush_growing_1.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_bush_growing_1/"
+   "source_url": "https://robrunwiki.com/items/cargo_bush_growing_1/",
+   "name_es": "Planta en crecimiento",
+   "level": null
   },
   {
    "game_id": "cargo_bush_mature_1",
@@ -1269,7 +1497,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_bush_mature_1.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_bush_mature_1/"
+   "source_url": "https://robrunwiki.com/items/cargo_bush_mature_1/",
+   "name_es": "Planta madura",
+   "level": null
   },
   {
    "game_id": "cargo_carparts",
@@ -1280,7 +1510,9 @@
    "fence_min": 40000,
    "fence_max": 50000,
    "image_url": "/items/cargo_carparts.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_carparts/"
+   "source_url": "https://robrunwiki.com/items/cargo_carparts/",
+   "name_es": "Caja de recambios",
+   "level": null
   },
   {
    "game_id": "cargo_cashbag",
@@ -1291,7 +1523,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_cashbag.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_cashbag/"
+   "source_url": "https://robrunwiki.com/items/cargo_cashbag/",
+   "name_es": "Saco de dinero cerrado",
+   "level": null
   },
   {
    "game_id": "cargo_charge_workbench_garden_bed",
@@ -1302,7 +1536,9 @@
    "fence_min": 16000,
    "fence_max": 24000,
    "image_url": "/items/cargo_charge_workbench_garden_bed.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_charge_workbench_garden_bed/"
+   "source_url": "https://robrunwiki.com/items/cargo_charge_workbench_garden_bed/",
+   "name_es": "Mesa de cultivo",
+   "level": null
   },
   {
    "game_id": "cargo_charge_workbench_lab_freezer_1",
@@ -1313,7 +1549,9 @@
    "fence_min": 8000,
    "fence_max": 12000,
    "image_url": "/items/cargo_charge_workbench_lab_freezer_1.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_charge_workbench_lab_freezer_1/"
+   "source_url": "https://robrunwiki.com/items/cargo_charge_workbench_lab_freezer_1/",
+   "name_es": "Congelador industrial",
+   "level": 1
   },
   {
    "game_id": "cargo_charge_workbench_lab_freezer_2",
@@ -1324,7 +1562,9 @@
    "fence_min": 36000,
    "fence_max": 54000,
    "image_url": "/items/cargo_charge_workbench_lab_freezer_2.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_charge_workbench_lab_freezer_2/"
+   "source_url": "https://robrunwiki.com/items/cargo_charge_workbench_lab_freezer_2/",
+   "name_es": "Congelador industrial",
+   "level": 2
   },
   {
    "game_id": "cargo_charge_workbench_lab_freezer_3",
@@ -1335,7 +1575,9 @@
    "fence_min": 100000,
    "fence_max": 150000,
    "image_url": "/items/cargo_charge_workbench_lab_freezer_3.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_charge_workbench_lab_freezer_3/"
+   "source_url": "https://robrunwiki.com/items/cargo_charge_workbench_lab_freezer_3/",
+   "name_es": "Congelador industrial",
+   "level": 3
   },
   {
    "game_id": "cargo_contraband_bag_1",
@@ -1346,7 +1588,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_contraband_bag_1.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_contraband_bag_1/"
+   "source_url": "https://robrunwiki.com/items/cargo_contraband_bag_1/",
+   "name_es": "Electrónica ilegal",
+   "level": null
   },
   {
    "game_id": "cargo_contraband_bag_2",
@@ -1357,7 +1601,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_contraband_bag_2.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_contraband_bag_2/"
+   "source_url": "https://robrunwiki.com/items/cargo_contraband_bag_2/",
+   "name_es": "Alcohol ilegal",
+   "level": null
   },
   {
    "game_id": "cargo_drugbag_1",
@@ -1368,7 +1614,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_drugbag_1.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_drugbag_1/"
+   "source_url": "https://robrunwiki.com/items/cargo_drugbag_1/",
+   "name_es": "Bolsa de polvo puro",
+   "level": null
   },
   {
    "game_id": "cargo_drugbag_2",
@@ -1379,7 +1627,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_drugbag_2.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_drugbag_2/"
+   "source_url": "https://robrunwiki.com/items/cargo_drugbag_2/",
+   "name_es": "Bolsa de polvo perfecto",
+   "level": null
   },
   {
    "game_id": "cargo_drugbag",
@@ -1390,7 +1640,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_drugbag.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_drugbag/"
+   "source_url": "https://robrunwiki.com/items/cargo_drugbag/",
+   "name_es": "Bolsa de polvo",
+   "level": null
   },
   {
    "game_id": "cargo_electronics",
@@ -1401,7 +1653,9 @@
    "fence_min": 40000,
    "fence_max": 50000,
    "image_url": "/items/cargo_electronics.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_electronics/"
+   "source_url": "https://robrunwiki.com/items/cargo_electronics/",
+   "name_es": "Caja de electrónica",
+   "level": null
   },
   {
    "game_id": "cargo_equip",
@@ -1412,7 +1666,9 @@
    "fence_min": 40000,
    "fence_max": 50000,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/cargo_equip/"
+   "source_url": "https://robrunwiki.com/items/cargo_equip/",
+   "name_es": "Caja de equipo",
+   "level": null
   },
   {
    "game_id": "cargo_exchange_workbench_1",
@@ -1423,7 +1679,9 @@
    "fence_min": 8000,
    "fence_max": 12000,
    "image_url": "/items/cargo_exchange_workbench_1.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_exchange_workbench_1/"
+   "source_url": "https://robrunwiki.com/items/cargo_exchange_workbench_1/",
+   "name_es": "Mesa de contrabando",
+   "level": null
   },
   {
    "game_id": "cargo_exchange_workbench_additional_slot",
@@ -1434,7 +1692,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_exchange_workbench_additional_slot.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_exchange_workbench_additional_slot/"
+   "source_url": "https://robrunwiki.com/items/cargo_exchange_workbench_additional_slot/",
+   "name_es": "Caja de herramientas",
+   "level": null
   },
   {
    "game_id": "cargo_exchange_workbench_speedup_upgrade_1",
@@ -1445,18 +1705,22 @@
    "fence_min": 12000,
    "fence_max": 18000,
    "image_url": "/items/cargo_exchange_workbench_speedup_upgrade_1.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_exchange_workbench_speedup_upgrade_1/"
+   "source_url": "https://robrunwiki.com/items/cargo_exchange_workbench_speedup_upgrade_1/",
+   "name_es": "Impresora de etiquetas",
+   "level": null
   },
   {
    "game_id": "cargo_exchange_workbench_upgrade_additional",
    "slug": "cargo-exchange-workbench-upgrade-additional",
-   "name_en": "Cargo Slot",
+   "name_en": "Cargo Slot (Contraband Workbench)",
    "category": "cargo",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_exchange_workbench_upgrade_additional.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_exchange_workbench_upgrade_additional/"
+   "source_url": "https://robrunwiki.com/items/cargo_exchange_workbench_upgrade_additional/",
+   "name_es": "Hueco de carga (mesa de contrabando)",
+   "level": null
   },
   {
    "game_id": "cargo_exchange_workbench_upgrade_speedup",
@@ -1467,7 +1731,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/cargo_exchange_workbench_upgrade_speedup/"
+   "source_url": "https://robrunwiki.com/items/cargo_exchange_workbench_upgrade_speedup/",
+   "name_es": "Velocidad de reempaquetado",
+   "level": null
   },
   {
    "game_id": "cargo_hard_crystal_1",
@@ -1478,7 +1744,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_hard_crystal_1.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_hard_crystal_1/"
+   "source_url": "https://robrunwiki.com/items/cargo_hard_crystal_1/",
+   "name_es": "Cristales duros",
+   "level": 1
   },
   {
    "game_id": "cargo_hard_crystal_2",
@@ -1489,7 +1757,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_hard_crystal_2.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_hard_crystal_2/"
+   "source_url": "https://robrunwiki.com/items/cargo_hard_crystal_2/",
+   "name_es": "Cristales duros",
+   "level": 2
   },
   {
    "game_id": "cargo_hard_crystal_3",
@@ -1500,7 +1770,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_hard_crystal_3.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_hard_crystal_3/"
+   "source_url": "https://robrunwiki.com/items/cargo_hard_crystal_3/",
+   "name_es": "Cristales duros",
+   "level": 3
   },
   {
    "game_id": "cargo_jewelry",
@@ -1511,7 +1783,9 @@
    "fence_min": 40000,
    "fence_max": 50000,
    "image_url": "/items/cargo_jewelry.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_jewelry/"
+   "source_url": "https://robrunwiki.com/items/cargo_jewelry/",
+   "name_es": "Joyero",
+   "level": null
   },
   {
    "game_id": "cargo_manifest_1_cumulative",
@@ -1522,7 +1796,9 @@
    "fence_min": 1500,
    "fence_max": 2250,
    "image_url": "/items/cargo_manifest_1_cumulative.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_manifest_1_cumulative/"
+   "source_url": "https://robrunwiki.com/items/cargo_manifest_1_cumulative/",
+   "name_es": "Hoja de carga",
+   "level": null
   },
   {
    "game_id": "cargo_medicine",
@@ -1533,7 +1809,9 @@
    "fence_min": 40000,
    "fence_max": 50000,
    "image_url": "/items/cargo_medicine.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_medicine/"
+   "source_url": "https://robrunwiki.com/items/cargo_medicine/",
+   "name_es": "Caja de medicamentos",
+   "level": null
   },
   {
    "game_id": "cargo_minimarket",
@@ -1544,7 +1822,9 @@
    "fence_min": 40000,
    "fence_max": 50000,
    "image_url": "/items/cargo_minimarket.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_minimarket/"
+   "source_url": "https://robrunwiki.com/items/cargo_minimarket/",
+   "name_es": "Caja de alcohol",
+   "level": null
   },
   {
    "game_id": "cargo_open_workbench_1",
@@ -1555,7 +1835,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_open_workbench_1.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_open_workbench_1/"
+   "source_url": "https://robrunwiki.com/items/cargo_open_workbench_1/",
+   "name_es": "Mesa de cargas",
+   "level": null
   },
   {
    "game_id": "cargo_open_workbench_circular_saw_1",
@@ -1566,7 +1848,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_open_workbench_circular_saw_1.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_open_workbench_circular_saw_1/"
+   "source_url": "https://robrunwiki.com/items/cargo_open_workbench_circular_saw_1/",
+   "name_es": "Sierra para cargas",
+   "level": null
   },
   {
    "game_id": "cargo_open_workbench_lab_table_1",
@@ -1577,7 +1861,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_open_workbench_lab_table_1.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_open_workbench_lab_table_1/"
+   "source_url": "https://robrunwiki.com/items/cargo_open_workbench_lab_table_1/",
+   "name_es": "Mesa de laboratorio",
+   "level": null
   },
   {
    "game_id": "cargo_open_workbench_plasma_cutter_1",
@@ -1588,7 +1874,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_open_workbench_plasma_cutter_1.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_open_workbench_plasma_cutter_1/"
+   "source_url": "https://robrunwiki.com/items/cargo_open_workbench_plasma_cutter_1/",
+   "name_es": "Cortador de plasma para cargas",
+   "level": null
   },
   {
    "game_id": "cargo_open_workbench_slot_1",
@@ -1599,7 +1887,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_open_workbench_slot_1.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_open_workbench_slot_1/"
+   "source_url": "https://robrunwiki.com/items/cargo_open_workbench_slot_1/",
+   "name_es": "Tornillo de banco",
+   "level": null
   },
   {
    "game_id": "cargo_open_workbench_toolbox_1",
@@ -1610,18 +1900,22 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_open_workbench_toolbox_1.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_open_workbench_toolbox_1/"
+   "source_url": "https://robrunwiki.com/items/cargo_open_workbench_toolbox_1/",
+   "name_es": "Herramientas de cerrajero",
+   "level": null
   },
   {
    "game_id": "cargo_open_workbench_upgrade_additional_slot_stat",
    "slug": "cargo-open-workbench-upgrade-additional-slot-stat",
-   "name_en": "Cargo Slot",
+   "name_en": "Cargo Slot (Cargo Workbench)",
    "category": "cargo",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_open_workbench_upgrade_additional_slot_stat.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_open_workbench_upgrade_additional_slot_stat/"
+   "source_url": "https://robrunwiki.com/items/cargo_open_workbench_upgrade_additional_slot_stat/",
+   "name_es": "Hueco de carga (mesa de cargas)",
+   "level": null
   },
   {
    "game_id": "cargo_open_workbench_upgrade_speed_up_stat",
@@ -1632,7 +1926,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/cargo_open_workbench_upgrade_speed_up_stat/"
+   "source_url": "https://robrunwiki.com/items/cargo_open_workbench_upgrade_speed_up_stat/",
+   "name_es": "Apertura de cargas más rápida",
+   "level": null
   },
   {
    "game_id": "cargo_reagents_2",
@@ -1643,7 +1939,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_reagents_2.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_reagents_2/"
+   "source_url": "https://robrunwiki.com/items/cargo_reagents_2/",
+   "name_es": "Reactivos de calidad",
+   "level": null
   },
   {
    "game_id": "cargo_safe",
@@ -1654,7 +1952,9 @@
    "fence_min": 100000,
    "fence_max": 125000,
    "image_url": "/items/cargo_safe.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_safe/"
+   "source_url": "https://robrunwiki.com/items/cargo_safe/",
+   "name_es": "Caja fuerte portátil",
+   "level": null
   },
   {
    "game_id": "cargo_safe_legendary",
@@ -1665,7 +1965,9 @@
    "fence_min": 200000,
    "fence_max": 250000,
    "image_url": "/items/cargo_safe_legendary.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_safe_legendary/"
+   "source_url": "https://robrunwiki.com/items/cargo_safe_legendary/",
+   "name_es": "Caja fuerte cara",
+   "level": null
   },
   {
    "game_id": "cargo_sell",
@@ -1676,7 +1978,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/cargo_sell/"
+   "source_url": "https://robrunwiki.com/items/cargo_sell/",
+   "name_es": "Carga",
+   "level": null
   },
   {
    "game_id": "cargo_soft_crystal_1",
@@ -1687,7 +1991,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_soft_crystal_1.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_soft_crystal_1/"
+   "source_url": "https://robrunwiki.com/items/cargo_soft_crystal_1/",
+   "name_es": "Concentrado cristalino",
+   "level": 1
   },
   {
    "game_id": "cargo_soft_crystal_2",
@@ -1698,7 +2004,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_soft_crystal_2.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_soft_crystal_2/"
+   "source_url": "https://robrunwiki.com/items/cargo_soft_crystal_2/",
+   "name_es": "Concentrado cristalino",
+   "level": 2
   },
   {
    "game_id": "cargo_soft_crystal_3",
@@ -1709,7 +2017,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_soft_crystal_3.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_soft_crystal_3/"
+   "source_url": "https://robrunwiki.com/items/cargo_soft_crystal_3/",
+   "name_es": "Concentrado cristalino",
+   "level": 3
   },
   {
    "game_id": "cargo_statue",
@@ -1720,7 +2030,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_statue.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_statue/"
+   "source_url": "https://robrunwiki.com/items/cargo_statue/",
+   "name_es": "Estatua de oro",
+   "level": null
   },
   {
    "game_id": "cargo_suitcase_2",
@@ -1731,7 +2043,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_suitcase_2.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_suitcase_2/"
+   "source_url": "https://robrunwiki.com/items/cargo_suitcase_2/",
+   "name_es": "Maleta azul",
+   "level": null
   },
   {
    "game_id": "cargo_suitcase_3",
@@ -1742,7 +2056,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_suitcase_3.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_suitcase_3/"
+   "source_url": "https://robrunwiki.com/items/cargo_suitcase_3/",
+   "name_es": "Maleta roja",
+   "level": null
   },
   {
    "game_id": "cargo_suitcase",
@@ -1753,7 +2069,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cargo_suitcase.webp",
-   "source_url": "https://robrunwiki.com/items/cargo_suitcase/"
+   "source_url": "https://robrunwiki.com/items/cargo_suitcase/",
+   "name_es": "Maleta blanca",
+   "level": null
   },
   {
    "game_id": "cargo_weapon_box_1",
@@ -1764,7 +2082,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/cargo_weapon_box_1/"
+   "source_url": "https://robrunwiki.com/items/cargo_weapon_box_1/",
+   "name_es": "Caja de armas",
+   "level": null
   },
   {
    "game_id": "cash_1",
@@ -1775,7 +2095,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cash_1.webp",
-   "source_url": "https://robrunwiki.com/items/cash_1/"
+   "source_url": "https://robrunwiki.com/items/cash_1/",
+   "name_es": "Dinero en efectivo",
+   "level": null
   },
   {
    "game_id": "cash_loot",
@@ -1786,7 +2108,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/cash_loot/"
+   "source_url": "https://robrunwiki.com/items/cash_loot/",
+   "name_es": "Montón de billetes",
+   "level": null
   },
   {
    "game_id": "cb45_m1",
@@ -1797,7 +2121,9 @@
    "fence_min": 1512,
    "fence_max": 2268,
    "image_url": "/items/cb45_m1.webp",
-   "source_url": "https://robrunwiki.com/items/cb45_m1/"
+   "source_url": "https://robrunwiki.com/items/cb45_m1/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "cb45_m2",
@@ -1808,7 +2134,9 @@
    "fence_min": 1512,
    "fence_max": 2268,
    "image_url": "/items/cb45_m2.webp",
-   "source_url": "https://robrunwiki.com/items/cb45_m2/"
+   "source_url": "https://robrunwiki.com/items/cb45_m2/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "cb45_m3",
@@ -1819,7 +2147,9 @@
    "fence_min": 1512,
    "fence_max": 2268,
    "image_url": "/items/cb45_m3.webp",
-   "source_url": "https://robrunwiki.com/items/cb45_m3/"
+   "source_url": "https://robrunwiki.com/items/cb45_m3/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "cigar_1",
@@ -1830,7 +2160,9 @@
    "fence_min": 190,
    "fence_max": 285,
    "image_url": "/items/cigar_1.webp",
-   "source_url": "https://robrunwiki.com/items/cigar_1/"
+   "source_url": "https://robrunwiki.com/items/cigar_1/",
+   "name_es": "Cigarrillos Lucky Shot",
+   "level": null
   },
   {
    "game_id": "cigar_2",
@@ -1841,7 +2173,9 @@
    "fence_min": 5670,
    "fence_max": 8505,
    "image_url": "/items/cigar_2.webp",
-   "source_url": "https://robrunwiki.com/items/cigar_2/"
+   "source_url": "https://robrunwiki.com/items/cigar_2/",
+   "name_es": "Puros Old Huba",
+   "level": null
   },
   {
    "game_id": "cigar_3",
@@ -1852,18 +2186,22 @@
    "fence_min": 230,
    "fence_max": 345,
    "image_url": "/items/cigar_3.webp",
-   "source_url": "https://robrunwiki.com/items/cigar_3/"
+   "source_url": "https://robrunwiki.com/items/cigar_3/",
+   "name_es": "Cigarrillos KeKe",
+   "level": null
   },
   {
    "game_id": "clan_alarm_1",
    "slug": "clan-alarm-1",
-   "name_en": "Alarm System",
+   "name_en": "Alarm System (Clan)",
    "category": "security",
    "rarity": "legendary",
    "fence_min": 80000,
    "fence_max": 120000,
    "image_url": "/items/clan_alarm_1.webp",
-   "source_url": "https://robrunwiki.com/items/clan_alarm_1/"
+   "source_url": "https://robrunwiki.com/items/clan_alarm_1/",
+   "name_es": "Sistema de alarma (clan)",
+   "level": null
   },
   {
    "game_id": "collection_reward_cargo_2",
@@ -1874,7 +2212,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/collection_reward_cargo_2.webp",
-   "source_url": "https://robrunwiki.com/items/collection_reward_cargo_2/"
+   "source_url": "https://robrunwiki.com/items/collection_reward_cargo_2/",
+   "name_es": "Caja de colección",
+   "level": 2
   },
   {
    "game_id": "collection_reward_cargo_3",
@@ -1885,7 +2225,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/collection_reward_cargo_3.webp",
-   "source_url": "https://robrunwiki.com/items/collection_reward_cargo_3/"
+   "source_url": "https://robrunwiki.com/items/collection_reward_cargo_3/",
+   "name_es": "Caja de colección rara",
+   "level": null
   },
   {
    "game_id": "collection_reward_cargo_4",
@@ -1896,7 +2238,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/collection_reward_cargo_4.webp",
-   "source_url": "https://robrunwiki.com/items/collection_reward_cargo_4/"
+   "source_url": "https://robrunwiki.com/items/collection_reward_cargo_4/",
+   "name_es": "Caja de colección única",
+   "level": null
   },
   {
    "game_id": "collection_reward_cargo",
@@ -1907,7 +2251,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/collection_reward_cargo.webp",
-   "source_url": "https://robrunwiki.com/items/collection_reward_cargo/"
+   "source_url": "https://robrunwiki.com/items/collection_reward_cargo/",
+   "name_es": "Caja de colección",
+   "level": 1
   },
   {
    "game_id": "collection_table",
@@ -1918,7 +2264,9 @@
    "fence_min": 6000,
    "fence_max": 9000,
    "image_url": "/items/collection_table.webp",
-   "source_url": "https://robrunwiki.com/items/collection_table/"
+   "source_url": "https://robrunwiki.com/items/collection_table/",
+   "name_es": "Mesa de colección",
+   "level": null
   },
   {
    "game_id": "collection_upgrade_1",
@@ -1929,7 +2277,9 @@
    "fence_min": 13600,
    "fence_max": 20400,
    "image_url": "/items/collection_upgrade_1.webp",
-   "source_url": "https://robrunwiki.com/items/collection_upgrade_1/"
+   "source_url": "https://robrunwiki.com/items/collection_upgrade_1/",
+   "name_es": "Colección adicional",
+   "level": null
   },
   {
    "game_id": "collection_upgrade_2",
@@ -1940,7 +2290,9 @@
    "fence_min": 40000,
    "fence_max": 60000,
    "image_url": "/items/collection_upgrade_2.webp",
-   "source_url": "https://robrunwiki.com/items/collection_upgrade_2/"
+   "source_url": "https://robrunwiki.com/items/collection_upgrade_2/",
+   "name_es": "Colección especial",
+   "level": null
   },
   {
    "game_id": "collection_upgrade_3",
@@ -1951,7 +2303,9 @@
    "fence_min": 100000,
    "fence_max": 150000,
    "image_url": "/items/collection_upgrade_3.webp",
-   "source_url": "https://robrunwiki.com/items/collection_upgrade_3/"
+   "source_url": "https://robrunwiki.com/items/collection_upgrade_3/",
+   "name_es": "Colección única",
+   "level": null
   },
   {
    "game_id": "comics_1",
@@ -1962,7 +2316,9 @@
    "fence_min": 350,
    "fence_max": 525,
    "image_url": "/items/comics_1.webp",
-   "source_url": "https://robrunwiki.com/items/comics_1/"
+   "source_url": "https://robrunwiki.com/items/comics_1/",
+   "name_es": "Cómic HELGRIM",
+   "level": null
   },
   {
    "game_id": "comics_2",
@@ -1973,7 +2329,9 @@
    "fence_min": 466,
    "fence_max": 699,
    "image_url": "/items/comics_2.webp",
-   "source_url": "https://robrunwiki.com/items/comics_2/"
+   "source_url": "https://robrunwiki.com/items/comics_2/",
+   "name_es": "Cómic TADASHI",
+   "level": null
   },
   {
    "game_id": "comics_3",
@@ -1984,7 +2342,9 @@
    "fence_min": 5106,
    "fence_max": 7659,
    "image_url": "/items/comics_3.webp",
-   "source_url": "https://robrunwiki.com/items/comics_3/"
+   "source_url": "https://robrunwiki.com/items/comics_3/",
+   "name_es": "Cómic DIGITAL SOUL",
+   "level": null
   },
   {
    "game_id": "comics_4",
@@ -1995,7 +2355,9 @@
    "fence_min": 6690,
    "fence_max": 10035,
    "image_url": "/items/comics_4.webp",
-   "source_url": "https://robrunwiki.com/items/comics_4/"
+   "source_url": "https://robrunwiki.com/items/comics_4/",
+   "name_es": "Cómic KAIRO",
+   "level": null
   },
   {
    "game_id": "comics_5",
@@ -2006,7 +2368,9 @@
    "fence_min": 30180,
    "fence_max": 45270,
    "image_url": "/items/comics_5.webp",
-   "source_url": "https://robrunwiki.com/items/comics_5/"
+   "source_url": "https://robrunwiki.com/items/comics_5/",
+   "name_es": "Cómic MASK",
+   "level": null
   },
   {
    "game_id": "condoms_1",
@@ -2017,7 +2381,9 @@
    "fence_min": 230,
    "fence_max": 345,
    "image_url": "/items/condoms_1.webp",
-   "source_url": "https://robrunwiki.com/items/condoms_1/"
+   "source_url": "https://robrunwiki.com/items/condoms_1/",
+   "name_es": "Preservativos Burex",
+   "level": null
   },
   {
    "game_id": "condoms_2",
@@ -2028,7 +2394,9 @@
    "fence_min": 200,
    "fence_max": 300,
    "image_url": "/items/condoms_2.webp",
-   "source_url": "https://robrunwiki.com/items/condoms_2/"
+   "source_url": "https://robrunwiki.com/items/condoms_2/",
+   "name_es": "Preservativos Context",
+   "level": null
   },
   {
    "game_id": "condoms_3",
@@ -2039,7 +2407,9 @@
    "fence_min": 2860,
    "fence_max": 4290,
    "image_url": "/items/condoms_3.webp",
-   "source_url": "https://robrunwiki.com/items/condoms_3/"
+   "source_url": "https://robrunwiki.com/items/condoms_3/",
+   "name_es": "Preservativos Zipit",
+   "level": null
   },
   {
    "game_id": "condoms_4",
@@ -2050,7 +2420,9 @@
    "fence_min": 3566,
    "fence_max": 5349,
    "image_url": "/items/condoms_4.webp",
-   "source_url": "https://robrunwiki.com/items/condoms_4/"
+   "source_url": "https://robrunwiki.com/items/condoms_4/",
+   "name_es": "Preservativos LUX",
+   "level": null
   },
   {
    "game_id": "condoms_5",
@@ -2061,7 +2433,9 @@
    "fence_min": 22960,
    "fence_max": 34440,
    "image_url": "/items/condoms_5.webp",
-   "source_url": "https://robrunwiki.com/items/condoms_5/"
+   "source_url": "https://robrunwiki.com/items/condoms_5/",
+   "name_es": "Preservativos Playgirl",
+   "level": null
   },
   {
    "game_id": "console_1",
@@ -2072,7 +2446,9 @@
    "fence_min": 470,
    "fence_max": 705,
    "image_url": "/items/console_1.webp",
-   "source_url": "https://robrunwiki.com/items/console_1/"
+   "source_url": "https://robrunwiki.com/items/console_1/",
+   "name_es": "Consola Key-Ten-Do",
+   "level": null
   },
   {
    "game_id": "console_2",
@@ -2083,7 +2459,9 @@
    "fence_min": 260,
    "fence_max": 390,
    "image_url": "/items/console_2.webp",
-   "source_url": "https://robrunwiki.com/items/console_2/"
+   "source_url": "https://robrunwiki.com/items/console_2/",
+   "name_es": "Consola X-STATION",
+   "level": null
   },
   {
    "game_id": "console_3",
@@ -2094,7 +2472,9 @@
    "fence_min": 5980,
    "fence_max": 8970,
    "image_url": "/items/console_3.webp",
-   "source_url": "https://robrunwiki.com/items/console_3/"
+   "source_url": "https://robrunwiki.com/items/console_3/",
+   "name_es": "Consola ZTX",
+   "level": null
   },
   {
    "game_id": "console_4",
@@ -2105,7 +2485,9 @@
    "fence_min": 9956,
    "fence_max": 14934,
    "image_url": "/items/console_4.webp",
-   "source_url": "https://robrunwiki.com/items/console_4/"
+   "source_url": "https://robrunwiki.com/items/console_4/",
+   "name_es": "Consola G-Cube",
+   "level": null
   },
   {
    "game_id": "console_5",
@@ -2116,7 +2498,9 @@
    "fence_min": 28350,
    "fence_max": 42525,
    "image_url": "/items/console_5.webp",
-   "source_url": "https://robrunwiki.com/items/console_5/"
+   "source_url": "https://robrunwiki.com/items/console_5/",
+   "name_es": "Consola X-STATION VR",
+   "level": null
   },
   {
    "game_id": "cube",
@@ -2127,7 +2511,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/cube.webp",
-   "source_url": "https://robrunwiki.com/items/cube/"
+   "source_url": "https://robrunwiki.com/items/cube/",
+   "name_es": "Puzle",
+   "level": null
   },
   {
    "game_id": "cumulative_charger_usb_rubber_ducky",
@@ -2138,7 +2524,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/cumulative_charger_usb_rubber_ducky/"
+   "source_url": "https://robrunwiki.com/items/cumulative_charger_usb_rubber_ducky/",
+   "name_es": "Ordenador protegido",
+   "level": null
   },
   {
    "game_id": "decoder_1",
@@ -2149,7 +2537,9 @@
    "fence_min": 1000,
    "fence_max": 1500,
    "image_url": "/items/decoder_1.webp",
-   "source_url": "https://robrunwiki.com/items/decoder_1/"
+   "source_url": "https://robrunwiki.com/items/decoder_1/",
+   "name_es": "Decodificador",
+   "level": 1
   },
   {
    "game_id": "decoder_3",
@@ -2160,7 +2550,9 @@
    "fence_min": 40000,
    "fence_max": 60000,
    "image_url": "/items/decoder_3.webp",
-   "source_url": "https://robrunwiki.com/items/decoder_3/"
+   "source_url": "https://robrunwiki.com/items/decoder_3/",
+   "name_es": "Decodificador",
+   "level": 3
   },
   {
    "game_id": "default_car",
@@ -2171,7 +2563,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/default_car/"
+   "source_url": "https://robrunwiki.com/items/default_car/",
+   "name_es": "Coche",
+   "level": null
   },
   {
    "game_id": "default_helicopter",
@@ -2182,7 +2576,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/default_helicopter/"
+   "source_url": "https://robrunwiki.com/items/default_helicopter/",
+   "name_es": "Helicóptero",
+   "level": null
   },
   {
    "game_id": "defense_block",
@@ -2193,7 +2589,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/defense_block/"
+   "source_url": "https://robrunwiki.com/items/defense_block/",
+   "name_es": "Acceso",
+   "level": null
   },
   {
    "game_id": "defense_block_decoder_offense_stat",
@@ -2204,7 +2602,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/defense_block_decoder_offense_stat/"
+   "source_url": "https://robrunwiki.com/items/defense_block_decoder_offense_stat/",
+   "name_es": "Intrusión",
+   "level": null
   },
   {
    "game_id": "defense_block_module_defense_stat",
@@ -2215,7 +2615,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/defense_block_module_defense_stat/"
+   "source_url": "https://robrunwiki.com/items/defense_block_module_defense_stat/",
+   "name_es": "Defensa",
+   "level": null
   },
   {
    "game_id": "defense_module_1",
@@ -2226,7 +2628,9 @@
    "fence_min": 8000,
    "fence_max": 12000,
    "image_url": "/items/defense_module_1.webp",
-   "source_url": "https://robrunwiki.com/items/defense_module_1/"
+   "source_url": "https://robrunwiki.com/items/defense_module_1/",
+   "name_es": "Fusible electrónico",
+   "level": 1
   },
   {
    "game_id": "defense_module_2",
@@ -2237,7 +2641,9 @@
    "fence_min": 40000,
    "fence_max": 60000,
    "image_url": "/items/defense_module_2.webp",
-   "source_url": "https://robrunwiki.com/items/defense_module_2/"
+   "source_url": "https://robrunwiki.com/items/defense_module_2/",
+   "name_es": "Fusible electrónico",
+   "level": 2
   },
   {
    "game_id": "deposit_box_1_cumulative",
@@ -2248,7 +2654,9 @@
    "fence_min": 10000,
    "fence_max": 15000,
    "image_url": "/items/deposit_box_1_cumulative.webp",
-   "source_url": "https://robrunwiki.com/items/deposit_box_1_cumulative/"
+   "source_url": "https://robrunwiki.com/items/deposit_box_1_cumulative/",
+   "name_es": "Llaves de cajas de seguridad",
+   "level": null
   },
   {
    "game_id": "dildo_1",
@@ -2259,7 +2667,9 @@
    "fence_min": 39976,
    "fence_max": 59964,
    "image_url": "/items/dildo_1.webp",
-   "source_url": "https://robrunwiki.com/items/dildo_1/"
+   "source_url": "https://robrunwiki.com/items/dildo_1/",
+   "name_es": "Herramienta exótica",
+   "level": null
   },
   {
    "game_id": "dp9_m1",
@@ -2270,7 +2680,9 @@
    "fence_min": 120,
    "fence_max": 180,
    "image_url": "/items/dp9_m1.webp",
-   "source_url": "https://robrunwiki.com/items/dp9_m1/"
+   "source_url": "https://robrunwiki.com/items/dp9_m1/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "drill_1",
@@ -2281,18 +2693,9 @@
    "fence_min": 32800,
    "fence_max": 49200,
    "image_url": "/items/drill_1.webp",
-   "source_url": "https://robrunwiki.com/items/drill_1/"
-  },
-  {
-   "game_id": "drill_target",
-   "slug": "drill-target",
-   "name_en": "Drill",
-   "category": "break_in",
-   "rarity": null,
-   "fence_min": null,
-   "fence_max": null,
-   "image_url": null,
-   "source_url": "https://robrunwiki.com/items/drill_target/"
+   "source_url": "https://robrunwiki.com/items/drill_1/",
+   "name_es": "Taladro",
+   "level": null
   },
   {
    "game_id": "drm14_m1",
@@ -2303,7 +2706,9 @@
    "fence_min": 41400,
    "fence_max": 62100,
    "image_url": "/items/drm14_m1.webp",
-   "source_url": "https://robrunwiki.com/items/drm14_m1/"
+   "source_url": "https://robrunwiki.com/items/drm14_m1/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "drugs_1",
@@ -2314,7 +2719,9 @@
    "fence_min": 4052,
    "fence_max": 6078,
    "image_url": "/items/drugs_1.webp",
-   "source_url": "https://robrunwiki.com/items/drugs_1/"
+   "source_url": "https://robrunwiki.com/items/drugs_1/",
+   "name_es": "Polvo",
+   "level": null
   },
   {
    "game_id": "drugs_2",
@@ -2325,7 +2732,9 @@
    "fence_min": 226,
    "fence_max": 339,
    "image_url": "/items/drugs_2.webp",
-   "source_url": "https://robrunwiki.com/items/drugs_2/"
+   "source_url": "https://robrunwiki.com/items/drugs_2/",
+   "name_es": "Hojas sueltas",
+   "level": null
   },
   {
    "game_id": "drugs_3",
@@ -2336,7 +2745,9 @@
    "fence_min": 310,
    "fence_max": 465,
    "image_url": "/items/drugs_3.webp",
-   "source_url": "https://robrunwiki.com/items/drugs_3/"
+   "source_url": "https://robrunwiki.com/items/drugs_3/",
+   "name_es": "Vitamina E",
+   "level": null
   },
   {
    "game_id": "drugs_4",
@@ -2347,7 +2758,9 @@
    "fence_min": 284,
    "fence_max": 426,
    "image_url": "/items/drugs_4.webp",
-   "source_url": "https://robrunwiki.com/items/drugs_4/"
+   "source_url": "https://robrunwiki.com/items/drugs_4/",
+   "name_es": "Azúcar",
+   "level": null
   },
   {
    "game_id": "drugs_5",
@@ -2358,7 +2771,9 @@
    "fence_min": 3164,
    "fence_max": 4746,
    "image_url": "/items/drugs_5.webp",
-   "source_url": "https://robrunwiki.com/items/drugs_5/"
+   "source_url": "https://robrunwiki.com/items/drugs_5/",
+   "name_es": "Chicle",
+   "level": null
   },
   {
    "game_id": "drugs_6",
@@ -2369,7 +2784,9 @@
    "fence_min": 23246,
    "fence_max": 34869,
    "image_url": "/items/drugs_6.webp",
-   "source_url": "https://robrunwiki.com/items/drugs_6/"
+   "source_url": "https://robrunwiki.com/items/drugs_6/",
+   "name_es": "Caramelos",
+   "level": null
   },
   {
    "game_id": "drugs_bricket_1",
@@ -2380,7 +2797,9 @@
    "fence_min": 120,
    "fence_max": 180,
    "image_url": "/items/drugs_bricket_1.webp",
-   "source_url": "https://robrunwiki.com/items/drugs_bricket_1/"
+   "source_url": "https://robrunwiki.com/items/drugs_bricket_1/",
+   "name_es": "Ladrillo",
+   "level": null
   },
   {
    "game_id": "earrings_1",
@@ -2391,7 +2810,9 @@
    "fence_min": 276,
    "fence_max": 414,
    "image_url": "/items/earrings_1.webp",
-   "source_url": "https://robrunwiki.com/items/earrings_1/"
+   "source_url": "https://robrunwiki.com/items/earrings_1/",
+   "name_es": "Pendientes GUDDI",
+   "level": null
   },
   {
    "game_id": "earrings_2",
@@ -2402,7 +2823,9 @@
    "fence_min": 33840,
    "fence_max": 50760,
    "image_url": "/items/earrings_2.webp",
-   "source_url": "https://robrunwiki.com/items/earrings_2/"
+   "source_url": "https://robrunwiki.com/items/earrings_2/",
+   "name_es": "Pendientes AMINA",
+   "level": null
   },
   {
    "game_id": "earrings_3",
@@ -2413,7 +2836,9 @@
    "fence_min": 390,
    "fence_max": 585,
    "image_url": "/items/earrings_3.webp",
-   "source_url": "https://robrunwiki.com/items/earrings_3/"
+   "source_url": "https://robrunwiki.com/items/earrings_3/",
+   "name_es": "Pendientes SUGI",
+   "level": null
   },
   {
    "game_id": "earrings_4",
@@ -2424,7 +2849,9 @@
    "fence_min": 398,
    "fence_max": 597,
    "image_url": "/items/earrings_4.webp",
-   "source_url": "https://robrunwiki.com/items/earrings_4/"
+   "source_url": "https://robrunwiki.com/items/earrings_4/",
+   "name_es": "Pendientes MAFFI",
+   "level": null
   },
   {
    "game_id": "earrings_5",
@@ -2435,7 +2862,9 @@
    "fence_min": 6200,
    "fence_max": 9300,
    "image_url": "/items/earrings_5.webp",
-   "source_url": "https://robrunwiki.com/items/earrings_5/"
+   "source_url": "https://robrunwiki.com/items/earrings_5/",
+   "name_es": "Pendientes CHIPARDI",
+   "level": null
   },
   {
    "game_id": "earrings_6",
@@ -2446,7 +2875,9 @@
    "fence_min": 5790,
    "fence_max": 8685,
    "image_url": "/items/earrings_6.webp",
-   "source_url": "https://robrunwiki.com/items/earrings_6/"
+   "source_url": "https://robrunwiki.com/items/earrings_6/",
+   "name_es": "Pendientes MEKASSI",
+   "level": null
   },
   {
    "game_id": "egg_faberge_1",
@@ -2457,7 +2888,9 @@
    "fence_min": 550000,
    "fence_max": 825000,
    "image_url": "/items/egg_faberge_1.webp",
-   "source_url": "https://robrunwiki.com/items/egg_faberge_1/"
+   "source_url": "https://robrunwiki.com/items/egg_faberge_1/",
+   "name_es": "BIG EGG #53",
+   "level": null
   },
   {
    "game_id": "electronics_box_1",
@@ -2468,7 +2901,9 @@
    "fence_min": 50,
    "fence_max": 75,
    "image_url": "/items/electronics_box_1.webp",
-   "source_url": "https://robrunwiki.com/items/electronics_box_1/"
+   "source_url": "https://robrunwiki.com/items/electronics_box_1/",
+   "name_es": "Electrónica",
+   "level": null
   },
   {
    "game_id": "equip_carbine_1",
@@ -2479,7 +2914,9 @@
    "fence_min": 50,
    "fence_max": 75,
    "image_url": "/items/equip_carbine_1.webp",
-   "source_url": "https://robrunwiki.com/items/equip_carbine_1/"
+   "source_url": "https://robrunwiki.com/items/equip_carbine_1/",
+   "name_es": "Juego de mosquetones",
+   "level": null
   },
   {
    "game_id": "equip_carbine_2",
@@ -2490,7 +2927,9 @@
    "fence_min": 410,
    "fence_max": 615,
    "image_url": "/items/equip_carbine_2.webp",
-   "source_url": "https://robrunwiki.com/items/equip_carbine_2/"
+   "source_url": "https://robrunwiki.com/items/equip_carbine_2/",
+   "name_es": "Mosquetón de acero",
+   "level": null
   },
   {
    "game_id": "equip_carbine_3",
@@ -2501,7 +2940,9 @@
    "fence_min": 4380,
    "fence_max": 6570,
    "image_url": "/items/equip_carbine_3.webp",
-   "source_url": "https://robrunwiki.com/items/equip_carbine_3/"
+   "source_url": "https://robrunwiki.com/items/equip_carbine_3/",
+   "name_es": "Mosquetón reforzado",
+   "level": null
   },
   {
    "game_id": "equip_carbine_4",
@@ -2512,7 +2953,9 @@
    "fence_min": 23200,
    "fence_max": 34800,
    "image_url": "/items/equip_carbine_4.webp",
-   "source_url": "https://robrunwiki.com/items/equip_carbine_4/"
+   "source_url": "https://robrunwiki.com/items/equip_carbine_4/",
+   "name_es": "Mosquetón táctico",
+   "level": null
   },
   {
    "game_id": "equipment_10",
@@ -2523,7 +2966,9 @@
    "fence_min": 2640,
    "fence_max": 3960,
    "image_url": "/items/equipment_10.webp",
-   "source_url": "https://robrunwiki.com/items/equipment_10/"
+   "source_url": "https://robrunwiki.com/items/equipment_10/",
+   "name_es": "Multiherramienta premium",
+   "level": null
   },
   {
    "game_id": "equipment_11",
@@ -2534,7 +2979,9 @@
    "fence_min": 30400,
    "fence_max": 45600,
    "image_url": "/items/equipment_11.webp",
-   "source_url": "https://robrunwiki.com/items/equipment_11/"
+   "source_url": "https://robrunwiki.com/items/equipment_11/",
+   "name_es": "Multiherramienta de colección",
+   "level": null
   },
   {
    "game_id": "equipment_12",
@@ -2545,7 +2992,9 @@
    "fence_min": 204260,
    "fence_max": 306390,
    "image_url": "/items/equipment_12.webp",
-   "source_url": "https://robrunwiki.com/items/equipment_12/"
+   "source_url": "https://robrunwiki.com/items/equipment_12/",
+   "name_es": "Sistema portátil de guerra electrónica",
+   "level": null
   },
   {
    "game_id": "equipment_1",
@@ -2556,7 +3005,9 @@
    "fence_min": 430,
    "fence_max": 645,
    "image_url": "/items/equipment_1.webp",
-   "source_url": "https://robrunwiki.com/items/equipment_1/"
+   "source_url": "https://robrunwiki.com/items/equipment_1/",
+   "name_es": "Telémetro láser",
+   "level": null
   },
   {
    "game_id": "equipment_2",
@@ -2567,7 +3018,9 @@
    "fence_min": 470,
    "fence_max": 705,
    "image_url": "/items/equipment_2.webp",
-   "source_url": "https://robrunwiki.com/items/equipment_2/"
+   "source_url": "https://robrunwiki.com/items/equipment_2/",
+   "name_es": "Prismáticos",
+   "level": null
   },
   {
    "game_id": "equipment_3",
@@ -2578,7 +3031,9 @@
    "fence_min": 3360,
    "fence_max": 5040,
    "image_url": "/items/equipment_3.webp",
-   "source_url": "https://robrunwiki.com/items/equipment_3/"
+   "source_url": "https://robrunwiki.com/items/equipment_3/",
+   "name_es": "Cámara térmica",
+   "level": null
   },
   {
    "game_id": "equipment_4",
@@ -2589,7 +3044,9 @@
    "fence_min": 716,
    "fence_max": 1074,
    "image_url": "/items/equipment_4.webp",
-   "source_url": "https://robrunwiki.com/items/equipment_4/"
+   "source_url": "https://robrunwiki.com/items/equipment_4/",
+   "name_es": "Ración de campaña",
+   "level": null
   },
   {
    "game_id": "equipment_5",
@@ -2600,7 +3057,9 @@
    "fence_min": 4016,
    "fence_max": 6024,
    "image_url": "/items/equipment_5.webp",
-   "source_url": "https://robrunwiki.com/items/equipment_5/"
+   "source_url": "https://robrunwiki.com/items/equipment_5/",
+   "name_es": "Linterna potente",
+   "level": null
   },
   {
    "game_id": "equipment_6",
@@ -2611,7 +3070,9 @@
    "fence_min": 52156,
    "fence_max": 78234,
    "image_url": "/items/equipment_6.webp",
-   "source_url": "https://robrunwiki.com/items/equipment_6/"
+   "source_url": "https://robrunwiki.com/items/equipment_6/",
+   "name_es": "Chaleco antibalas K9",
+   "level": null
   },
   {
    "game_id": "equipment_7",
@@ -2622,7 +3083,9 @@
    "fence_min": 26510,
    "fence_max": 39765,
    "image_url": "/items/equipment_7.webp",
-   "source_url": "https://robrunwiki.com/items/equipment_7/"
+   "source_url": "https://robrunwiki.com/items/equipment_7/",
+   "name_es": "Prismáticos tácticos modernos",
+   "level": null
   },
   {
    "game_id": "equipment_8",
@@ -2633,7 +3096,9 @@
    "fence_min": 3540,
    "fence_max": 5310,
    "image_url": "/items/equipment_8.webp",
-   "source_url": "https://robrunwiki.com/items/equipment_8/"
+   "source_url": "https://robrunwiki.com/items/equipment_8/",
+   "name_es": "Prismáticos tácticos",
+   "level": null
   },
   {
    "game_id": "equipment_9",
@@ -2644,7 +3109,9 @@
    "fence_min": 640,
    "fence_max": 960,
    "image_url": "/items/equipment_9.webp",
-   "source_url": "https://robrunwiki.com/items/equipment_9/"
+   "source_url": "https://robrunwiki.com/items/equipment_9/",
+   "name_es": "Multiherramienta táctica",
+   "level": null
   },
   {
    "game_id": "evict_plot_1",
@@ -2655,7 +3122,9 @@
    "fence_min": 4000,
    "fence_max": 6000,
    "image_url": "/items/evict_plot_1.webp",
-   "source_url": "https://robrunwiki.com/items/evict_plot_1/"
+   "source_url": "https://robrunwiki.com/items/evict_plot_1/",
+   "name_es": "Derecho de desahucio",
+   "level": null
   },
   {
    "game_id": "fan_1",
@@ -2666,7 +3135,9 @@
    "fence_min": 10000,
    "fence_max": 15000,
    "image_url": "/items/fan_1.webp",
-   "source_url": "https://robrunwiki.com/items/fan_1/"
+   "source_url": "https://robrunwiki.com/items/fan_1/",
+   "name_es": "Ventilador",
+   "level": 1
   },
   {
    "game_id": "fan_2",
@@ -2677,7 +3148,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/fan_2.webp",
-   "source_url": "https://robrunwiki.com/items/fan_2/"
+   "source_url": "https://robrunwiki.com/items/fan_2/",
+   "name_es": "Ventilador",
+   "level": 2
   },
   {
    "game_id": "fan_3",
@@ -2688,7 +3161,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/fan_3.webp",
-   "source_url": "https://robrunwiki.com/items/fan_3/"
+   "source_url": "https://robrunwiki.com/items/fan_3/",
+   "name_es": "Ventilador",
+   "level": 3
   },
   {
    "game_id": "figurine",
@@ -2699,7 +3174,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/figurine.webp",
-   "source_url": "https://robrunwiki.com/items/figurine/"
+   "source_url": "https://robrunwiki.com/items/figurine/",
+   "name_es": "Figurita frágil",
+   "level": null
   },
   {
    "game_id": "first_aid_cabinet_1",
@@ -2710,7 +3187,9 @@
    "fence_min": 6000,
    "fence_max": 9000,
    "image_url": "/items/first_aid_cabinet_1.webp",
-   "source_url": "https://robrunwiki.com/items/first_aid_cabinet_1/"
+   "source_url": "https://robrunwiki.com/items/first_aid_cabinet_1/",
+   "name_es": "Botiquín de pared",
+   "level": null
   },
   {
    "game_id": "flash_grenade_1",
@@ -2721,7 +3200,9 @@
    "fence_min": 1600,
    "fence_max": 2400,
    "image_url": "/items/flash_grenade_1.webp",
-   "source_url": "https://robrunwiki.com/items/flash_grenade_1/"
+   "source_url": "https://robrunwiki.com/items/flash_grenade_1/",
+   "name_es": "Granada cegadora",
+   "level": null
   },
   {
    "game_id": "fluffy_cuffs_1",
@@ -2732,7 +3213,9 @@
    "fence_min": 5776,
    "fence_max": 8664,
    "image_url": "/items/fluffy_cuffs_1.webp",
-   "source_url": "https://robrunwiki.com/items/fluffy_cuffs_1/"
+   "source_url": "https://robrunwiki.com/items/fluffy_cuffs_1/",
+   "name_es": "Esposas de peluche",
+   "level": null
   },
   {
    "game_id": "frag_grenade_1",
@@ -2743,7 +3226,9 @@
    "fence_min": 5984,
    "fence_max": 8976,
    "image_url": "/items/frag_grenade_1.webp",
-   "source_url": "https://robrunwiki.com/items/frag_grenade_1/"
+   "source_url": "https://robrunwiki.com/items/frag_grenade_1/",
+   "name_es": "Granada de fragmentación",
+   "level": null
   },
   {
    "game_id": "fukurou_tensa",
@@ -2754,51 +3239,61 @@
    "fence_min": 80000,
    "fence_max": 120000,
    "image_url": "/items/fukurou_tensa.webp",
-   "source_url": "https://robrunwiki.com/items/fukurou_tensa/"
+   "source_url": "https://robrunwiki.com/items/fukurou_tensa/",
+   "name_es": "Fukurou Tensa",
+   "level": null
   },
   {
    "game_id": "garbage_1",
    "slug": "garbage-1",
    "name_en": "Trash",
-   "category": "misc",
+   "category": "junk",
    "rarity": "common",
    "fence_min": 10,
    "fence_max": 15,
    "image_url": "/items/garbage_1.webp",
-   "source_url": "https://robrunwiki.com/items/garbage_1/"
+   "source_url": "https://robrunwiki.com/items/garbage_1/",
+   "name_es": "Basura",
+   "level": null
   },
   {
    "game_id": "garbage_2",
    "slug": "garbage-2",
    "name_en": "Broken Camera",
-   "category": "misc",
+   "category": "junk",
    "rarity": "common",
    "fence_min": 48,
    "fence_max": 72,
    "image_url": "/items/garbage_2.webp",
-   "source_url": "https://robrunwiki.com/items/garbage_2/"
+   "source_url": "https://robrunwiki.com/items/garbage_2/",
+   "name_es": "Cámara rota",
+   "level": null
   },
   {
    "game_id": "garbage_3",
    "slug": "garbage-3",
    "name_en": "Broken Laptop",
-   "category": "misc",
+   "category": "junk",
    "rarity": "common",
    "fence_min": 84,
    "fence_max": 126,
    "image_url": "/items/garbage_3.webp",
-   "source_url": "https://robrunwiki.com/items/garbage_3/"
+   "source_url": "https://robrunwiki.com/items/garbage_3/",
+   "name_es": "Portátil roto",
+   "level": null
   },
   {
    "game_id": "garbage_4",
    "slug": "garbage-4",
    "name_en": "Broken Toaster",
-   "category": "misc",
+   "category": "junk",
    "rarity": "common",
    "fence_min": 120,
    "fence_max": 180,
    "image_url": "/items/garbage_4.webp",
-   "source_url": "https://robrunwiki.com/items/garbage_4/"
+   "source_url": "https://robrunwiki.com/items/garbage_4/",
+   "name_es": "Tostadora rota",
+   "level": null
   },
   {
    "game_id": "gas_grenade_1",
@@ -2809,7 +3304,9 @@
    "fence_min": 15092,
    "fence_max": 22638,
    "image_url": "/items/gas_grenade_1.webp",
-   "source_url": "https://robrunwiki.com/items/gas_grenade_1/"
+   "source_url": "https://robrunwiki.com/items/gas_grenade_1/",
+   "name_es": "Granada de gas",
+   "level": null
   },
   {
    "game_id": "gemstone_1",
@@ -2820,7 +3317,9 @@
    "fence_min": 200000,
    "fence_max": 300000,
    "image_url": "/items/gemstone_1.webp",
-   "source_url": "https://robrunwiki.com/items/gemstone_1/"
+   "source_url": "https://robrunwiki.com/items/gemstone_1/",
+   "name_es": "Diamante en estuche",
+   "level": null
   },
   {
    "game_id": "gemstone_2",
@@ -2831,7 +3330,9 @@
    "fence_min": 20800,
    "fence_max": 31200,
    "image_url": "/items/gemstone_2.webp",
-   "source_url": "https://robrunwiki.com/items/gemstone_2/"
+   "source_url": "https://robrunwiki.com/items/gemstone_2/",
+   "name_es": "Topacio en estuche",
+   "level": null
   },
   {
    "game_id": "gemstone_3",
@@ -2842,7 +3343,9 @@
    "fence_min": 20000,
    "fence_max": 30000,
    "image_url": "/items/gemstone_3.webp",
-   "source_url": "https://robrunwiki.com/items/gemstone_3/"
+   "source_url": "https://robrunwiki.com/items/gemstone_3/",
+   "name_es": "Rubí en estuche",
+   "level": null
   },
   {
    "game_id": "gemstone_4",
@@ -2853,7 +3356,9 @@
    "fence_min": 18000,
    "fence_max": 27000,
    "image_url": "/items/gemstone_4.webp",
-   "source_url": "https://robrunwiki.com/items/gemstone_4/"
+   "source_url": "https://robrunwiki.com/items/gemstone_4/",
+   "name_es": "Esmeralda en estuche",
+   "level": null
   },
   {
    "game_id": "gemstone_5",
@@ -2864,7 +3369,9 @@
    "fence_min": 18800,
    "fence_max": 28200,
    "image_url": "/items/gemstone_5.webp",
-   "source_url": "https://robrunwiki.com/items/gemstone_5/"
+   "source_url": "https://robrunwiki.com/items/gemstone_5/",
+   "name_es": "Amatista en estuche",
+   "level": null
   },
   {
    "game_id": "glass_cutter_1",
@@ -2875,7 +3382,9 @@
    "fence_min": 20000,
    "fence_max": 30000,
    "image_url": "/items/glass_cutter_1.webp",
-   "source_url": "https://robrunwiki.com/items/glass_cutter_1/"
+   "source_url": "https://robrunwiki.com/items/glass_cutter_1/",
+   "name_es": "Cortavidrios",
+   "level": null
   },
   {
    "game_id": "gold_bar_1",
@@ -2886,7 +3395,9 @@
    "fence_min": 52000,
    "fence_max": 78000,
    "image_url": "/items/gold_bar_1.webp",
-   "source_url": "https://robrunwiki.com/items/gold_bar_1/"
+   "source_url": "https://robrunwiki.com/items/gold_bar_1/",
+   "name_es": "Lingote de oro",
+   "level": null
   },
   {
    "game_id": "graphics_card_1",
@@ -2897,7 +3408,9 @@
    "fence_min": 590,
    "fence_max": 885,
    "image_url": "/items/graphics_card_1.webp",
-   "source_url": "https://robrunwiki.com/items/graphics_card_1/"
+   "source_url": "https://robrunwiki.com/items/graphics_card_1/",
+   "name_es": "Tarjeta gráfica HD X900",
+   "level": null
   },
   {
    "game_id": "graphics_card_2",
@@ -2908,7 +3421,9 @@
    "fence_min": 7110,
    "fence_max": 10665,
    "image_url": "/items/graphics_card_2.webp",
-   "source_url": "https://robrunwiki.com/items/graphics_card_2/"
+   "source_url": "https://robrunwiki.com/items/graphics_card_2/",
+   "name_es": "Tarjeta gráfica RG 7700",
+   "level": null
   },
   {
    "game_id": "grenade_launcher_shell_1",
@@ -2919,7 +3434,9 @@
    "fence_min": 104000,
    "fence_max": 156000,
    "image_url": "/items/grenade_launcher_shell_1.webp",
-   "source_url": "https://robrunwiki.com/items/grenade_launcher_shell_1/"
+   "source_url": "https://robrunwiki.com/items/grenade_launcher_shell_1/",
+   "name_es": "Proyectil de lanzagranadas",
+   "level": null
   },
   {
    "game_id": "gun_grease_1",
@@ -2930,7 +3447,9 @@
    "fence_min": 370,
    "fence_max": 555,
    "image_url": "/items/gun_grease_1.webp",
-   "source_url": "https://robrunwiki.com/items/gun_grease_1/"
+   "source_url": "https://robrunwiki.com/items/gun_grease_1/",
+   "name_es": "Grasa para armas",
+   "level": null
   },
   {
    "game_id": "gun_grease_2",
@@ -2941,7 +3460,9 @@
    "fence_min": 3588,
    "fence_max": 5382,
    "image_url": "/items/gun_grease_2.webp",
-   "source_url": "https://robrunwiki.com/items/gun_grease_2/"
+   "source_url": "https://robrunwiki.com/items/gun_grease_2/",
+   "name_es": "Grasa para armas profesional",
+   "level": null
   },
   {
    "game_id": "gun_grease_3",
@@ -2952,7 +3473,9 @@
    "fence_min": 26444,
    "fence_max": 39666,
    "image_url": "/items/gun_grease_3.webp",
-   "source_url": "https://robrunwiki.com/items/gun_grease_3/"
+   "source_url": "https://robrunwiki.com/items/gun_grease_3/",
+   "name_es": "Grasa para armas sintética",
+   "level": null
   },
   {
    "game_id": "gunpowder_1",
@@ -2963,7 +3486,9 @@
    "fence_min": 330,
    "fence_max": 495,
    "image_url": "/items/gunpowder_1.webp",
-   "source_url": "https://robrunwiki.com/items/gunpowder_1/"
+   "source_url": "https://robrunwiki.com/items/gunpowder_1/",
+   "name_es": "Kit de pólvora básico",
+   "level": null
   },
   {
    "game_id": "gunpowder_2",
@@ -2974,7 +3499,9 @@
    "fence_min": 3600,
    "fence_max": 5400,
    "image_url": "/items/gunpowder_2.webp",
-   "source_url": "https://robrunwiki.com/items/gunpowder_2/"
+   "source_url": "https://robrunwiki.com/items/gunpowder_2/",
+   "name_es": "Kit de pólvora estándar",
+   "level": null
   },
   {
    "game_id": "gunpowder_3",
@@ -2985,7 +3512,9 @@
    "fence_min": 20000,
    "fence_max": 30000,
    "image_url": "/items/gunpowder_3.webp",
-   "source_url": "https://robrunwiki.com/items/gunpowder_3/"
+   "source_url": "https://robrunwiki.com/items/gunpowder_3/",
+   "name_es": "Kit de pólvora refinada",
+   "level": null
   },
   {
    "game_id": "hairdryer_1",
@@ -2996,7 +3525,9 @@
    "fence_min": 3700,
    "fence_max": 5550,
    "image_url": "/items/hairdryer_1.webp",
-   "source_url": "https://robrunwiki.com/items/hairdryer_1/"
+   "source_url": "https://robrunwiki.com/items/hairdryer_1/",
+   "name_es": "Secador SuperDryer",
+   "level": null
   },
   {
    "game_id": "harris500_m1",
@@ -3007,7 +3538,9 @@
    "fence_min": 1400,
    "fence_max": 2100,
    "image_url": "/items/harris500_m1.webp",
-   "source_url": "https://robrunwiki.com/items/harris500_m1/"
+   "source_url": "https://robrunwiki.com/items/harris500_m1/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "harris500_m2",
@@ -3018,7 +3551,9 @@
    "fence_min": 1400,
    "fence_max": 2100,
    "image_url": "/items/harris500_m2.webp",
-   "source_url": "https://robrunwiki.com/items/harris500_m2/"
+   "source_url": "https://robrunwiki.com/items/harris500_m2/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "harris500_m3",
@@ -3029,7 +3564,9 @@
    "fence_min": 1400,
    "fence_max": 2100,
    "image_url": "/items/harris500_m3.webp",
-   "source_url": "https://robrunwiki.com/items/harris500_m3/"
+   "source_url": "https://robrunwiki.com/items/harris500_m3/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "headphones_1",
@@ -3040,7 +3577,9 @@
    "fence_min": 230,
    "fence_max": 345,
    "image_url": "/items/headphones_1.webp",
-   "source_url": "https://robrunwiki.com/items/headphones_1/"
+   "source_url": "https://robrunwiki.com/items/headphones_1/",
+   "name_es": "Auriculares AIRHEADS",
+   "level": null
   },
   {
    "game_id": "headphones_2",
@@ -3051,7 +3590,9 @@
    "fence_min": 346,
    "fence_max": 519,
    "image_url": "/items/headphones_2.webp",
-   "source_url": "https://robrunwiki.com/items/headphones_2/"
+   "source_url": "https://robrunwiki.com/items/headphones_2/",
+   "name_es": "Auriculares MS MIC",
+   "level": null
   },
   {
    "game_id": "headphones_3",
@@ -3062,7 +3603,9 @@
    "fence_min": 6916,
    "fence_max": 10374,
    "image_url": "/items/headphones_3.webp",
-   "source_url": "https://robrunwiki.com/items/headphones_3/"
+   "source_url": "https://robrunwiki.com/items/headphones_3/",
+   "name_es": "Auriculares DS MAX",
+   "level": null
   },
   {
    "game_id": "headphones_4",
@@ -3073,7 +3616,9 @@
    "fence_min": 6264,
    "fence_max": 9396,
    "image_url": "/items/headphones_4.webp",
-   "source_url": "https://robrunwiki.com/items/headphones_4/"
+   "source_url": "https://robrunwiki.com/items/headphones_4/",
+   "name_es": "Auriculares OMEGA",
+   "level": null
   },
   {
    "game_id": "headphones_5",
@@ -3084,7 +3629,9 @@
    "fence_min": 34716,
    "fence_max": 52074,
    "image_url": "/items/headphones_5.webp",
-   "source_url": "https://robrunwiki.com/items/headphones_5/"
+   "source_url": "https://robrunwiki.com/items/headphones_5/",
+   "name_es": "Auriculares Beat Head",
+   "level": null
   },
   {
    "game_id": "helicopter_garage_1",
@@ -3095,7 +3642,9 @@
    "fence_min": 200000,
    "fence_max": 300000,
    "image_url": "/items/helicopter_garage_1.webp",
-   "source_url": "https://robrunwiki.com/items/helicopter_garage_1/"
+   "source_url": "https://robrunwiki.com/items/helicopter_garage_1/",
+   "name_es": "Helipuerto",
+   "level": null
   },
   {
    "game_id": "home_1",
@@ -3106,7 +3655,9 @@
    "fence_min": 4000,
    "fence_max": 6000,
    "image_url": "/items/home_1.webp",
-   "source_url": "https://robrunwiki.com/items/home_1/"
+   "source_url": "https://robrunwiki.com/items/home_1/",
+   "name_es": "Caravana",
+   "level": null
   },
   {
    "game_id": "home_2",
@@ -3117,7 +3668,9 @@
    "fence_min": 240000,
    "fence_max": 360000,
    "image_url": "/items/home_2.webp",
-   "source_url": "https://robrunwiki.com/items/home_2/"
+   "source_url": "https://robrunwiki.com/items/home_2/",
+   "name_es": "Casa pequeña",
+   "level": null
   },
   {
    "game_id": "home_3",
@@ -3128,7 +3681,9 @@
    "fence_min": 600000,
    "fence_max": 900000,
    "image_url": "/items/home_3.webp",
-   "source_url": "https://robrunwiki.com/items/home_3/"
+   "source_url": "https://robrunwiki.com/items/home_3/",
+   "name_es": "Mansión",
+   "level": null
   },
   {
    "game_id": "idcard_key_1",
@@ -3139,7 +3694,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/idcard_key_1.webp",
-   "source_url": "https://robrunwiki.com/items/idcard_key_1/"
+   "source_url": "https://robrunwiki.com/items/idcard_key_1/",
+   "name_es": "Tarjeta de identificación",
+   "level": null
   },
   {
    "game_id": "injector_1",
@@ -3150,7 +3707,9 @@
    "fence_min": 800,
    "fence_max": 1200,
    "image_url": "/items/injector_1.webp",
-   "source_url": "https://robrunwiki.com/items/injector_1/"
+   "source_url": "https://robrunwiki.com/items/injector_1/",
+   "name_es": "Inyector",
+   "level": null
   },
   {
    "game_id": "item_cargo_production_workbench_1",
@@ -3161,7 +3720,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/item_cargo_production_workbench_1.webp",
-   "source_url": "https://robrunwiki.com/items/item_cargo_production_workbench_1/"
+   "source_url": "https://robrunwiki.com/items/item_cargo_production_workbench_1/",
+   "name_es": "Reactor químico",
+   "level": 1
   },
   {
    "game_id": "item_cargo_production_workbench_2",
@@ -3172,7 +3733,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/item_cargo_production_workbench_2.webp",
-   "source_url": "https://robrunwiki.com/items/item_cargo_production_workbench_2/"
+   "source_url": "https://robrunwiki.com/items/item_cargo_production_workbench_2/",
+   "name_es": "Reactor químico",
+   "level": 2
   },
   {
    "game_id": "item_cargo_production_workbench_3",
@@ -3183,40 +3746,48 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/item_cargo_production_workbench_3.webp",
-   "source_url": "https://robrunwiki.com/items/item_cargo_production_workbench_3/"
+   "source_url": "https://robrunwiki.com/items/item_cargo_production_workbench_3/",
+   "name_es": "Reactor químico",
+   "level": 3
   },
   {
    "game_id": "item_cargo_production_workbench_upgrade_converter_1",
    "slug": "item-cargo-production-workbench-upgrade-converter-1",
    "name_en": "Chemical Converter",
-   "category": "misc",
+   "category": "lab",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/item_cargo_production_workbench_upgrade_converter_1/"
+   "source_url": "https://robrunwiki.com/items/item_cargo_production_workbench_upgrade_converter_1/",
+   "name_es": "Convertidor químico",
+   "level": 1
   },
   {
    "game_id": "item_cargo_production_workbench_upgrade_engine_1",
    "slug": "item-cargo-production-workbench-upgrade-engine-1",
    "name_en": "Industrial Engine",
-   "category": "misc",
+   "category": "lab",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/item_cargo_production_workbench_upgrade_engine_1/"
+   "source_url": "https://robrunwiki.com/items/item_cargo_production_workbench_upgrade_engine_1/",
+   "name_es": "Motor industrial",
+   "level": null
   },
   {
    "game_id": "item_cargo_production_workbench_upgrade_thermometer_1",
    "slug": "item-cargo-production-workbench-upgrade-thermometer-1",
    "name_en": "Industrial Thermometer",
-   "category": "misc",
+   "category": "lab",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/item_cargo_production_workbench_upgrade_thermometer_1/"
+   "source_url": "https://robrunwiki.com/items/item_cargo_production_workbench_upgrade_thermometer_1/",
+   "name_es": "Termómetro industrial",
+   "level": 1
   },
   {
    "game_id": "jewelry_pouch_1",
@@ -3227,7 +3798,9 @@
    "fence_min": 150,
    "fence_max": 225,
    "image_url": "/items/jewelry_pouch_1.webp",
-   "source_url": "https://robrunwiki.com/items/jewelry_pouch_1/"
+   "source_url": "https://robrunwiki.com/items/jewelry_pouch_1/",
+   "name_es": "Bisutería",
+   "level": null
   },
   {
    "game_id": "journal_1",
@@ -3238,7 +3811,9 @@
    "fence_min": 436,
    "fence_max": 654,
    "image_url": "/items/journal_1.webp",
-   "source_url": "https://robrunwiki.com/items/journal_1/"
+   "source_url": "https://robrunwiki.com/items/journal_1/",
+   "name_es": "Revista VERSIA",
+   "level": null
   },
   {
    "game_id": "journal_2",
@@ -3249,7 +3824,9 @@
    "fence_min": 410,
    "fence_max": 615,
    "image_url": "/items/journal_2.webp",
-   "source_url": "https://robrunwiki.com/items/journal_2/"
+   "source_url": "https://robrunwiki.com/items/journal_2/",
+   "name_es": "Revista AURORA MODE",
+   "level": null
   },
   {
    "game_id": "journal_3",
@@ -3260,7 +3837,9 @@
    "fence_min": 5956,
    "fence_max": 8934,
    "image_url": "/items/journal_3.webp",
-   "source_url": "https://robrunwiki.com/items/journal_3/"
+   "source_url": "https://robrunwiki.com/items/journal_3/",
+   "name_es": "Revista MONOLITH",
+   "level": null
   },
   {
    "game_id": "journal_4",
@@ -3271,7 +3850,9 @@
    "fence_min": 4766,
    "fence_max": 7149,
    "image_url": "/items/journal_4.webp",
-   "source_url": "https://robrunwiki.com/items/journal_4/"
+   "source_url": "https://robrunwiki.com/items/journal_4/",
+   "name_es": "Revista VELVET RIOT",
+   "level": null
   },
   {
    "game_id": "journal_5",
@@ -3282,7 +3863,9 @@
    "fence_min": 32226,
    "fence_max": 48339,
    "image_url": "/items/journal_5.webp",
-   "source_url": "https://robrunwiki.com/items/journal_5/"
+   "source_url": "https://robrunwiki.com/items/journal_5/",
+   "name_es": "Revista OPALINE",
+   "level": null
   },
   {
    "game_id": "jp7_m1",
@@ -3293,7 +3876,9 @@
    "fence_min": 11600,
    "fence_max": 17400,
    "image_url": "/items/jp7_m1.webp",
-   "source_url": "https://robrunwiki.com/items/jp7_m1/"
+   "source_url": "https://robrunwiki.com/items/jp7_m1/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "jp7_m2",
@@ -3304,7 +3889,9 @@
    "fence_min": 11600,
    "fence_max": 17400,
    "image_url": "/items/jp7_m2.webp",
-   "source_url": "https://robrunwiki.com/items/jp7_m2/"
+   "source_url": "https://robrunwiki.com/items/jp7_m2/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "jp7_m3",
@@ -3315,7 +3902,9 @@
    "fence_min": 11600,
    "fence_max": 17400,
    "image_url": "/items/jp7_m3.webp",
-   "source_url": "https://robrunwiki.com/items/jp7_m3/"
+   "source_url": "https://robrunwiki.com/items/jp7_m3/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "kl545_m1",
@@ -3326,7 +3915,9 @@
    "fence_min": 2400,
    "fence_max": 3600,
    "image_url": "/items/kl545_m1.webp",
-   "source_url": "https://robrunwiki.com/items/kl545_m1/"
+   "source_url": "https://robrunwiki.com/items/kl545_m1/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "kl545_m2",
@@ -3337,7 +3928,9 @@
    "fence_min": 2400,
    "fence_max": 3600,
    "image_url": "/items/kl545_m2.webp",
-   "source_url": "https://robrunwiki.com/items/kl545_m2/"
+   "source_url": "https://robrunwiki.com/items/kl545_m2/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "kl545_m3",
@@ -3348,7 +3941,9 @@
    "fence_min": 2400,
    "fence_max": 3600,
    "image_url": "/items/kl545_m3.webp",
-   "source_url": "https://robrunwiki.com/items/kl545_m3/"
+   "source_url": "https://robrunwiki.com/items/kl545_m3/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "lab_crystal_1",
@@ -3359,7 +3954,9 @@
    "fence_min": 1000,
    "fence_max": 1500,
    "image_url": "/items/lab_crystal_1.webp",
-   "source_url": "https://robrunwiki.com/items/lab_crystal_1/"
+   "source_url": "https://robrunwiki.com/items/lab_crystal_1/",
+   "name_es": "Polvo cristalino",
+   "level": 1
   },
   {
    "game_id": "lab_crystal_2",
@@ -3370,7 +3967,9 @@
    "fence_min": 2000,
    "fence_max": 3000,
    "image_url": "/items/lab_crystal_2.webp",
-   "source_url": "https://robrunwiki.com/items/lab_crystal_2/"
+   "source_url": "https://robrunwiki.com/items/lab_crystal_2/",
+   "name_es": "Polvo cristalino",
+   "level": 2
   },
   {
    "game_id": "lab_crystal_3",
@@ -3381,7 +3980,9 @@
    "fence_min": 4000,
    "fence_max": 6000,
    "image_url": "/items/lab_crystal_3.webp",
-   "source_url": "https://robrunwiki.com/items/lab_crystal_3/"
+   "source_url": "https://robrunwiki.com/items/lab_crystal_3/",
+   "name_es": "Polvo cristalino",
+   "level": 3
   },
   {
    "game_id": "lab_flask_1_cumulative",
@@ -3392,7 +3993,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/lab_flask_1_cumulative.webp",
-   "source_url": "https://robrunwiki.com/items/lab_flask_1_cumulative/"
+   "source_url": "https://robrunwiki.com/items/lab_flask_1_cumulative/",
+   "name_es": "Juego de matraces de laboratorio",
+   "level": null
   },
   {
    "game_id": "lab_quality_1",
@@ -3403,7 +4006,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/lab_quality_1.webp",
-   "source_url": "https://robrunwiki.com/items/lab_quality_1/"
+   "source_url": "https://robrunwiki.com/items/lab_quality_1/",
+   "name_es": "Motor del reactor",
+   "level": null
   },
   {
    "game_id": "lab_quality_2",
@@ -3414,7 +4019,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/lab_quality_2.webp",
-   "source_url": "https://robrunwiki.com/items/lab_quality_2/"
+   "source_url": "https://robrunwiki.com/items/lab_quality_2/",
+   "name_es": "Termómetro industrial",
+   "level": 2
   },
   {
    "game_id": "lab_quality_3",
@@ -3425,7 +4032,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/lab_quality_3.webp",
-   "source_url": "https://robrunwiki.com/items/lab_quality_3/"
+   "source_url": "https://robrunwiki.com/items/lab_quality_3/",
+   "name_es": "Convertidor químico",
+   "level": 3
   },
   {
    "game_id": "lab_slot_1",
@@ -3436,7 +4045,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/lab_slot_1.webp",
-   "source_url": "https://robrunwiki.com/items/lab_slot_1/"
+   "source_url": "https://robrunwiki.com/items/lab_slot_1/",
+   "name_es": "Báscula de laboratorio",
+   "level": null
   },
   {
    "game_id": "lab_speed_1",
@@ -3447,7 +4058,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/lab_speed_1.webp",
-   "source_url": "https://robrunwiki.com/items/lab_speed_1/"
+   "source_url": "https://robrunwiki.com/items/lab_speed_1/",
+   "name_es": "Evaporador mejorado",
+   "level": null
   },
   {
    "game_id": "lab_speed_2",
@@ -3458,7 +4071,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/lab_speed_2.webp",
-   "source_url": "https://robrunwiki.com/items/lab_speed_2/"
+   "source_url": "https://robrunwiki.com/items/lab_speed_2/",
+   "name_es": "Refrigerante de calidad",
+   "level": null
   },
   {
    "game_id": "laptop_1",
@@ -3469,7 +4084,9 @@
    "fence_min": 380,
    "fence_max": 570,
    "image_url": "/items/laptop_1.webp",
-   "source_url": "https://robrunwiki.com/items/laptop_1/"
+   "source_url": "https://robrunwiki.com/items/laptop_1/",
+   "name_es": "Portátil AIR-P",
+   "level": null
   },
   {
    "game_id": "laptop_2",
@@ -3480,7 +4097,9 @@
    "fence_min": 380,
    "fence_max": 570,
    "image_url": "/items/laptop_2.webp",
-   "source_url": "https://robrunwiki.com/items/laptop_2/"
+   "source_url": "https://robrunwiki.com/items/laptop_2/",
+   "name_es": "Portátil UTAB",
+   "level": null
   },
   {
    "game_id": "laptop_3",
@@ -3491,7 +4110,9 @@
    "fence_min": 6436,
    "fence_max": 9654,
    "image_url": "/items/laptop_3.webp",
-   "source_url": "https://robrunwiki.com/items/laptop_3/"
+   "source_url": "https://robrunwiki.com/items/laptop_3/",
+   "name_es": "Portátil HUBRID",
+   "level": null
   },
   {
    "game_id": "laptop_4",
@@ -3502,7 +4123,9 @@
    "fence_min": 29556,
    "fence_max": 44334,
    "image_url": "/items/laptop_4.webp",
-   "source_url": "https://robrunwiki.com/items/laptop_4/"
+   "source_url": "https://robrunwiki.com/items/laptop_4/",
+   "name_es": "Portátil PD STATION",
+   "level": null
   },
   {
    "game_id": "laptop_5",
@@ -3513,7 +4136,9 @@
    "fence_min": 204256,
    "fence_max": 306384,
    "image_url": "/items/laptop_5.webp",
-   "source_url": "https://robrunwiki.com/items/laptop_5/"
+   "source_url": "https://robrunwiki.com/items/laptop_5/",
+   "name_es": "Portátil MSR PRO",
+   "level": null
   },
   {
    "game_id": "laptop_6",
@@ -3524,7 +4149,9 @@
    "fence_min": 6896,
    "fence_max": 10344,
    "image_url": "/items/laptop_6.webp",
-   "source_url": "https://robrunwiki.com/items/laptop_6/"
+   "source_url": "https://robrunwiki.com/items/laptop_6/",
+   "name_es": "Portátil SUS VILO",
+   "level": null
   },
   {
    "game_id": "lbr44_m1",
@@ -3535,7 +4162,9 @@
    "fence_min": 8000,
    "fence_max": 12000,
    "image_url": "/items/lbr44_m1.webp",
-   "source_url": "https://robrunwiki.com/items/lbr44_m1/"
+   "source_url": "https://robrunwiki.com/items/lbr44_m1/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "lighter_1",
@@ -3546,7 +4175,9 @@
    "fence_min": 236,
    "fence_max": 354,
    "image_url": "/items/lighter_1.webp",
-   "source_url": "https://robrunwiki.com/items/lighter_1/"
+   "source_url": "https://robrunwiki.com/items/lighter_1/",
+   "name_es": "Mechero Snap-Snap",
+   "level": null
   },
   {
    "game_id": "lighter_2",
@@ -3557,7 +4188,9 @@
    "fence_min": 200,
    "fence_max": 300,
    "image_url": "/items/lighter_2.webp",
-   "source_url": "https://robrunwiki.com/items/lighter_2/"
+   "source_url": "https://robrunwiki.com/items/lighter_2/",
+   "name_es": "Mechero Lerrou",
+   "level": null
   },
   {
    "game_id": "lighter_3",
@@ -3568,7 +4201,9 @@
    "fence_min": 2976,
    "fence_max": 4464,
    "image_url": "/items/lighter_3.webp",
-   "source_url": "https://robrunwiki.com/items/lighter_3/"
+   "source_url": "https://robrunwiki.com/items/lighter_3/",
+   "name_es": "Mechero RedOlive",
+   "level": null
   },
   {
    "game_id": "lighter_4",
@@ -3579,7 +4214,9 @@
    "fence_min": 3176,
    "fence_max": 4764,
    "image_url": "/items/lighter_4.webp",
-   "source_url": "https://robrunwiki.com/items/lighter_4/"
+   "source_url": "https://robrunwiki.com/items/lighter_4/",
+   "name_es": "Mechero Clipper",
+   "level": null
   },
   {
    "game_id": "lighter_5",
@@ -3590,18 +4227,22 @@
    "fence_min": 20820,
    "fence_max": 31230,
    "image_url": "/items/lighter_5.webp",
-   "source_url": "https://robrunwiki.com/items/lighter_5/"
+   "source_url": "https://robrunwiki.com/items/lighter_5/",
+   "name_es": "Mechero SkyDragon",
+   "level": null
   },
   {
    "game_id": "location_alarm_1",
    "slug": "location-alarm-1",
-   "name_en": "Alarm System",
+   "name_en": "Alarm System (Location)",
    "category": "security",
    "rarity": "uncommon",
    "fence_min": 12000,
    "fence_max": 18000,
    "image_url": "/items/location_alarm_1.webp",
-   "source_url": "https://robrunwiki.com/items/location_alarm_1/"
+   "source_url": "https://robrunwiki.com/items/location_alarm_1/",
+   "name_es": "Sistema de alarma (local)",
+   "level": null
   },
   {
    "game_id": "lockpick_1",
@@ -3612,7 +4253,9 @@
    "fence_min": 40,
    "fence_max": 60,
    "image_url": "/items/lockpick_1.webp",
-   "source_url": "https://robrunwiki.com/items/lockpick_1/"
+   "source_url": "https://robrunwiki.com/items/lockpick_1/",
+   "name_es": "Ganzúa",
+   "level": null
   },
   {
    "game_id": "longhorn_titan",
@@ -3623,7 +4266,9 @@
    "fence_min": 360000,
    "fence_max": 540000,
    "image_url": "/items/longhorn_titan.webp",
-   "source_url": "https://robrunwiki.com/items/longhorn_titan/"
+   "source_url": "https://robrunwiki.com/items/longhorn_titan/",
+   "name_es": "Longhorn Titan",
+   "level": null
   },
   {
    "game_id": "longhorn_van",
@@ -3634,7 +4279,9 @@
    "fence_min": 72000,
    "fence_max": 108000,
    "image_url": "/items/longhorn_van.webp",
-   "source_url": "https://robrunwiki.com/items/longhorn_van/"
+   "source_url": "https://robrunwiki.com/items/longhorn_van/",
+   "name_es": "Longhorn Van",
+   "level": null
   },
   {
    "game_id": "longhorn_wild",
@@ -3645,7 +4292,9 @@
    "fence_min": 1800000,
    "fence_max": 2700000,
    "image_url": "/items/longhorn_wild.webp",
-   "source_url": "https://robrunwiki.com/items/longhorn_wild/"
+   "source_url": "https://robrunwiki.com/items/longhorn_wild/",
+   "name_es": "Longhorn Wild",
+   "level": null
   },
   {
    "game_id": "lottery_ticket",
@@ -3656,7 +4305,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/lottery_ticket.webp",
-   "source_url": "https://robrunwiki.com/items/lottery_ticket/"
+   "source_url": "https://robrunwiki.com/items/lottery_ticket/",
+   "name_es": "Boleto de lotería",
+   "level": null
   },
   {
    "game_id": "m249_m2",
@@ -3667,7 +4318,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/m249_m2.webp",
-   "source_url": "https://robrunwiki.com/items/m249_m2/"
+   "source_url": "https://robrunwiki.com/items/m249_m2/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "mc10_m1",
@@ -3678,7 +4331,9 @@
    "fence_min": 1400,
    "fence_max": 2100,
    "image_url": "/items/mc10_m1.webp",
-   "source_url": "https://robrunwiki.com/items/mc10_m1/"
+   "source_url": "https://robrunwiki.com/items/mc10_m1/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "mc10_m2",
@@ -3689,7 +4344,9 @@
    "fence_min": 1400,
    "fence_max": 2100,
    "image_url": "/items/mc10_m2.webp",
-   "source_url": "https://robrunwiki.com/items/mc10_m2/"
+   "source_url": "https://robrunwiki.com/items/mc10_m2/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "mc10_m3",
@@ -3700,7 +4357,9 @@
    "fence_min": 1400,
    "fence_max": 2100,
    "image_url": "/items/mc10_m3.webp",
-   "source_url": "https://robrunwiki.com/items/mc10_m3/"
+   "source_url": "https://robrunwiki.com/items/mc10_m3/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "meth_lab_1",
@@ -3711,7 +4370,9 @@
    "fence_min": 44000,
    "fence_max": 66000,
    "image_url": "/items/meth_lab_1.webp",
-   "source_url": "https://robrunwiki.com/items/meth_lab_1/"
+   "source_url": "https://robrunwiki.com/items/meth_lab_1/",
+   "name_es": "Laboratorio químico",
+   "level": null
   },
   {
    "game_id": "mini_drill_1",
@@ -3722,7 +4383,9 @@
    "fence_min": 7200,
    "fence_max": 10800,
    "image_url": "/items/mini_drill_1.webp",
-   "source_url": "https://robrunwiki.com/items/mini_drill_1/"
+   "source_url": "https://robrunwiki.com/items/mini_drill_1/",
+   "name_es": "Minitaladro",
+   "level": null
   },
   {
    "game_id": "money_workbench",
@@ -3733,7 +4396,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/money_workbench.webp",
-   "source_url": "https://robrunwiki.com/items/money_workbench/"
+   "source_url": "https://robrunwiki.com/items/money_workbench/",
+   "name_es": "Mesa de blanqueo",
+   "level": null
   },
   {
    "game_id": "money_workbench_speedup_1",
@@ -3744,7 +4409,9 @@
    "fence_min": 12000,
    "fence_max": 18000,
    "image_url": "/items/money_workbench_speedup_1.webp",
-   "source_url": "https://robrunwiki.com/items/money_workbench_speedup_1/"
+   "source_url": "https://robrunwiki.com/items/money_workbench_speedup_1/",
+   "name_es": "Contador de billetes",
+   "level": null
   },
   {
    "game_id": "mp_ammo_1",
@@ -3755,7 +4422,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/mp_ammo_1.webp",
-   "source_url": "https://robrunwiki.com/items/mp_ammo_1/"
+   "source_url": "https://robrunwiki.com/items/mp_ammo_1/",
+   "name_es": "Munición de subfusil",
+   "level": null
   },
   {
    "game_id": "narco_farm_1",
@@ -3766,7 +4435,9 @@
    "fence_min": 40000,
    "fence_max": 60000,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/narco_farm_1/"
+   "source_url": "https://robrunwiki.com/items/narco_farm_1/",
+   "name_es": "Sala de cultivo",
+   "level": null
   },
   {
    "game_id": "necklace_1",
@@ -3777,7 +4448,9 @@
    "fence_min": 422,
    "fence_max": 633,
    "image_url": "/items/necklace_1.webp",
-   "source_url": "https://robrunwiki.com/items/necklace_1/"
+   "source_url": "https://robrunwiki.com/items/necklace_1/",
+   "name_es": "Collar ALON GIA",
+   "level": null
   },
   {
    "game_id": "necklace_2",
@@ -3788,7 +4461,9 @@
    "fence_min": 342,
    "fence_max": 513,
    "image_url": "/items/necklace_2.webp",
-   "source_url": "https://robrunwiki.com/items/necklace_2/"
+   "source_url": "https://robrunwiki.com/items/necklace_2/",
+   "name_es": "Collar GUDDI",
+   "level": null
   },
   {
    "game_id": "necklace_3",
@@ -3799,7 +4474,9 @@
    "fence_min": 4620,
    "fence_max": 6930,
    "image_url": "/items/necklace_3.webp",
-   "source_url": "https://robrunwiki.com/items/necklace_3/"
+   "source_url": "https://robrunwiki.com/items/necklace_3/",
+   "name_es": "Collar MAFFI",
+   "level": null
   },
   {
    "game_id": "necklace_4",
@@ -3810,7 +4487,9 @@
    "fence_min": 5180,
    "fence_max": 7770,
    "image_url": "/items/necklace_4.webp",
-   "source_url": "https://robrunwiki.com/items/necklace_4/"
+   "source_url": "https://robrunwiki.com/items/necklace_4/",
+   "name_es": "Collar REFIER",
+   "level": null
   },
   {
    "game_id": "necklace_5",
@@ -3821,7 +4500,9 @@
    "fence_min": 306,
    "fence_max": 459,
    "image_url": "/items/necklace_5.webp",
-   "source_url": "https://robrunwiki.com/items/necklace_5/"
+   "source_url": "https://robrunwiki.com/items/necklace_5/",
+   "name_es": "Collar CHIPARDI",
+   "level": null
   },
   {
    "game_id": "necklace_6",
@@ -3832,7 +4513,9 @@
    "fence_min": 30134,
    "fence_max": 45201,
    "image_url": "/items/necklace_6.webp",
-   "source_url": "https://robrunwiki.com/items/necklace_6/"
+   "source_url": "https://robrunwiki.com/items/necklace_6/",
+   "name_es": "Collar PENARAI",
+   "level": null
   },
   {
    "game_id": "nitro_car_upgrade",
@@ -3843,7 +4526,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/nitro_car_upgrade.webp",
-   "source_url": "https://robrunwiki.com/items/nitro_car_upgrade/"
+   "source_url": "https://robrunwiki.com/items/nitro_car_upgrade/",
+   "name_es": "Sistema de nitro",
+   "level": null
   },
   {
    "game_id": "ordr12_m1",
@@ -3854,7 +4539,9 @@
    "fence_min": 11200,
    "fence_max": 16800,
    "image_url": "/items/ordr12_m1.webp",
-   "source_url": "https://robrunwiki.com/items/ordr12_m1/"
+   "source_url": "https://robrunwiki.com/items/ordr12_m1/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "ordr12_m2",
@@ -3865,7 +4552,9 @@
    "fence_min": 11200,
    "fence_max": 16800,
    "image_url": "/items/ordr12_m2.webp",
-   "source_url": "https://robrunwiki.com/items/ordr12_m2/"
+   "source_url": "https://robrunwiki.com/items/ordr12_m2/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "ordr12_m3",
@@ -3876,7 +4565,9 @@
    "fence_min": 11200,
    "fence_max": 16800,
    "image_url": "/items/ordr12_m3.webp",
-   "source_url": "https://robrunwiki.com/items/ordr12_m3/"
+   "source_url": "https://robrunwiki.com/items/ordr12_m3/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "package",
@@ -3887,7 +4578,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/package.webp",
-   "source_url": "https://robrunwiki.com/items/package/"
+   "source_url": "https://robrunwiki.com/items/package/",
+   "name_es": "Paquete",
+   "level": null
   },
   {
    "game_id": "painkiller_1",
@@ -3898,7 +4591,9 @@
    "fence_min": 200,
    "fence_max": 300,
    "image_url": "/items/painkiller_1.webp",
-   "source_url": "https://robrunwiki.com/items/painkiller_1/"
+   "source_url": "https://robrunwiki.com/items/painkiller_1/",
+   "name_es": "Analgésicos",
+   "level": null
   },
   {
    "game_id": "pdw90_m1",
@@ -3909,7 +4604,9 @@
    "fence_min": 12320,
    "fence_max": 18480,
    "image_url": "/items/pdw90_m1.webp",
-   "source_url": "https://robrunwiki.com/items/pdw90_m1/"
+   "source_url": "https://robrunwiki.com/items/pdw90_m1/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "pdw90_m2",
@@ -3920,7 +4617,9 @@
    "fence_min": 12320,
    "fence_max": 18480,
    "image_url": "/items/pdw90_m2.webp",
-   "source_url": "https://robrunwiki.com/items/pdw90_m2/"
+   "source_url": "https://robrunwiki.com/items/pdw90_m2/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "pdw90_m3",
@@ -3931,7 +4630,9 @@
    "fence_min": 12320,
    "fence_max": 18480,
    "image_url": "/items/pdw90_m3.webp",
-   "source_url": "https://robrunwiki.com/items/pdw90_m3/"
+   "source_url": "https://robrunwiki.com/items/pdw90_m3/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "perfume_1",
@@ -3942,7 +4643,9 @@
    "fence_min": 2356,
    "fence_max": 3534,
    "image_url": "/items/perfume_1.webp",
-   "source_url": "https://robrunwiki.com/items/perfume_1/"
+   "source_url": "https://robrunwiki.com/items/perfume_1/",
+   "name_es": "Perfume INFINITY",
+   "level": null
   },
   {
    "game_id": "perfume_2",
@@ -3953,7 +4656,9 @@
    "fence_min": 210,
    "fence_max": 315,
    "image_url": "/items/perfume_2.webp",
-   "source_url": "https://robrunwiki.com/items/perfume_2/"
+   "source_url": "https://robrunwiki.com/items/perfume_2/",
+   "name_es": "Perfume FLERS",
+   "level": null
   },
   {
    "game_id": "perfume_3",
@@ -3964,7 +4669,9 @@
    "fence_min": 200,
    "fence_max": 300,
    "image_url": "/items/perfume_3.webp",
-   "source_url": "https://robrunwiki.com/items/perfume_3/"
+   "source_url": "https://robrunwiki.com/items/perfume_3/",
+   "name_es": "Perfume TRIO",
+   "level": null
   },
   {
    "game_id": "perfume_4",
@@ -3975,7 +4682,9 @@
    "fence_min": 3316,
    "fence_max": 4974,
    "image_url": "/items/perfume_4.webp",
-   "source_url": "https://robrunwiki.com/items/perfume_4/"
+   "source_url": "https://robrunwiki.com/items/perfume_4/",
+   "name_es": "Perfume LACROCAS",
+   "level": null
   },
   {
    "game_id": "perfume_5",
@@ -3986,18 +4695,22 @@
    "fence_min": 20226,
    "fence_max": 30339,
    "image_url": "/items/perfume_5.webp",
-   "source_url": "https://robrunwiki.com/items/perfume_5/"
+   "source_url": "https://robrunwiki.com/items/perfume_5/",
+   "name_es": "Perfume DUCHEE",
+   "level": null
   },
   {
    "game_id": "personal_alarm_1",
    "slug": "personal-alarm-1",
-   "name_en": "Alarm System",
+   "name_en": "Alarm System (Personal)",
    "category": "security",
    "rarity": "epic",
    "fence_min": 24000,
    "fence_max": 36000,
    "image_url": "/items/personal_alarm_1.webp",
-   "source_url": "https://robrunwiki.com/items/personal_alarm_1/"
+   "source_url": "https://robrunwiki.com/items/personal_alarm_1/",
+   "name_es": "Sistema de alarma (personal)",
+   "level": null
   },
   {
    "game_id": "pharma_pack_1",
@@ -4008,7 +4721,9 @@
    "fence_min": 50,
    "fence_max": 75,
    "image_url": "/items/pharma_pack_1.webp",
-   "source_url": "https://robrunwiki.com/items/pharma_pack_1/"
+   "source_url": "https://robrunwiki.com/items/pharma_pack_1/",
+   "name_es": "Medicamentos",
+   "level": null
   },
   {
    "game_id": "pharma_tools_1",
@@ -4019,7 +4734,9 @@
    "fence_min": 246,
    "fence_max": 369,
    "image_url": "/items/pharma_tools_1.webp",
-   "source_url": "https://robrunwiki.com/items/pharma_tools_1/"
+   "source_url": "https://robrunwiki.com/items/pharma_tools_1/",
+   "name_es": "Termómetro",
+   "level": null
   },
   {
    "game_id": "pharma_tools_2",
@@ -4030,7 +4747,9 @@
    "fence_min": 194620,
    "fence_max": 291930,
    "image_url": "/items/pharma_tools_2.webp",
-   "source_url": "https://robrunwiki.com/items/pharma_tools_2/"
+   "source_url": "https://robrunwiki.com/items/pharma_tools_2/",
+   "name_es": "Microscopio",
+   "level": null
   },
   {
    "game_id": "pharma_tools_3",
@@ -4041,7 +4760,9 @@
    "fence_min": 3816,
    "fence_max": 5724,
    "image_url": "/items/pharma_tools_3.webp",
-   "source_url": "https://robrunwiki.com/items/pharma_tools_3/"
+   "source_url": "https://robrunwiki.com/items/pharma_tools_3/",
+   "name_es": "Glucómetro",
+   "level": null
   },
   {
    "game_id": "pharma_tools_4",
@@ -4052,7 +4773,9 @@
    "fence_min": 5176,
    "fence_max": 7764,
    "image_url": "/items/pharma_tools_4.webp",
-   "source_url": "https://robrunwiki.com/items/pharma_tools_4/"
+   "source_url": "https://robrunwiki.com/items/pharma_tools_4/",
+   "name_es": "Tensiómetro",
+   "level": null
   },
   {
    "game_id": "pharma_tools_5",
@@ -4063,7 +4786,9 @@
    "fence_min": 30620,
    "fence_max": 45930,
    "image_url": "/items/pharma_tools_5.webp",
-   "source_url": "https://robrunwiki.com/items/pharma_tools_5/"
+   "source_url": "https://robrunwiki.com/items/pharma_tools_5/",
+   "name_es": "Lupas dentales",
+   "level": null
   },
   {
    "game_id": "pharma_tools_6",
@@ -4074,7 +4799,9 @@
    "fence_min": 206,
    "fence_max": 309,
    "image_url": "/items/pharma_tools_6.webp",
-   "source_url": "https://robrunwiki.com/items/pharma_tools_6/"
+   "source_url": "https://robrunwiki.com/items/pharma_tools_6/",
+   "name_es": "Oftalmoscopio",
+   "level": null
   },
   {
    "game_id": "phone_1",
@@ -4085,7 +4812,9 @@
    "fence_min": 156,
    "fence_max": 234,
    "image_url": "/items/phone_1.webp",
-   "source_url": "https://robrunwiki.com/items/phone_1/"
+   "source_url": "https://robrunwiki.com/items/phone_1/",
+   "name_es": "Smartphone G-FLOW",
+   "level": null
   },
   {
    "game_id": "phone_2",
@@ -4096,7 +4825,9 @@
    "fence_min": 190,
    "fence_max": 285,
    "image_url": "/items/phone_2.webp",
-   "source_url": "https://robrunwiki.com/items/phone_2/"
+   "source_url": "https://robrunwiki.com/items/phone_2/",
+   "name_es": "Smartphone D-MAX",
+   "level": null
   },
   {
    "game_id": "phone_3",
@@ -4107,7 +4838,9 @@
    "fence_min": 3486,
    "fence_max": 5229,
    "image_url": "/items/phone_3.webp",
-   "source_url": "https://robrunwiki.com/items/phone_3/"
+   "source_url": "https://robrunwiki.com/items/phone_3/",
+   "name_es": "Smartphone P-Verse",
+   "level": null
   },
   {
    "game_id": "phone_4",
@@ -4118,7 +4851,9 @@
    "fence_min": 2696,
    "fence_max": 4044,
    "image_url": "/items/phone_4.webp",
-   "source_url": "https://robrunwiki.com/items/phone_4/"
+   "source_url": "https://robrunwiki.com/items/phone_4/",
+   "name_es": "Smartphone Flip Ring",
+   "level": null
   },
   {
    "game_id": "phone_5",
@@ -4129,7 +4864,9 @@
    "fence_min": 21390,
    "fence_max": 32085,
    "image_url": "/items/phone_5.webp",
-   "source_url": "https://robrunwiki.com/items/phone_5/"
+   "source_url": "https://robrunwiki.com/items/phone_5/",
+   "name_es": "Teléfono Tuver",
+   "level": null
   },
   {
    "game_id": "picture_tube_1",
@@ -4140,7 +4877,9 @@
    "fence_min": 360,
    "fence_max": 540,
    "image_url": "/items/picture_tube_1.webp",
-   "source_url": "https://robrunwiki.com/items/picture_tube_1/"
+   "source_url": "https://robrunwiki.com/items/picture_tube_1/",
+   "name_es": "Cuadro",
+   "level": null
   },
   {
    "game_id": "pistol_ammo_1",
@@ -4151,7 +4890,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/pistol_ammo_1.webp",
-   "source_url": "https://robrunwiki.com/items/pistol_ammo_1/"
+   "source_url": "https://robrunwiki.com/items/pistol_ammo_1/",
+   "name_es": "Munición de pistola",
+   "level": null
   },
   {
    "game_id": "plot_sale_1",
@@ -4162,7 +4903,9 @@
    "fence_min": 40000,
    "fence_max": 60000,
    "image_url": "/items/plot_sale_1.webp",
-   "source_url": "https://robrunwiki.com/items/plot_sale_1/"
+   "source_url": "https://robrunwiki.com/items/plot_sale_1/",
+   "name_es": "Escritura de parcela",
+   "level": 1
   },
   {
    "game_id": "plot_sale_2",
@@ -4173,7 +4916,9 @@
    "fence_min": 320000,
    "fence_max": 480000,
    "image_url": "/items/plot_sale_2.webp",
-   "source_url": "https://robrunwiki.com/items/plot_sale_2/"
+   "source_url": "https://robrunwiki.com/items/plot_sale_2/",
+   "name_es": "Escritura de parcela",
+   "level": 2
   },
   {
    "game_id": "plot_sale_3",
@@ -4184,7 +4929,9 @@
    "fence_min": 800000,
    "fence_max": 1200000,
    "image_url": "/items/plot_sale_3.webp",
-   "source_url": "https://robrunwiki.com/items/plot_sale_3/"
+   "source_url": "https://robrunwiki.com/items/plot_sale_3/",
+   "name_es": "Escritura de parcela",
+   "level": 3
   },
   {
    "game_id": "poker_cards_1",
@@ -4195,7 +4942,9 @@
    "fence_min": 170,
    "fence_max": 255,
    "image_url": "/items/poker_cards_1.webp",
-   "source_url": "https://robrunwiki.com/items/poker_cards_1/"
+   "source_url": "https://robrunwiki.com/items/poker_cards_1/",
+   "name_es": "Baraja Poker Powerplay",
+   "level": null
   },
   {
    "game_id": "poker_cards_2",
@@ -4206,7 +4955,9 @@
    "fence_min": 2670,
    "fence_max": 4005,
    "image_url": "/items/poker_cards_2.webp",
-   "source_url": "https://robrunwiki.com/items/poker_cards_2/"
+   "source_url": "https://robrunwiki.com/items/poker_cards_2/",
+   "name_es": "Baraja Mystic Card Chronicles",
+   "level": null
   },
   {
    "game_id": "poker_cards_3",
@@ -4217,7 +4968,9 @@
    "fence_min": 236,
    "fence_max": 354,
    "image_url": "/items/poker_cards_3.webp",
-   "source_url": "https://robrunwiki.com/items/poker_cards_3/"
+   "source_url": "https://robrunwiki.com/items/poker_cards_3/",
+   "name_es": "Baraja Ace's Dominion",
+   "level": null
   },
   {
    "game_id": "poker_cards_4",
@@ -4228,7 +4981,9 @@
    "fence_min": 3156,
    "fence_max": 4734,
    "image_url": "/items/poker_cards_4.webp",
-   "source_url": "https://robrunwiki.com/items/poker_cards_4/"
+   "source_url": "https://robrunwiki.com/items/poker_cards_4/",
+   "name_es": "Baraja Bad Habit",
+   "level": null
   },
   {
    "game_id": "poker_cards_5",
@@ -4239,7 +4994,9 @@
    "fence_min": 22556,
    "fence_max": 33834,
    "image_url": "/items/poker_cards_5.webp",
-   "source_url": "https://robrunwiki.com/items/poker_cards_5/"
+   "source_url": "https://robrunwiki.com/items/poker_cards_5/",
+   "name_es": "Baraja Joker's Choice",
+   "level": null
   },
   {
    "game_id": "poker_chips_1",
@@ -4250,7 +5007,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/poker_chips_1.webp",
-   "source_url": "https://robrunwiki.com/items/poker_chips_1/"
+   "source_url": "https://robrunwiki.com/items/poker_chips_1/",
+   "name_es": "Fichas de póker",
+   "level": null
   },
   {
    "game_id": "police_car",
@@ -4261,7 +5020,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/police_car/"
+   "source_url": "https://robrunwiki.com/items/police_car/",
+   "name_es": "Longhorn Guard",
+   "level": null
   },
   {
    "game_id": "police_evidence_1",
@@ -4272,7 +5033,9 @@
    "fence_min": 4000,
    "fence_max": 6000,
    "image_url": "/items/police_evidence_1.webp",
-   "source_url": "https://robrunwiki.com/items/police_evidence_1/"
+   "source_url": "https://robrunwiki.com/items/police_evidence_1/",
+   "name_es": "Pruebas",
+   "level": null
   },
   {
    "game_id": "police_radio_1",
@@ -4283,7 +5046,9 @@
    "fence_min": 1000,
    "fence_max": 1500,
    "image_url": "/items/police_radio_1.webp",
-   "source_url": "https://robrunwiki.com/items/police_radio_1/"
+   "source_url": "https://robrunwiki.com/items/police_radio_1/",
+   "name_es": "Radio policial",
+   "level": null
   },
   {
    "game_id": "rc556_m1",
@@ -4294,7 +5059,9 @@
    "fence_min": 12800,
    "fence_max": 19200,
    "image_url": "/items/rc556_m1.webp",
-   "source_url": "https://robrunwiki.com/items/rc556_m1/"
+   "source_url": "https://robrunwiki.com/items/rc556_m1/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "rc556_m2",
@@ -4305,7 +5072,9 @@
    "fence_min": 12800,
    "fence_max": 19200,
    "image_url": "/items/rc556_m2.webp",
-   "source_url": "https://robrunwiki.com/items/rc556_m2/"
+   "source_url": "https://robrunwiki.com/items/rc556_m2/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "rc556_m3",
@@ -4316,7 +5085,9 @@
    "fence_min": 12800,
    "fence_max": 19200,
    "image_url": "/items/rc556_m3.webp",
-   "source_url": "https://robrunwiki.com/items/rc556_m3/"
+   "source_url": "https://robrunwiki.com/items/rc556_m3/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "reagent_cargo",
@@ -4327,7 +5098,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/reagent_cargo.webp",
-   "source_url": "https://robrunwiki.com/items/reagent_cargo/"
+   "source_url": "https://robrunwiki.com/items/reagent_cargo/",
+   "name_es": "Bidones de reactivos",
+   "level": null
   },
   {
    "game_id": "revive_item",
@@ -4338,7 +5111,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/revive_item/"
+   "source_url": "https://robrunwiki.com/items/revive_item/",
+   "name_es": "Cupón de la suerte",
+   "level": null
   },
   {
    "game_id": "rifle_ammo_1",
@@ -4349,7 +5124,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/rifle_ammo_1.webp",
-   "source_url": "https://robrunwiki.com/items/rifle_ammo_1/"
+   "source_url": "https://robrunwiki.com/items/rifle_ammo_1/",
+   "name_es": "Munición de fusil de asalto",
+   "level": null
   },
   {
    "game_id": "ring_1",
@@ -4360,7 +5137,9 @@
    "fence_min": 258,
    "fence_max": 387,
    "image_url": "/items/ring_1.webp",
-   "source_url": "https://robrunwiki.com/items/ring_1/"
+   "source_url": "https://robrunwiki.com/items/ring_1/",
+   "name_es": "Anillo ALON GIA",
+   "level": null
   },
   {
    "game_id": "ring_2",
@@ -4371,7 +5150,9 @@
    "fence_min": 344,
    "fence_max": 516,
    "image_url": "/items/ring_2.webp",
-   "source_url": "https://robrunwiki.com/items/ring_2/"
+   "source_url": "https://robrunwiki.com/items/ring_2/",
+   "name_es": "Anillo AMINA",
+   "level": null
   },
   {
    "game_id": "ring_3",
@@ -4382,7 +5163,9 @@
    "fence_min": 4828,
    "fence_max": 7242,
    "image_url": "/items/ring_3.webp",
-   "source_url": "https://robrunwiki.com/items/ring_3/"
+   "source_url": "https://robrunwiki.com/items/ring_3/",
+   "name_es": "Anillo GUDDI",
+   "level": null
   },
   {
    "game_id": "ring_4",
@@ -4393,7 +5176,9 @@
    "fence_min": 398,
    "fence_max": 597,
    "image_url": "/items/ring_4.webp",
-   "source_url": "https://robrunwiki.com/items/ring_4/"
+   "source_url": "https://robrunwiki.com/items/ring_4/",
+   "name_es": "Anillo SUGI",
+   "level": null
   },
   {
    "game_id": "ring_5",
@@ -4404,7 +5189,9 @@
    "fence_min": 5078,
    "fence_max": 7617,
    "image_url": "/items/ring_5.webp",
-   "source_url": "https://robrunwiki.com/items/ring_5/"
+   "source_url": "https://robrunwiki.com/items/ring_5/",
+   "name_es": "Anillo MAFFI",
+   "level": null
   },
   {
    "game_id": "ring_6",
@@ -4415,7 +5202,9 @@
    "fence_min": 34876,
    "fence_max": 52314,
    "image_url": "/items/ring_6.webp",
-   "source_url": "https://robrunwiki.com/items/ring_6/"
+   "source_url": "https://robrunwiki.com/items/ring_6/",
+   "name_es": "Anillo PRIDE",
+   "level": null
   },
   {
    "game_id": "ring_7",
@@ -4426,7 +5215,9 @@
    "fence_min": 320616,
    "fence_max": 480924,
    "image_url": "/items/ring_7.webp",
-   "source_url": "https://robrunwiki.com/items/ring_7/"
+   "source_url": "https://robrunwiki.com/items/ring_7/",
+   "name_es": "Anillo WISH",
+   "level": null
   },
   {
    "game_id": "romanov_r8",
@@ -4437,7 +5228,9 @@
    "fence_min": 4000000,
    "fence_max": 6000000,
    "image_url": "/items/romanov_r8.webp",
-   "source_url": "https://robrunwiki.com/items/romanov_r8/"
+   "source_url": "https://robrunwiki.com/items/romanov_r8/",
+   "name_es": "Romanov R8",
+   "level": null
   },
   {
    "game_id": "room_key_1",
@@ -4448,7 +5241,9 @@
    "fence_min": 2250,
    "fence_max": 3375,
    "image_url": "/items/room_key_1.webp",
-   "source_url": "https://robrunwiki.com/items/room_key_1/"
+   "source_url": "https://robrunwiki.com/items/room_key_1/",
+   "name_es": "Llave de habitación",
+   "level": null
   },
   {
    "game_id": "royal_e",
@@ -4459,7 +5254,9 @@
    "fence_min": 400000,
    "fence_max": 600000,
    "image_url": "/items/royal_e.webp",
-   "source_url": "https://robrunwiki.com/items/royal_e/"
+   "source_url": "https://robrunwiki.com/items/royal_e/",
+   "name_es": "Royal E",
+   "level": null
   },
   {
    "game_id": "royal_j",
@@ -4470,7 +5267,9 @@
    "fence_min": 1600000,
    "fence_max": 2400000,
    "image_url": "/items/royal_j.webp",
-   "source_url": "https://robrunwiki.com/items/royal_j/"
+   "source_url": "https://robrunwiki.com/items/royal_j/",
+   "name_es": "Royal J",
+   "level": null
   },
   {
    "game_id": "safe_key_1",
@@ -4481,7 +5280,9 @@
    "fence_min": 500,
    "fence_max": 750,
    "image_url": "/items/safe_key_1.webp",
-   "source_url": "https://robrunwiki.com/items/safe_key_1/"
+   "source_url": "https://robrunwiki.com/items/safe_key_1/",
+   "name_es": "Llave de caja fuerte",
+   "level": null
   },
   {
    "game_id": "settlement_sale_1",
@@ -4492,7 +5293,9 @@
    "fence_min": 80000,
    "fence_max": 120000,
    "image_url": "/items/settlement_sale_1.webp",
-   "source_url": "https://robrunwiki.com/items/settlement_sale_1/"
+   "source_url": "https://robrunwiki.com/items/settlement_sale_1/",
+   "name_es": "Escritura de asentamiento",
+   "level": null
   },
   {
    "game_id": "shelving_1",
@@ -4503,7 +5306,9 @@
    "fence_min": 1400,
    "fence_max": 2100,
    "image_url": "/items/shelving_1.webp",
-   "source_url": "https://robrunwiki.com/items/shelving_1/"
+   "source_url": "https://robrunwiki.com/items/shelving_1/",
+   "name_es": "Estantería pequeña",
+   "level": null
   },
   {
    "game_id": "shelving_2",
@@ -4514,7 +5319,9 @@
    "fence_min": 10600,
    "fence_max": 15900,
    "image_url": "/items/shelving_2.webp",
-   "source_url": "https://robrunwiki.com/items/shelving_2/"
+   "source_url": "https://robrunwiki.com/items/shelving_2/",
+   "name_es": "Estantería mediana",
+   "level": null
   },
   {
    "game_id": "shelving_3",
@@ -4525,7 +5332,9 @@
    "fence_min": 18600,
    "fence_max": 27900,
    "image_url": "/items/shelving_3.webp",
-   "source_url": "https://robrunwiki.com/items/shelving_3/"
+   "source_url": "https://robrunwiki.com/items/shelving_3/",
+   "name_es": "Estantería grande",
+   "level": null
   },
   {
    "game_id": "shelving_4",
@@ -4536,7 +5345,9 @@
    "fence_min": 12120,
    "fence_max": 18180,
    "image_url": "/items/shelving_4.webp",
-   "source_url": "https://robrunwiki.com/items/shelving_4/"
+   "source_url": "https://robrunwiki.com/items/shelving_4/",
+   "name_es": "Armario de seguridad pequeño",
+   "level": null
   },
   {
    "game_id": "shelving_5",
@@ -4547,7 +5358,9 @@
    "fence_min": 28000,
    "fence_max": 42000,
    "image_url": "/items/shelving_5.webp",
-   "source_url": "https://robrunwiki.com/items/shelving_5/"
+   "source_url": "https://robrunwiki.com/items/shelving_5/",
+   "name_es": "Armario de seguridad mediano",
+   "level": null
   },
   {
    "game_id": "shelving_6",
@@ -4558,7 +5371,9 @@
    "fence_min": 52800,
    "fence_max": 79200,
    "image_url": "/items/shelving_6.webp",
-   "source_url": "https://robrunwiki.com/items/shelving_6/"
+   "source_url": "https://robrunwiki.com/items/shelving_6/",
+   "name_es": "Armario de seguridad grande",
+   "level": null
   },
   {
    "game_id": "shotgun_ammo_1",
@@ -4569,7 +5384,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/shotgun_ammo_1.webp",
-   "source_url": "https://robrunwiki.com/items/shotgun_ammo_1/"
+   "source_url": "https://robrunwiki.com/items/shotgun_ammo_1/",
+   "name_es": "Munición de escopeta",
+   "level": null
   },
   {
    "game_id": "skill_cargo_exchange_workbench_0",
@@ -4580,7 +5397,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/skill_cargo_exchange_workbench_0/"
+   "source_url": "https://robrunwiki.com/items/skill_cargo_exchange_workbench_0/",
+   "name_es": "Mesa de contrabando",
+   "level": null
   },
   {
    "game_id": "skill_cargo_open_workbench_0",
@@ -4591,18 +5410,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/skill_cargo_open_workbench_0/"
-  },
-  {
-   "game_id": "skin_center_sample_offer",
-   "slug": "skin-center-sample-offer",
-   "name_en": "buletti thunder x bundle",
-   "category": "misc",
-   "rarity": null,
-   "fence_min": null,
-   "fence_max": null,
-   "image_url": null,
-   "source_url": "https://robrunwiki.com/items/skin_center_sample_offer/"
+   "source_url": "https://robrunwiki.com/items/skill_cargo_open_workbench_0/",
+   "name_es": "Mesa de cargas",
+   "level": null
   },
   {
    "game_id": "smoke_grenade_1",
@@ -4613,7 +5423,9 @@
    "fence_min": 2016,
    "fence_max": 3024,
    "image_url": "/items/smoke_grenade_1.webp",
-   "source_url": "https://robrunwiki.com/items/smoke_grenade_1/"
+   "source_url": "https://robrunwiki.com/items/smoke_grenade_1/",
+   "name_es": "Granada de humo",
+   "level": null
   },
   {
    "game_id": "srreaper_m1",
@@ -4624,7 +5436,9 @@
    "fence_min": 48000,
    "fence_max": 72000,
    "image_url": "/items/srreaper_m1.webp",
-   "source_url": "https://robrunwiki.com/items/srreaper_m1/"
+   "source_url": "https://robrunwiki.com/items/srreaper_m1/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "srreaper_m2",
@@ -4635,7 +5449,9 @@
    "fence_min": 48000,
    "fence_max": 72000,
    "image_url": "/items/srreaper_m2.webp",
-   "source_url": "https://robrunwiki.com/items/srreaper_m2/"
+   "source_url": "https://robrunwiki.com/items/srreaper_m2/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "srreaper_m3",
@@ -4646,7 +5462,9 @@
    "fence_min": 48000,
    "fence_max": 72000,
    "image_url": "/items/srreaper_m3.webp",
-   "source_url": "https://robrunwiki.com/items/srreaper_m3/"
+   "source_url": "https://robrunwiki.com/items/srreaper_m3/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "starh_m1",
@@ -4657,7 +5475,9 @@
    "fence_min": 11000,
    "fence_max": 16500,
    "image_url": "/items/starh_m1.webp",
-   "source_url": "https://robrunwiki.com/items/starh_m1/"
+   "source_url": "https://robrunwiki.com/items/starh_m1/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "starh_m2",
@@ -4668,7 +5488,9 @@
    "fence_min": 11000,
    "fence_max": 16500,
    "image_url": "/items/starh_m2.webp",
-   "source_url": "https://robrunwiki.com/items/starh_m2/"
+   "source_url": "https://robrunwiki.com/items/starh_m2/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "starh_m3",
@@ -4679,7 +5501,9 @@
    "fence_min": 11000,
    "fence_max": 16500,
    "image_url": "/items/starh_m3.webp",
-   "source_url": "https://robrunwiki.com/items/starh_m3/"
+   "source_url": "https://robrunwiki.com/items/starh_m3/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "storage_1",
@@ -4690,7 +5514,9 @@
    "fence_min": 12800,
    "fence_max": 19200,
    "image_url": "/items/storage_1.webp",
-   "source_url": "https://robrunwiki.com/items/storage_1/"
+   "source_url": "https://robrunwiki.com/items/storage_1/",
+   "name_es": "Caja fuerte pequeña",
+   "level": null
   },
   {
    "game_id": "storage_2",
@@ -4701,7 +5527,9 @@
    "fence_min": 27200,
    "fence_max": 40800,
    "image_url": "/items/storage_2.webp",
-   "source_url": "https://robrunwiki.com/items/storage_2/"
+   "source_url": "https://robrunwiki.com/items/storage_2/",
+   "name_es": "Caja fuerte mediana",
+   "level": null
   },
   {
    "game_id": "storage_3",
@@ -4712,7 +5540,9 @@
    "fence_min": 50800,
    "fence_max": 76200,
    "image_url": "/items/storage_3.webp",
-   "source_url": "https://robrunwiki.com/items/storage_3/"
+   "source_url": "https://robrunwiki.com/items/storage_3/",
+   "name_es": "Caja fuerte grande",
+   "level": null
   },
   {
    "game_id": "storage_4",
@@ -4723,7 +5553,9 @@
    "fence_min": 1600,
    "fence_max": 2400,
    "image_url": "/items/storage_4.webp",
-   "source_url": "https://robrunwiki.com/items/storage_4/"
+   "source_url": "https://robrunwiki.com/items/storage_4/",
+   "name_es": "Mesita de noche pequeña",
+   "level": null
   },
   {
    "game_id": "storage_5",
@@ -4734,7 +5566,9 @@
    "fence_min": 11680,
    "fence_max": 17520,
    "image_url": "/items/storage_5.webp",
-   "source_url": "https://robrunwiki.com/items/storage_5/"
+   "source_url": "https://robrunwiki.com/items/storage_5/",
+   "name_es": "Mesita de noche mediana",
+   "level": null
   },
   {
    "game_id": "storage_6",
@@ -4745,7 +5579,9 @@
    "fence_min": 18160,
    "fence_max": 27240,
    "image_url": "/items/storage_6.webp",
-   "source_url": "https://robrunwiki.com/items/storage_6/"
+   "source_url": "https://robrunwiki.com/items/storage_6/",
+   "name_es": "Mesita de noche grande",
+   "level": null
   },
   {
    "game_id": "storage_building_1",
@@ -4756,7 +5592,9 @@
    "fence_min": 40000,
    "fence_max": 60000,
    "image_url": "/items/storage_building_1.webp",
-   "source_url": "https://robrunwiki.com/items/storage_building_1/"
+   "source_url": "https://robrunwiki.com/items/storage_building_1/",
+   "name_es": "Almacén",
+   "level": null
   },
   {
    "game_id": "storage_lockpick_1",
@@ -4767,40 +5605,48 @@
    "fence_min": 22000,
    "fence_max": 33000,
    "image_url": "/items/storage_lockpick_1.webp",
-   "source_url": "https://robrunwiki.com/items/storage_lockpick_1/"
+   "source_url": "https://robrunwiki.com/items/storage_lockpick_1/",
+   "name_es": "Llave maestra",
+   "level": null
   },
   {
    "game_id": "table_cargo_production_workbench_1",
    "slug": "table-cargo-production-workbench-1",
-   "name_en": "Chemical Reactor",
+   "name_en": "Chemical Reactor Table",
    "category": "lab",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/table_cargo_production_workbench_1.webp",
-   "source_url": "https://robrunwiki.com/items/table_cargo_production_workbench_1/"
+   "source_url": "https://robrunwiki.com/items/table_cargo_production_workbench_1/",
+   "name_es": "Mesa de reactor químico",
+   "level": 1
   },
   {
    "game_id": "table_cargo_production_workbench_2",
    "slug": "table-cargo-production-workbench-2",
-   "name_en": "Chemical Reactor",
+   "name_en": "Chemical Reactor Table",
    "category": "lab",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/table_cargo_production_workbench_2.webp",
-   "source_url": "https://robrunwiki.com/items/table_cargo_production_workbench_2/"
+   "source_url": "https://robrunwiki.com/items/table_cargo_production_workbench_2/",
+   "name_es": "Mesa de reactor químico",
+   "level": 2
   },
   {
    "game_id": "table_cargo_production_workbench_3",
    "slug": "table-cargo-production-workbench-3",
-   "name_en": "Chemical Reactor",
+   "name_en": "Chemical Reactor Table",
    "category": "lab",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/table_cargo_production_workbench_3.webp",
-   "source_url": "https://robrunwiki.com/items/table_cargo_production_workbench_3/"
+   "source_url": "https://robrunwiki.com/items/table_cargo_production_workbench_3/",
+   "name_es": "Mesa de reactor químico",
+   "level": 3
   },
   {
    "game_id": "tablet_1_cumulative",
@@ -4811,7 +5657,9 @@
    "fence_min": 2000,
    "fence_max": 3000,
    "image_url": "/items/tablet_1_cumulative.webp",
-   "source_url": "https://robrunwiki.com/items/tablet_1_cumulative/"
+   "source_url": "https://robrunwiki.com/items/tablet_1_cumulative/",
+   "name_es": "Tableta de códigos",
+   "level": null
   },
   {
    "game_id": "tag12_m1",
@@ -4822,315 +5670,347 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/tag12_m1.webp",
-   "source_url": "https://robrunwiki.com/items/tag12_m1/"
+   "source_url": "https://robrunwiki.com/items/tag12_m1/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "tattoo_set_0",
    "slug": "tattoo-set-0",
    "name_en": "Trust No One",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0/",
+   "name_es": "No confíes en nadie",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_10",
    "slug": "tattoo-set-0-grade-10",
    "name_en": "Trust",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_10/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_10/",
+   "name_es": "Confianza",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_11",
    "slug": "tattoo-set-0-grade-11",
    "name_en": "Heart",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_11/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_11/",
+   "name_es": "Corazón",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_12",
    "slug": "tattoo-set-0-grade-12",
    "name_en": "Risk",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_12/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_12/",
+   "name_es": "Riesgo",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_13",
    "slug": "tattoo-set-0-grade-13",
    "name_en": "Chance",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_13/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_13/",
+   "name_es": "Suerte",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_14",
    "slug": "tattoo-set-0-grade-14",
    "name_en": "Defiance",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_14/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_14/",
+   "name_es": "Desafío",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_15",
    "slug": "tattoo-set-0-grade-15",
    "name_en": "Smile",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_15/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_15/",
+   "name_es": "Sonrisa",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_16",
    "slug": "tattoo-set-0-grade-16",
    "name_en": "Bandit",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_16/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_16/",
+   "name_es": "Bandido",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_17",
    "slug": "tattoo-set-0-grade-17",
    "name_en": "Vine",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_17/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_17/",
+   "name_es": "Enredadera",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_18",
    "slug": "tattoo-set-0-grade-18",
    "name_en": "Death",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_18/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_18/",
+   "name_es": "Muerte",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_19",
    "slug": "tattoo-set-0-grade-19",
    "name_en": "Crown",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_19/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_19/",
+   "name_es": "Corona",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_1",
    "slug": "tattoo-set-0-grade-1",
    "name_en": "Path",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_1/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_1/",
+   "name_es": "Camino",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_20",
    "slug": "tattoo-set-0-grade-20",
    "name_en": "O.G.",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_20/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_20/",
+   "name_es": "O.G.",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_21",
    "slug": "tattoo-set-0-grade-21",
    "name_en": "Diamond",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_21/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_21/",
+   "name_es": "Diamante",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_23",
    "slug": "tattoo-set-0-grade-23",
    "name_en": "Freedom",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_23/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_23/",
+   "name_es": "Libertad",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_24",
    "slug": "tattoo-set-0-grade-24",
    "name_en": "Life Is A Game",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_24/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_24/",
+   "name_es": "La vida es un juego",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_25",
    "slug": "tattoo-set-0-grade-25",
    "name_en": "Power",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_25/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_25/",
+   "name_es": "Poder",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_26",
    "slug": "tattoo-set-0-grade-26",
    "name_en": "Revolvers",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_26/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_26/",
+   "name_es": "Revólveres",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_27",
    "slug": "tattoo-set-0-grade-27",
    "name_en": "Prayer",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_27/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_27/",
+   "name_es": "Plegaria",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_2",
    "slug": "tattoo-set-0-grade-2",
    "name_en": "Fearlessness",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_2/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_2/",
+   "name_es": "Valentía",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_3",
    "slug": "tattoo-set-0-grade-3",
    "name_en": "Joy",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_3/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_3/",
+   "name_es": "Alegría",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_4",
    "slug": "tattoo-set-0-grade-4",
    "name_en": "Criminality",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_4/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_4/",
+   "name_es": "Criminalidad",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_5",
    "slug": "tattoo-set-0-grade-5",
-   "name_en": "Eagle",
-   "category": "misc",
+   "name_en": "Eagle #5",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_5/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_5/",
+   "name_es": "Águila n.º 5",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_7",
    "slug": "tattoo-set-0-grade-7",
    "name_en": "Sorrow",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_7/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_7/",
+   "name_es": "Pena",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_8",
    "slug": "tattoo-set-0-grade-8",
    "name_en": "Flame",
-   "category": "misc",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_8/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_8/",
+   "name_es": "Llama",
+   "level": null
   },
   {
    "game_id": "tattoo_set_0_grade_9",
    "slug": "tattoo-set-0-grade-9",
-   "name_en": "Eagle",
-   "category": "misc",
+   "name_en": "Eagle #9",
+   "category": "tattoos",
    "rarity": null,
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_9/"
-  },
-  {
-   "game_id": "tattoo_unlock",
-   "slug": "tattoo-unlock",
-   "name_en": "Tattoo Artist",
-   "category": "misc",
-   "rarity": null,
-   "fence_min": null,
-   "fence_max": null,
-   "image_url": null,
-   "source_url": "https://robrunwiki.com/items/tattoo_unlock/"
-  },
-  {
-   "game_id": "tattoo_unlock_point",
-   "slug": "tattoo-unlock-point",
-   "name_en": "Tattoo Artist",
-   "category": "misc",
-   "rarity": null,
-   "fence_min": null,
-   "fence_max": null,
-   "image_url": "/items/tattoo_unlock_point.webp",
-   "source_url": "https://robrunwiki.com/items/tattoo_unlock_point/"
+   "source_url": "https://robrunwiki.com/items/tattoo_set_0_grade_9/",
+   "name_es": "Águila n.º 9",
+   "level": null
   },
   {
    "game_id": "toaster_1",
@@ -5141,7 +6021,9 @@
    "fence_min": 198,
    "fence_max": 297,
    "image_url": "/items/toaster_1.webp",
-   "source_url": "https://robrunwiki.com/items/toaster_1/"
+   "source_url": "https://robrunwiki.com/items/toaster_1/",
+   "name_es": "Tostadora Goodhouse",
+   "level": null
   },
   {
    "game_id": "toy_1",
@@ -5152,7 +6034,9 @@
    "fence_min": 370,
    "fence_max": 555,
    "image_url": "/items/toy_1.webp",
-   "source_url": "https://robrunwiki.com/items/toy_1/"
+   "source_url": "https://robrunwiki.com/items/toy_1/",
+   "name_es": "Figura CollectiToy #1",
+   "level": null
   },
   {
    "game_id": "toy_2",
@@ -5163,7 +6047,9 @@
    "fence_min": 370,
    "fence_max": 555,
    "image_url": "/items/toy_2.webp",
-   "source_url": "https://robrunwiki.com/items/toy_2/"
+   "source_url": "https://robrunwiki.com/items/toy_2/",
+   "name_es": "Figura CollectiToy #2",
+   "level": null
   },
   {
    "game_id": "toy_3",
@@ -5174,7 +6060,9 @@
    "fence_min": 4986,
    "fence_max": 7479,
    "image_url": "/items/toy_3.webp",
-   "source_url": "https://robrunwiki.com/items/toy_3/"
+   "source_url": "https://robrunwiki.com/items/toy_3/",
+   "name_es": "Figura CollectiToy #3",
+   "level": null
   },
   {
    "game_id": "toy_4",
@@ -5185,7 +6073,9 @@
    "fence_min": 4196,
    "fence_max": 6294,
    "image_url": "/items/toy_4.webp",
-   "source_url": "https://robrunwiki.com/items/toy_4/"
+   "source_url": "https://robrunwiki.com/items/toy_4/",
+   "name_es": "Figura CollectiToy #4",
+   "level": null
   },
   {
    "game_id": "toy_5",
@@ -5196,7 +6086,9 @@
    "fence_min": 33896,
    "fence_max": 50844,
    "image_url": "/items/toy_5.webp",
-   "source_url": "https://robrunwiki.com/items/toy_5/"
+   "source_url": "https://robrunwiki.com/items/toy_5/",
+   "name_es": "CollectiToy x TA",
+   "level": null
   },
   {
    "game_id": "usb_1_cumulative",
@@ -5207,7 +6099,9 @@
    "fence_min": 5000,
    "fence_max": 7500,
    "image_url": "/items/usb_1_cumulative.webp",
-   "source_url": "https://robrunwiki.com/items/usb_1_cumulative/"
+   "source_url": "https://robrunwiki.com/items/usb_1_cumulative/",
+   "name_es": "Herramienta de hackeo USB",
+   "level": null
   },
   {
    "game_id": "uv_lamp_1",
@@ -5218,7 +6112,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/uv_lamp_1.webp",
-   "source_url": "https://robrunwiki.com/items/uv_lamp_1/"
+   "source_url": "https://robrunwiki.com/items/uv_lamp_1/",
+   "name_es": "Lámpara UV",
+   "level": 1
   },
   {
    "game_id": "uv_lamp_2",
@@ -5229,7 +6125,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/uv_lamp_2.webp",
-   "source_url": "https://robrunwiki.com/items/uv_lamp_2/"
+   "source_url": "https://robrunwiki.com/items/uv_lamp_2/",
+   "name_es": "Lámpara UV",
+   "level": 2
   },
   {
    "game_id": "uv_lamp_3",
@@ -5240,7 +6138,9 @@
    "fence_min": 100000,
    "fence_max": 150000,
    "image_url": "/items/uv_lamp_3.webp",
-   "source_url": "https://robrunwiki.com/items/uv_lamp_3/"
+   "source_url": "https://robrunwiki.com/items/uv_lamp_3/",
+   "name_es": "Lámpara UV",
+   "level": 3
   },
   {
    "game_id": "valuable_cargo_1",
@@ -5251,7 +6151,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/valuable_cargo_1.webp",
-   "source_url": "https://robrunwiki.com/items/valuable_cargo_1/"
+   "source_url": "https://robrunwiki.com/items/valuable_cargo_1/",
+   "name_es": "Carga valiosa",
+   "level": null
   },
   {
    "game_id": "vehicle_lockpick_1",
@@ -5262,29 +6164,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/vehicle_lockpick_1.webp",
-   "source_url": "https://robrunwiki.com/items/vehicle_lockpick_1/"
-  },
-  {
-   "game_id": "vendor_card",
-   "slug": "vendor-card",
-   "name_en": "A Black Market legend. Can bribe anyone and arrange the delivery of any product.",
-   "category": "misc",
-   "rarity": null,
-   "fence_min": null,
-   "fence_max": null,
-   "image_url": null,
-   "source_url": "https://robrunwiki.com/items/vendor_card/"
-  },
-  {
-   "game_id": "vendor_tree_unknown_item",
-   "slug": "vendor-tree-unknown-item",
-   "name_en": "Unknown Item",
-   "category": "misc",
-   "rarity": null,
-   "fence_min": null,
-   "fence_max": null,
-   "image_url": null,
-   "source_url": "https://robrunwiki.com/items/vendor_tree_unknown_item/"
+   "source_url": "https://robrunwiki.com/items/vehicle_lockpick_1/",
+   "name_es": "Ganzúa de maletero",
+   "level": null
   },
   {
    "game_id": "vest1_m1",
@@ -5295,7 +6177,9 @@
    "fence_min": 1600,
    "fence_max": 2400,
    "image_url": "/items/vest1_m1.webp",
-   "source_url": "https://robrunwiki.com/items/vest1_m1/"
+   "source_url": "https://robrunwiki.com/items/vest1_m1/",
+   "name_es": "Chaleco antibalas ligero",
+   "level": null
   },
   {
    "game_id": "vest2_m1",
@@ -5306,7 +6190,9 @@
    "fence_min": 6000,
    "fence_max": 9000,
    "image_url": "/items/vest2_m1.webp",
-   "source_url": "https://robrunwiki.com/items/vest2_m1/"
+   "source_url": "https://robrunwiki.com/items/vest2_m1/",
+   "name_es": "Chaleco antibalas medio",
+   "level": null
   },
   {
    "game_id": "vest3_m1",
@@ -5317,7 +6203,9 @@
    "fence_min": 28000,
    "fence_max": 42000,
    "image_url": "/items/vest3_m1.webp",
-   "source_url": "https://robrunwiki.com/items/vest3_m1/"
+   "source_url": "https://robrunwiki.com/items/vest3_m1/",
+   "name_es": "Chaleco antibalas de asalto",
+   "level": null
   },
   {
    "game_id": "vest4_m1",
@@ -5328,7 +6216,9 @@
    "fence_min": 56000,
    "fence_max": 84000,
    "image_url": "/items/vest4_m1.webp",
-   "source_url": "https://robrunwiki.com/items/vest4_m1/"
+   "source_url": "https://robrunwiki.com/items/vest4_m1/",
+   "name_es": "Chaleco antibalas pesado",
+   "level": null
   },
   {
    "game_id": "vest5_m1",
@@ -5339,7 +6229,9 @@
    "fence_min": 140000,
    "fence_max": 210000,
    "image_url": "/items/vest5_m1.webp",
-   "source_url": "https://robrunwiki.com/items/vest5_m1/"
+   "source_url": "https://robrunwiki.com/items/vest5_m1/",
+   "name_es": "Chaleco antibalas Bastión",
+   "level": null
   },
   {
    "game_id": "vial_1",
@@ -5350,7 +6242,9 @@
    "fence_min": 250,
    "fence_max": 375,
    "image_url": "/items/vial_1.webp",
-   "source_url": "https://robrunwiki.com/items/vial_1/"
+   "source_url": "https://robrunwiki.com/items/vial_1/",
+   "name_es": "Vial con suplementos",
+   "level": null
   },
   {
    "game_id": "vial_2",
@@ -5361,7 +6255,9 @@
    "fence_min": 3290,
    "fence_max": 4935,
    "image_url": "/items/vial_2.webp",
-   "source_url": "https://robrunwiki.com/items/vial_2/"
+   "source_url": "https://robrunwiki.com/items/vial_2/",
+   "name_es": "Vial con líquido",
+   "level": null
   },
   {
    "game_id": "vial_3",
@@ -5372,7 +6268,9 @@
    "fence_min": 170,
    "fence_max": 255,
    "image_url": "/items/vial_3.webp",
-   "source_url": "https://robrunwiki.com/items/vial_3/"
+   "source_url": "https://robrunwiki.com/items/vial_3/",
+   "name_es": "Vial con vacuna",
+   "level": null
   },
   {
    "game_id": "vial_4",
@@ -5383,7 +6281,9 @@
    "fence_min": 240,
    "fence_max": 360,
    "image_url": "/items/vial_4.webp",
-   "source_url": "https://robrunwiki.com/items/vial_4/"
+   "source_url": "https://robrunwiki.com/items/vial_4/",
+   "name_es": "Vial con medicina rara",
+   "level": null
   },
   {
    "game_id": "vial_5",
@@ -5394,7 +6294,9 @@
    "fence_min": 25216,
    "fence_max": 37824,
    "image_url": "/items/vial_5.webp",
-   "source_url": "https://robrunwiki.com/items/vial_5/"
+   "source_url": "https://robrunwiki.com/items/vial_5/",
+   "name_es": "Ampolla cosmética",
+   "level": null
   },
   {
    "game_id": "vial_6",
@@ -5405,7 +6307,9 @@
    "fence_min": 3136,
    "fence_max": 4704,
    "image_url": "/items/vial_6.webp",
-   "source_url": "https://robrunwiki.com/items/vial_6/"
+   "source_url": "https://robrunwiki.com/items/vial_6/",
+   "name_es": "Ampolla medicinal",
+   "level": null
   },
   {
    "game_id": "vial_7",
@@ -5416,7 +6320,9 @@
    "fence_min": 254,
    "fence_max": 381,
    "image_url": "/items/vial_7.webp",
-   "source_url": "https://robrunwiki.com/items/vial_7/"
+   "source_url": "https://robrunwiki.com/items/vial_7/",
+   "name_es": "Vial con droga ilegal",
+   "level": null
   },
   {
    "game_id": "vinyl_1",
@@ -5427,7 +6333,9 @@
    "fence_min": 36936,
    "fence_max": 55404,
    "image_url": "/items/vinyl_1.webp",
-   "source_url": "https://robrunwiki.com/items/vinyl_1/"
+   "source_url": "https://robrunwiki.com/items/vinyl_1/",
+   "name_es": "Disco de platino",
+   "level": null
   },
   {
    "game_id": "vinyl_2",
@@ -5438,7 +6346,9 @@
    "fence_min": 318180,
    "fence_max": 477270,
    "image_url": "/items/vinyl_2.webp",
-   "source_url": "https://robrunwiki.com/items/vinyl_2/"
+   "source_url": "https://robrunwiki.com/items/vinyl_2/",
+   "name_es": "Disco de oro",
+   "level": null
   },
   {
    "game_id": "vip_key_1",
@@ -5449,7 +6359,9 @@
    "fence_min": 5620,
    "fence_max": 8430,
    "image_url": "/items/vip_key_1.webp",
-   "source_url": "https://robrunwiki.com/items/vip_key_1/"
+   "source_url": "https://robrunwiki.com/items/vip_key_1/",
+   "name_es": "Tarjeta de acceso",
+   "level": null
   },
   {
    "game_id": "vulture_m1",
@@ -5460,7 +6372,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/vulture_m1.webp",
-   "source_url": "https://robrunwiki.com/items/vulture_m1/"
+   "source_url": "https://robrunwiki.com/items/vulture_m1/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "vulture_m2",
@@ -5471,7 +6385,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/vulture_m2.webp",
-   "source_url": "https://robrunwiki.com/items/vulture_m2/"
+   "source_url": "https://robrunwiki.com/items/vulture_m2/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "wall_1",
@@ -5482,7 +6398,9 @@
    "fence_min": 240,
    "fence_max": 360,
    "image_url": "/items/wall_1.webp",
-   "source_url": "https://robrunwiki.com/items/wall_1/"
+   "source_url": "https://robrunwiki.com/items/wall_1/",
+   "name_es": "Valla de granja",
+   "level": null
   },
   {
    "game_id": "wall_2",
@@ -5493,7 +6411,9 @@
    "fence_min": 6000,
    "fence_max": 9000,
    "image_url": "/items/wall_2.webp",
-   "source_url": "https://robrunwiki.com/items/wall_2/"
+   "source_url": "https://robrunwiki.com/items/wall_2/",
+   "name_es": "Valla de malla",
+   "level": null
   },
   {
    "game_id": "wall_3",
@@ -5504,7 +6424,9 @@
    "fence_min": 20000,
    "fence_max": 30000,
    "image_url": "/items/wall_3.webp",
-   "source_url": "https://robrunwiki.com/items/wall_3/"
+   "source_url": "https://robrunwiki.com/items/wall_3/",
+   "name_es": "Valla metálica",
+   "level": null
   },
   {
    "game_id": "wall_4",
@@ -5515,7 +6437,9 @@
    "fence_min": 200000,
    "fence_max": 300000,
    "image_url": "/items/wall_4.webp",
-   "source_url": "https://robrunwiki.com/items/wall_4/"
+   "source_url": "https://robrunwiki.com/items/wall_4/",
+   "name_es": "Valla de hormigón",
+   "level": null
   },
   {
    "game_id": "wallet",
@@ -5526,7 +6450,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/wallet.webp",
-   "source_url": "https://robrunwiki.com/items/wallet/"
+   "source_url": "https://robrunwiki.com/items/wallet/",
+   "name_es": "Cartera perdida",
+   "level": null
   },
   {
    "game_id": "watch_1",
@@ -5537,7 +6463,9 @@
    "fence_min": 352,
    "fence_max": 528,
    "image_url": "/items/watch_1.webp",
-   "source_url": "https://robrunwiki.com/items/watch_1/"
+   "source_url": "https://robrunwiki.com/items/watch_1/",
+   "name_es": "Reloj PEGIUET",
+   "level": null
   },
   {
    "game_id": "watch_2",
@@ -5548,7 +6476,9 @@
    "fence_min": 276,
    "fence_max": 414,
    "image_url": "/items/watch_2.webp",
-   "source_url": "https://robrunwiki.com/items/watch_2/"
+   "source_url": "https://robrunwiki.com/items/watch_2/",
+   "name_es": "Reloj CONSTERAN",
+   "level": null
   },
   {
    "game_id": "watch_3",
@@ -5559,7 +6489,9 @@
    "fence_min": 366,
    "fence_max": 549,
    "image_url": "/items/watch_3.webp",
-   "source_url": "https://robrunwiki.com/items/watch_3/"
+   "source_url": "https://robrunwiki.com/items/watch_3/",
+   "name_es": "Reloj PARDIN",
+   "level": null
   },
   {
    "game_id": "watch_4",
@@ -5570,7 +6502,9 @@
    "fence_min": 5688,
    "fence_max": 8532,
    "image_url": "/items/watch_4.webp",
-   "source_url": "https://robrunwiki.com/items/watch_4/"
+   "source_url": "https://robrunwiki.com/items/watch_4/",
+   "name_es": "Reloj NURDAN",
+   "level": null
   },
   {
    "game_id": "watch_5",
@@ -5581,7 +6515,9 @@
    "fence_min": 32842,
    "fence_max": 49263,
    "image_url": "/items/watch_5.webp",
-   "source_url": "https://robrunwiki.com/items/watch_5/"
+   "source_url": "https://robrunwiki.com/items/watch_5/",
+   "name_es": "Reloj POLEX",
+   "level": null
   },
   {
    "game_id": "watch_6",
@@ -5592,7 +6528,9 @@
    "fence_min": 5232,
    "fence_max": 7848,
    "image_url": "/items/watch_6.webp",
-   "source_url": "https://robrunwiki.com/items/watch_6/"
+   "source_url": "https://robrunwiki.com/items/watch_6/",
+   "name_es": "Reloj PENARAI",
+   "level": null
   },
   {
    "game_id": "watchtower_1",
@@ -5603,7 +6541,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": null,
-   "source_url": "https://robrunwiki.com/items/watchtower_1/"
+   "source_url": "https://robrunwiki.com/items/watchtower_1/",
+   "name_es": "Elevador de coches",
+   "level": null
   },
   {
    "game_id": "water_pump_1",
@@ -5614,7 +6554,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/water_pump_1.webp",
-   "source_url": "https://robrunwiki.com/items/water_pump_1/"
+   "source_url": "https://robrunwiki.com/items/water_pump_1/",
+   "name_es": "Bomba de agua",
+   "level": 1
   },
   {
    "game_id": "water_pump_2",
@@ -5625,7 +6567,9 @@
    "fence_min": 28000,
    "fence_max": 42000,
    "image_url": "/items/water_pump_2.webp",
-   "source_url": "https://robrunwiki.com/items/water_pump_2/"
+   "source_url": "https://robrunwiki.com/items/water_pump_2/",
+   "name_es": "Bomba de agua",
+   "level": 2
   },
   {
    "game_id": "water_pump_3",
@@ -5636,7 +6580,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/water_pump_3.webp",
-   "source_url": "https://robrunwiki.com/items/water_pump_3/"
+   "source_url": "https://robrunwiki.com/items/water_pump_3/",
+   "name_es": "Bomba de agua",
+   "level": 3
   },
   {
    "game_id": "weapon_cleaning_1",
@@ -5647,7 +6593,9 @@
    "fence_min": 370,
    "fence_max": 555,
    "image_url": "/items/weapon_cleaning_1.webp",
-   "source_url": "https://robrunwiki.com/items/weapon_cleaning_1/"
+   "source_url": "https://robrunwiki.com/items/weapon_cleaning_1/",
+   "name_es": "Kit de limpieza de armas",
+   "level": null
   },
   {
    "game_id": "weapon_cleaning_2",
@@ -5658,7 +6606,9 @@
    "fence_min": 2950,
    "fence_max": 4425,
    "image_url": "/items/weapon_cleaning_2.webp",
-   "source_url": "https://robrunwiki.com/items/weapon_cleaning_2/"
+   "source_url": "https://robrunwiki.com/items/weapon_cleaning_2/",
+   "name_es": "Kit de limpieza de armas profesional",
+   "level": null
   },
   {
    "game_id": "weapon_cleaning_3",
@@ -5669,7 +6619,9 @@
    "fence_min": 34824,
    "fence_max": 52236,
    "image_url": "/items/weapon_cleaning_3.webp",
-   "source_url": "https://robrunwiki.com/items/weapon_cleaning_3/"
+   "source_url": "https://robrunwiki.com/items/weapon_cleaning_3/",
+   "name_es": "Kit de limpieza de armas táctico",
+   "level": null
   },
   {
    "game_id": "weapon_dp9_mk2",
@@ -5680,7 +6632,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/weapon_dp9_mk2.webp",
-   "source_url": "https://robrunwiki.com/items/weapon_dp9_mk2/"
+   "source_url": "https://robrunwiki.com/items/weapon_dp9_mk2/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "weapon_drm14_mk2",
@@ -5691,7 +6645,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/weapon_drm14_mk2.webp",
-   "source_url": "https://robrunwiki.com/items/weapon_drm14_mk2/"
+   "source_url": "https://robrunwiki.com/items/weapon_drm14_mk2/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "weapon_drm14_mk3",
@@ -5702,7 +6658,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/weapon_drm14_mk3.webp",
-   "source_url": "https://robrunwiki.com/items/weapon_drm14_mk3/"
+   "source_url": "https://robrunwiki.com/items/weapon_drm14_mk3/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "weapon_lbr44_mk2",
@@ -5713,7 +6671,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/weapon_lbr44_mk2.webp",
-   "source_url": "https://robrunwiki.com/items/weapon_lbr44_mk2/"
+   "source_url": "https://robrunwiki.com/items/weapon_lbr44_mk2/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "weapon_tag12_mk2",
@@ -5724,7 +6684,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/weapon_tag12_mk2.webp",
-   "source_url": "https://robrunwiki.com/items/weapon_tag12_mk2/"
+   "source_url": "https://robrunwiki.com/items/weapon_tag12_mk2/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "weapon_tag12_mk3",
@@ -5735,7 +6697,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/weapon_tag12_mk3.webp",
-   "source_url": "https://robrunwiki.com/items/weapon_tag12_mk3/"
+   "source_url": "https://robrunwiki.com/items/weapon_tag12_mk3/",
+   "name_es": null,
+   "level": null
   },
   {
    "game_id": "weapon_trinket_1",
@@ -5746,7 +6710,9 @@
    "fence_min": 426,
    "fence_max": 639,
    "image_url": "/items/weapon_trinket_1.webp",
-   "source_url": "https://robrunwiki.com/items/weapon_trinket_1/"
+   "source_url": "https://robrunwiki.com/items/weapon_trinket_1/",
+   "name_es": "Linterna táctica",
+   "level": null
   },
   {
    "game_id": "weapon_trinket_2",
@@ -5757,7 +6723,9 @@
    "fence_min": 3566,
    "fence_max": 5349,
    "image_url": "/items/weapon_trinket_2.webp",
-   "source_url": "https://robrunwiki.com/items/weapon_trinket_2/"
+   "source_url": "https://robrunwiki.com/items/weapon_trinket_2/",
+   "name_es": "Cronógrafo balístico",
+   "level": null
   },
   {
    "game_id": "weapon_trinket_3",
@@ -5768,7 +6736,9 @@
    "fence_min": 24890,
    "fence_max": 37335,
    "image_url": "/items/weapon_trinket_3.webp",
-   "source_url": "https://robrunwiki.com/items/weapon_trinket_3/"
+   "source_url": "https://robrunwiki.com/items/weapon_trinket_3/",
+   "name_es": "Mando de dron",
+   "level": null
   },
   {
    "game_id": "weapon_trinket_4",
@@ -5779,7 +6749,9 @@
    "fence_min": 410,
    "fence_max": 615,
    "image_url": "/items/weapon_trinket_4.webp",
-   "source_url": "https://robrunwiki.com/items/weapon_trinket_4/"
+   "source_url": "https://robrunwiki.com/items/weapon_trinket_4/",
+   "name_es": "Giroscopio",
+   "level": null
   },
   {
    "game_id": "weapon_trinket_5",
@@ -5790,7 +6762,9 @@
    "fence_min": 490,
    "fence_max": 735,
    "image_url": "/items/weapon_trinket_5.webp",
-   "source_url": "https://robrunwiki.com/items/weapon_trinket_5/"
+   "source_url": "https://robrunwiki.com/items/weapon_trinket_5/",
+   "name_es": "Brújula moderna",
+   "level": null
   },
   {
    "game_id": "weapon_trinket_6",
@@ -5801,7 +6775,9 @@
    "fence_min": 5290,
    "fence_max": 7935,
    "image_url": "/items/weapon_trinket_6.webp",
-   "source_url": "https://robrunwiki.com/items/weapon_trinket_6/"
+   "source_url": "https://robrunwiki.com/items/weapon_trinket_6/",
+   "name_es": "Sensor táctico",
+   "level": null
   },
   {
    "game_id": "weapon_trinket_8",
@@ -5812,7 +6788,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/weapon_trinket_8.webp",
-   "source_url": "https://robrunwiki.com/items/weapon_trinket_8/"
+   "source_url": "https://robrunwiki.com/items/weapon_trinket_8/",
+   "name_es": "Cronógrafo",
+   "level": null
   },
   {
    "game_id": "weapon_trinket_9",
@@ -5823,7 +6801,9 @@
    "fence_min": null,
    "fence_max": null,
    "image_url": "/items/weapon_trinket_9.webp",
-   "source_url": "https://robrunwiki.com/items/weapon_trinket_9/"
+   "source_url": "https://robrunwiki.com/items/weapon_trinket_9/",
+   "name_es": "Ordenador balístico",
+   "level": null
   },
   {
    "game_id": "weaponparts_box_1",
@@ -5834,7 +6814,9 @@
    "fence_min": 50,
    "fence_max": 75,
    "image_url": "/items/weaponparts_box_1.webp",
-   "source_url": "https://robrunwiki.com/items/weaponparts_box_1/"
+   "source_url": "https://robrunwiki.com/items/weaponparts_box_1/",
+   "name_es": "Piezas de armas",
+   "level": null
   },
   {
    "game_id": "workshop_building_1",
@@ -5845,7 +6827,9 @@
    "fence_min": 30000,
    "fence_max": 45000,
    "image_url": "/items/workshop_building_1.webp",
-   "source_url": "https://robrunwiki.com/items/workshop_building_1/"
+   "source_url": "https://robrunwiki.com/items/workshop_building_1/",
+   "name_es": "Taller",
+   "level": null
   },
   {
    "game_id": "yacht_key_1",
@@ -5856,7 +6840,9 @@
    "fence_min": 2000000,
    "fence_max": 3000000,
    "image_url": "/items/yacht_key_1.webp",
-   "source_url": "https://robrunwiki.com/items/yacht_key_1/"
+   "source_url": "https://robrunwiki.com/items/yacht_key_1/",
+   "name_es": "Llave del yate",
+   "level": null
   },
   {
    "game_id": "decoder_2",
@@ -5867,7 +6853,9 @@
    "fence_min": 5000,
    "fence_max": 7500,
    "image_url": "/items/decoder_2.webp",
-   "source_url": "https://robrunwiki.com/items/decoder_2/"
+   "source_url": "https://robrunwiki.com/items/decoder_2/",
+   "name_es": "Decodificador",
+   "level": 2
   }
  ]
 }

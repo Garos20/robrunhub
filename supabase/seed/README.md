@@ -27,3 +27,10 @@ oficiales de la página de Steam.
 
 `pnpm db:seed` carga también los objetos y enlaza cada versión de arma con su objeto (precio del
 perista e icono).
+
+### Correcciones del catálogo (diciembre 2026)
+- Tatuajes y chatarra pasan a categorías propias (`tattoos`, `junk`); desaparece `misc`.
+- Se retiran 6 entradas internas del juego que no son objetos (ver `_info.excluded` en `items.json`).
+- `level`: cuando varios objetos de la misma categoría se llaman igual, el número final de su id es su nivel.
+- `name_es`: traducción propia de RobRun Hub (no oficial). El nombre original sigue en `name_en`.
+- Las llaves y herramientas se relacionan con los robos por `ITEM_GEAR` (`src/lib/types/items.ts`) y el equipo de cada robo.

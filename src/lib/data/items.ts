@@ -4,7 +4,8 @@ import type { Result } from "@/lib/types/game";
 import type { Item, ItemWithWeapon } from "@/lib/types/items";
 
 const ERROR_LIFE = { stale: 30, revalidate: 30, expire: 120 };
-const COLUMNS = "id, game_id, slug, name_en, name_es, category, rarity, fence_min, fence_max, image_url, source_url, weapon_id, weapon_mark";
+const COLUMNS =
+  "id, game_id, slug, name_en, name_es, category, rarity, fence_min, fence_max, image_url, source_url, weapon_id, weapon_mark, level";
 
 export async function getItems(): Promise<Result<Item[]>> {
   "use cache";
