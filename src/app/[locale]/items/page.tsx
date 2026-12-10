@@ -6,10 +6,12 @@ import { MoreInfo } from "@/components/common/more-info";
 import { PageHeader } from "@/components/common/page-header";
 import { SkeletonBlock } from "@/components/common/skeleton-block";
 import { ExternalLink, SourcesNote } from "@/components/common/sources-note";
-import { ItemsBrowser } from "@/components/items/items-browser";
+import { ItemsExplorer } from "@/components/items/items-explorer";
+import { getHeists } from "@/lib/data/game";
+import { getLootMap } from "@/lib/data/map";
 import { getItemUses } from "@/lib/data/item-uses";
 import { getAuthoritySteps, getItems } from "@/lib/data/items";
-import { GAME_DATA_VERSION, ROBRUNWIKI_ITEMS_URL } from "@/lib/game-version";
+import { GAME_DATA_VERSION, ROBRUNWIKI_DATA_URL, ROBRUNWIKI_ITEMS_URL } from "@/lib/game-version";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Items");
@@ -17,17 +19,28 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function Catalog() {
-  const [t, result, uses, authority] = await Promise.all([
+  const [t, result, uses, authority, map, heists] = await Promise.all([
     getTranslations("Items"),
     getItems(),
     getItemUses(),
     getAuthoritySteps(),
+    getLootMap(),
+    getHeists(),
   ]);
   if (!result.ok) return <LoadError />;
   if (result.data.length === 0) {
     return <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{t("empty")}</p>;
   }
-  return <ItemsBrowser items={result.data} uses={uses.ok ? uses.data : {}} authority={authority.ok ? authority.data : []} />;
+  return (
+    <ItemsExplorer
+      items={result.data}
+      uses={uses.ok ? uses.data : {}}
+      authority={authority.ok ? authority.data : []}
+      groups={map.ok ? map.data.groups : []}
+      loot={map.ok ? map.data.loot : []}
+      buildings={heists.ok ? heists.data.map(({ slug, name_en, name_es, district }) => ({ slug, name_en, name_es, district })) : []}
+    />
+  );
 }
 
 export default async function ItemsPage() {
@@ -45,6 +58,7 @@ export default async function ItemsPage() {
       </MoreInfo>
       <SourcesNote>
         <p>{t.rich("sources", { wiki: (c) => <ExternalLink href={ROBRUNWIKI_ITEMS_URL}>{c}</ExternalLink> })}</p>
+        <p>{t.rich("map.source", { wiki: (c) => <ExternalLink href={ROBRUNWIKI_DATA_URL}>{c}</ExternalLink> })}</p>
         <p>{tc("gameVersion", { version: GAME_DATA_VERSION })}</p>
         <p>{t("translationNote")}</p>
       </SourcesNote>

@@ -40,3 +40,11 @@ perista e icono).
 - Fuente: ROB RUN Wiki (https://robrunwiki.com/en/tools/authority/). Imágenes en `public/authority/`.
 - Las dos «Eagle» se distinguen por su descripción: grade_9 = 60 años (nivel 1), grade_5 = 120 años (nivel 2).
 - `Smile` y `Prayer` existen en el juego pero no están en la escalera: se muestran como pendientes.
+
+## map.json — Mapa del botín
+
+- **Fuente:** datos abiertos de [ROB RUN Wiki](https://robrunwiki.com/en/data/) (`map-points.csv`, versión 0.7.0). Se cita en la página de Objetos.
+- **Qué guardamos:** 927 puntos de botín agrupados por distrito, edificio (= `heists.slug`) y tipo de botín (`groups`, 23 tipos traducidos). `heist_slug: null` = en la calle.
+- **Qué no guardamos:** coordenadas ni el mapa de la wiki (no se pueden copiar). El mapa de la web es un esquema propio, no a escala.
+- **Objetos de cada tipo:** `item_prefixes` (prefijos de `game_id`) o `item_category` (categoría entera). Es una relación aproximada: un tipo de botín dice qué clase de objetos sale ahí, no la probabilidad de cada uno.
+- Tablas: `loot_groups` y `map_loot`. Se cargan con `pnpm db:seed`.

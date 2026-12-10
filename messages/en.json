@@ -559,6 +559,38 @@
       "howToGet": "How to get it",
       "howShort": "Only from the prison Tattoo Artist. Authority is earned by surrendering to the feds at the end of each wipe.",
       "seeLadder": "See the full ladder"
+    },
+    "map": {
+      "title": "Loot map",
+      "intro": "What you'll find in each part of Looty Bay. Tap a building or a district, or pick what you're after and we'll show where there's most.",
+      "view": "Map view",
+      "lootTypes": "What are you after?",
+      "districts": {
+        "downtown": "Downtown",
+        "sunnyBeach": "Sunny Beach",
+        "palmside": "Palm Side",
+        "loraineHills": "Loraine Hills"
+      },
+      "buildingLabel": "{name}: {points} loot spots",
+      "street": "On the street: {count}",
+      "schematic": "Site schematic: districts and buildings are not to scale or in their real positions.",
+      "district": "District",
+      "whereTitle": "Where to find it",
+      "wholeMap": "Whole map",
+      "lootTitle": "Looty Bay loot",
+      "points": "{count, plural, one {# loot spot} other {# loot spots}}",
+      "pointsShort": "{count, plural, one {# spot} other {# spots}}",
+      "clear": "Clear selection",
+      "seeHeist": "See the heist",
+      "showItems": "Show {count, plural, one {# item} other {# items}}",
+      "itemsShort": "{count} items",
+      "buildings": "Buildings",
+      "pointsHint": "A loot spot is a place where something can be found: a piece of furniture, a safe, a display… In 3D, the taller the building, the more loot.",
+      "filteringBy": "Items from this loot:",
+      "catalogTitle": "Catalogue",
+      "whereToFind": "Where to find it",
+      "whereToFindHint": "Buildings with this kind of loot ({types}). The number is how many loot spots of that kind each one has.",
+      "source": "Loot map: open data from <wiki>ROB RUN Wiki</wiki> (loot spots by district and building), grouped and translated by RobRun Hub."
     }
   },
   "Ticker": {

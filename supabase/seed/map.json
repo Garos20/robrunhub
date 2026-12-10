@@ -1,0 +1,1637 @@
+{
+  "_info": {
+    "source": "ROB RUN Wiki, datos abiertos map-points.csv (https://robrunwiki.com/en/data/), versión 0.7.0. Citar «ROB RUN Wiki» con enlace.",
+    "changes": "Puntos agrupados por distrito, edificio (= robo de la web) y tipo de botín; nombres traducidos. Sin coordenadas: la wiki no las publica y su mapa no se puede copiar, así que nuestro mapa es un esquema propio."
+  },
+  "groups": [
+    {
+      "key": "cash",
+      "name_es": "Dinero",
+      "name_en": "Cash",
+      "sort": 1,
+      "item_prefixes": [
+        "cash",
+        "cash_loot"
+      ],
+      "item_category": null
+    },
+    {
+      "key": "jewelry",
+      "name_es": "Joyas",
+      "name_en": "Jewelry",
+      "sort": 2,
+      "item_prefixes": [
+        "ring",
+        "necklace",
+        "earrings",
+        "watch",
+        "gemstone",
+        "jewelry_pouch"
+      ],
+      "item_category": null
+    },
+    {
+      "key": "gold",
+      "name_es": "Lingotes de oro",
+      "name_en": "Gold bars",
+      "sort": 3,
+      "item_prefixes": [
+        "gold_bar"
+      ],
+      "item_category": null
+    },
+    {
+      "key": "paintings",
+      "name_es": "Cuadros",
+      "name_en": "Paintings",
+      "sort": 4,
+      "item_prefixes": [
+        "picture_tube"
+      ],
+      "item_category": null
+    },
+    {
+      "key": "antiques",
+      "name_es": "Antigüedades",
+      "name_en": "Antiques",
+      "sort": 5,
+      "item_prefixes": [
+        "antique",
+        "antique_set",
+        "figurine",
+        "egg_faberge"
+      ],
+      "item_category": null
+    },
+    {
+      "key": "alcohol",
+      "name_es": "Alcohol",
+      "name_en": "Alcohol",
+      "sort": 6,
+      "item_prefixes": [
+        "alcohol"
+      ],
+      "item_category": null
+    },
+    {
+      "key": "cigars",
+      "name_es": "Tabaco",
+      "name_en": "Tobacco",
+      "sort": 7,
+      "item_prefixes": [
+        "cigar"
+      ],
+      "item_category": null
+    },
+    {
+      "key": "electronics",
+      "name_es": "Electrónica",
+      "name_en": "Electronics",
+      "sort": 8,
+      "item_prefixes": [
+        "phone",
+        "laptop",
+        "headphones",
+        "console",
+        "graphics_card",
+        "camera"
+      ],
+      "item_category": null
+    },
+    {
+      "key": "computers",
+      "name_es": "Ordenadores (hackeo USB)",
+      "name_en": "Computers (USB hack)",
+      "sort": 9,
+      "item_prefixes": [
+        "cumulative_charger_usb_rubber_ducky",
+        "usb"
+      ],
+      "item_category": null
+    },
+    {
+      "key": "household",
+      "name_es": "Cosas de casa",
+      "name_en": "Household items",
+      "sort": 10,
+      "item_prefixes": [
+        "toaster",
+        "hairdryer"
+      ],
+      "item_category": null
+    },
+    {
+      "key": "drugs",
+      "name_es": "Drogas",
+      "name_en": "Drugs",
+      "sort": 11,
+      "item_prefixes": [
+        "drugs",
+        "drugs_bricket"
+      ],
+      "item_category": null
+    },
+    {
+      "key": "medicine",
+      "name_es": "Medicinas",
+      "name_en": "Medicine",
+      "sort": 12,
+      "item_prefixes": [],
+      "item_category": "medical"
+    },
+    {
+      "key": "car_parts",
+      "name_es": "Piezas de coche",
+      "name_en": "Car parts",
+      "sort": 13,
+      "item_prefixes": [
+        "car_spare_parts",
+        "car_parts_parts",
+        "car_trinket",
+        "car_device"
+      ],
+      "item_category": null
+    },
+    {
+      "key": "gear",
+      "name_es": "Equipo y mosquetones",
+      "name_en": "Gear and carabiners",
+      "sort": 14,
+      "item_prefixes": [
+        "equip_carbine",
+        "equipment"
+      ],
+      "item_category": null
+    },
+    {
+      "key": "weapons",
+      "name_es": "Armas",
+      "name_en": "Weapons",
+      "sort": 15,
+      "item_prefixes": [],
+      "item_category": "weapons"
+    },
+    {
+      "key": "weapon_parts",
+      "name_es": "Piezas de arma",
+      "name_en": "Weapon parts",
+      "sort": 16,
+      "item_prefixes": [
+        "weapon_trinket"
+      ],
+      "item_category": null
+    },
+    {
+      "key": "grenades",
+      "name_es": "Granadas",
+      "name_en": "Grenades",
+      "sort": 17,
+      "item_prefixes": [],
+      "item_category": "grenades"
+    },
+    {
+      "key": "armor",
+      "name_es": "Chalecos",
+      "name_en": "Body armor",
+      "sort": 18,
+      "item_prefixes": [],
+      "item_category": "armor"
+    },
+    {
+      "key": "safes",
+      "name_es": "Cajas fuertes",
+      "name_en": "Safes",
+      "sort": 19,
+      "item_prefixes": [],
+      "item_category": null
+    },
+    {
+      "key": "containers",
+      "name_es": "Muebles y contenedores",
+      "name_en": "Furniture and containers",
+      "sort": 20,
+      "item_prefixes": [],
+      "item_category": null
+    },
+    {
+      "key": "cargo",
+      "name_es": "Contenedores de carga",
+      "name_en": "Cargo containers",
+      "sort": 21,
+      "item_prefixes": [],
+      "item_category": "cargo"
+    },
+    {
+      "key": "vehicles",
+      "name_es": "Vehículos",
+      "name_en": "Vehicles",
+      "sort": 22,
+      "item_prefixes": [
+        "buletti_soltempra"
+      ],
+      "item_category": null
+    },
+    {
+      "key": "doors",
+      "name_es": "Puertas cerradas",
+      "name_en": "Locked doors",
+      "sort": 23,
+      "item_prefixes": [],
+      "item_category": "keys"
+    }
+  ],
+  "loot": [
+    {
+      "district": "Downtown",
+      "heist_slug": null,
+      "loot_group": "containers",
+      "points": 30
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": null,
+      "loot_group": "household",
+      "points": 8
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": null,
+      "loot_group": "cash",
+      "points": 8
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": null,
+      "loot_group": "safes",
+      "points": 6
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": null,
+      "loot_group": "cargo",
+      "points": 6
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "convenience-store-downtown-center",
+      "loot_group": "alcohol",
+      "points": 7
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "convenience-store-downtown-center",
+      "loot_group": "containers",
+      "points": 4
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "convenience-store-downtown-center",
+      "loot_group": "cash",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "convenience-store-downtown-center",
+      "loot_group": "weapons",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "convenience-store-downtown-center",
+      "loot_group": "safes",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "convenience-store-downtown-north",
+      "loot_group": "alcohol",
+      "points": 9
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "convenience-store-downtown-north",
+      "loot_group": "containers",
+      "points": 6
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "convenience-store-downtown-north",
+      "loot_group": "safes",
+      "points": 2
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "convenience-store-downtown-north",
+      "loot_group": "cash",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "convenience-store-downtown-north",
+      "loot_group": "doors",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "convenience-store-downtown-north",
+      "loot_group": "weapons",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "convenience-store-downtown-north",
+      "loot_group": "computers",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "electronics-store-downtown",
+      "loot_group": "electronics",
+      "points": 9
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "electronics-store-downtown",
+      "loot_group": "containers",
+      "points": 4
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "electronics-store-downtown",
+      "loot_group": "cash",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "electronics-store-downtown",
+      "loot_group": "weapons",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "equipment-store-east",
+      "loot_group": "gear",
+      "points": 7
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "equipment-store-east",
+      "loot_group": "containers",
+      "points": 5
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "equipment-store-east",
+      "loot_group": "armor",
+      "points": 2
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "equipment-store-east",
+      "loot_group": "safes",
+      "points": 2
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "equipment-store-east",
+      "loot_group": "cash",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "equipment-store-east",
+      "loot_group": "doors",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "equipment-store-east",
+      "loot_group": "computers",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "gas-station",
+      "loot_group": "car_parts",
+      "points": 10
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "gas-station",
+      "loot_group": "containers",
+      "points": 9
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "gas-station",
+      "loot_group": "alcohol",
+      "points": 6
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "gas-station",
+      "loot_group": "safes",
+      "points": 4
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "gas-station",
+      "loot_group": "cash",
+      "points": 2
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "gas-station",
+      "loot_group": "doors",
+      "points": 2
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "gas-station",
+      "loot_group": "weapons",
+      "points": 2
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "gas-station",
+      "loot_group": "computers",
+      "points": 2
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "gas-station",
+      "loot_group": "drugs",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "gas-station",
+      "loot_group": "armor",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "gun-shop-east",
+      "loot_group": "weapons",
+      "points": 11
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "gun-shop-east",
+      "loot_group": "containers",
+      "points": 6
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "gun-shop-east",
+      "loot_group": "weapon_parts",
+      "points": 5
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "gun-shop-east",
+      "loot_group": "safes",
+      "points": 2
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "gun-shop-east",
+      "loot_group": "cash",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "gun-shop-east",
+      "loot_group": "doors",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "gun-shop-east",
+      "loot_group": "grenades",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "gun-shop-east",
+      "loot_group": "computers",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "jewelry-store-east",
+      "loot_group": "jewelry",
+      "points": 22
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "jewelry-store-east",
+      "loot_group": "containers",
+      "points": 4
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "jewelry-store-east",
+      "loot_group": "cash",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "jewelry-store-east",
+      "loot_group": "drugs",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "jewelry-store-east",
+      "loot_group": "weapons",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "looty-bay-bank",
+      "loot_group": "safes",
+      "points": 16
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "looty-bay-bank",
+      "loot_group": "gold",
+      "points": 8
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "looty-bay-bank",
+      "loot_group": "cash",
+      "points": 7
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "looty-bay-bank",
+      "loot_group": "doors",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "pharmacy-downtown",
+      "loot_group": "medicine",
+      "points": 12
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "pharmacy-downtown",
+      "loot_group": "containers",
+      "points": 7
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "pharmacy-downtown",
+      "loot_group": "safes",
+      "points": 2
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "pharmacy-downtown",
+      "loot_group": "cash",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "pharmacy-downtown",
+      "loot_group": "doors",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "pharmacy-downtown",
+      "loot_group": "weapons",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "pharmacy-downtown",
+      "loot_group": "computers",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "rusty-burgers-cafe",
+      "loot_group": "electronics",
+      "points": 5
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "rusty-burgers-cafe",
+      "loot_group": "alcohol",
+      "points": 4
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "rusty-burgers-cafe",
+      "loot_group": "containers",
+      "points": 4
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "rusty-burgers-cafe",
+      "loot_group": "cash",
+      "points": 2
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "rusty-burgers-cafe",
+      "loot_group": "weapons",
+      "points": 1
+    },
+    {
+      "district": "Downtown",
+      "heist_slug": "rusty-burgers-cafe",
+      "loot_group": "safes",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": null,
+      "loot_group": "containers",
+      "points": 2
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": null,
+      "loot_group": "household",
+      "points": 2
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-3",
+      "loot_group": "drugs",
+      "points": 9
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-3",
+      "loot_group": "containers",
+      "points": 9
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-3",
+      "loot_group": "electronics",
+      "points": 3
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-3",
+      "loot_group": "car_parts",
+      "points": 2
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-3",
+      "loot_group": "alcohol",
+      "points": 2
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-3",
+      "loot_group": "paintings",
+      "points": 2
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-3",
+      "loot_group": "safes",
+      "points": 2
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-3",
+      "loot_group": "cash",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-3",
+      "loot_group": "doors",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-3",
+      "loot_group": "weapons",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-3",
+      "loot_group": "computers",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-4",
+      "loot_group": "containers",
+      "points": 6
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-4",
+      "loot_group": "paintings",
+      "points": 3
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-4",
+      "loot_group": "electronics",
+      "points": 3
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-4",
+      "loot_group": "car_parts",
+      "points": 2
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-4",
+      "loot_group": "household",
+      "points": 2
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-4",
+      "loot_group": "weapons",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-4",
+      "loot_group": "medicine",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-4",
+      "loot_group": "alcohol",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-4",
+      "loot_group": "safes",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-5",
+      "loot_group": "containers",
+      "points": 9
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-5",
+      "loot_group": "drugs",
+      "points": 8
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-5",
+      "loot_group": "paintings",
+      "points": 4
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-5",
+      "loot_group": "antiques",
+      "points": 3
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-5",
+      "loot_group": "doors",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-5",
+      "loot_group": "household",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-5",
+      "loot_group": "electronics",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-5",
+      "loot_group": "alcohol",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-5",
+      "loot_group": "weapons",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-5",
+      "loot_group": "safes",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "cottage-no-5",
+      "loot_group": "computers",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "elite-cottage",
+      "loot_group": "paintings",
+      "points": 7
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "elite-cottage",
+      "loot_group": "containers",
+      "points": 5
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "elite-cottage",
+      "loot_group": "car_parts",
+      "points": 2
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "elite-cottage",
+      "loot_group": "weapons",
+      "points": 2
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "elite-cottage",
+      "loot_group": "electronics",
+      "points": 2
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "elite-cottage",
+      "loot_group": "household",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "elite-cottage",
+      "loot_group": "alcohol",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "elite-cottage",
+      "loot_group": "drugs",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "elite-cottage",
+      "loot_group": "safes",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "nobles-mansion",
+      "loot_group": "paintings",
+      "points": 5
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "nobles-mansion",
+      "loot_group": "containers",
+      "points": 5
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "nobles-mansion",
+      "loot_group": "car_parts",
+      "points": 3
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "nobles-mansion",
+      "loot_group": "cash",
+      "points": 3
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "nobles-mansion",
+      "loot_group": "drugs",
+      "points": 3
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "nobles-mansion",
+      "loot_group": "alcohol",
+      "points": 2
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "nobles-mansion",
+      "loot_group": "household",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "nobles-mansion",
+      "loot_group": "electronics",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "nobles-mansion",
+      "loot_group": "weapons",
+      "points": 1
+    },
+    {
+      "district": "Loraine Hills",
+      "heist_slug": "nobles-mansion",
+      "loot_group": "safes",
+      "points": 1
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": null,
+      "loot_group": "containers",
+      "points": 6
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": null,
+      "loot_group": "cargo",
+      "points": 3
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": null,
+      "loot_group": "cash",
+      "points": 3
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": null,
+      "loot_group": "household",
+      "points": 2
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": null,
+      "loot_group": "safes",
+      "points": 2
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": "art-gallery",
+      "loot_group": "antiques",
+      "points": 36
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": "art-gallery",
+      "loot_group": "drugs",
+      "points": 23
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": "art-gallery",
+      "loot_group": "paintings",
+      "points": 23
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": "art-gallery",
+      "loot_group": "armor",
+      "points": 2
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": "art-gallery",
+      "loot_group": "weapons",
+      "points": 2
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": "art-gallery",
+      "loot_group": "safes",
+      "points": 2
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": "art-gallery",
+      "loot_group": "doors",
+      "points": 1
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": "art-gallery",
+      "loot_group": "electronics",
+      "points": 1
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": "art-gallery",
+      "loot_group": "computers",
+      "points": 1
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": "police-station",
+      "loot_group": "weapons",
+      "points": 16
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": "police-station",
+      "loot_group": "grenades",
+      "points": 10
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": "police-station",
+      "loot_group": "drugs",
+      "points": 8
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": "police-station",
+      "loot_group": "weapon_parts",
+      "points": 3
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": "police-station",
+      "loot_group": "safes",
+      "points": 3
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": "police-station",
+      "loot_group": "cash",
+      "points": 2
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": "police-station",
+      "loot_group": "doors",
+      "points": 2
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": "police-station",
+      "loot_group": "armor",
+      "points": 1
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": "police-station",
+      "loot_group": "containers",
+      "points": 1
+    },
+    {
+      "district": "Palmside",
+      "heist_slug": "police-station",
+      "loot_group": "computers",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": null,
+      "loot_group": "containers",
+      "points": 15
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": null,
+      "loot_group": "cash",
+      "points": 6
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": null,
+      "loot_group": "safes",
+      "points": 5
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": null,
+      "loot_group": "cargo",
+      "points": 5
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": null,
+      "loot_group": "household",
+      "points": 4
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "convenience-store-sunny-beach",
+      "loot_group": "alcohol",
+      "points": 9
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "convenience-store-sunny-beach",
+      "loot_group": "containers",
+      "points": 6
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "convenience-store-sunny-beach",
+      "loot_group": "safes",
+      "points": 2
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "convenience-store-sunny-beach",
+      "loot_group": "cash",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "convenience-store-sunny-beach",
+      "loot_group": "doors",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "convenience-store-sunny-beach",
+      "loot_group": "weapons",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "convenience-store-sunny-beach",
+      "loot_group": "computers",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "electronics-store-sunny-beach",
+      "loot_group": "electronics",
+      "points": 17
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "electronics-store-sunny-beach",
+      "loot_group": "containers",
+      "points": 2
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "electronics-store-sunny-beach",
+      "loot_group": "cash",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "electronics-store-sunny-beach",
+      "loot_group": "safes",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "equipment-store-west",
+      "loot_group": "gear",
+      "points": 7
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "equipment-store-west",
+      "loot_group": "containers",
+      "points": 5
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "equipment-store-west",
+      "loot_group": "armor",
+      "points": 2
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "equipment-store-west",
+      "loot_group": "safes",
+      "points": 2
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "equipment-store-west",
+      "loot_group": "cash",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "equipment-store-west",
+      "loot_group": "doors",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "equipment-store-west",
+      "loot_group": "computers",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "grand-hotel",
+      "loot_group": "jewelry",
+      "points": 29
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "grand-hotel",
+      "loot_group": "alcohol",
+      "points": 7
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "grand-hotel",
+      "loot_group": "paintings",
+      "points": 6
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "grand-hotel",
+      "loot_group": "cash",
+      "points": 3
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "grand-hotel",
+      "loot_group": "drugs",
+      "points": 3
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "grand-hotel",
+      "loot_group": "safes",
+      "points": 2
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "grand-hotel",
+      "loot_group": "containers",
+      "points": 2
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "grand-hotel",
+      "loot_group": "doors",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "grand-hotel",
+      "loot_group": "vehicles",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "grand-hotel",
+      "loot_group": "computers",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "gun-shop-west",
+      "loot_group": "weapons",
+      "points": 11
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "gun-shop-west",
+      "loot_group": "containers",
+      "points": 6
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "gun-shop-west",
+      "loot_group": "weapon_parts",
+      "points": 5
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "gun-shop-west",
+      "loot_group": "safes",
+      "points": 2
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "gun-shop-west",
+      "loot_group": "cash",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "gun-shop-west",
+      "loot_group": "doors",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "gun-shop-west",
+      "loot_group": "grenades",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "gun-shop-west",
+      "loot_group": "computers",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "jewelry-store-west",
+      "loot_group": "jewelry",
+      "points": 22
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "jewelry-store-west",
+      "loot_group": "containers",
+      "points": 4
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "jewelry-store-west",
+      "loot_group": "cash",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "jewelry-store-west",
+      "loot_group": "drugs",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "jewelry-store-west",
+      "loot_group": "weapons",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "ocean-breeze-cafe",
+      "loot_group": "alcohol",
+      "points": 8
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "ocean-breeze-cafe",
+      "loot_group": "electronics",
+      "points": 5
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "ocean-breeze-cafe",
+      "loot_group": "cash",
+      "points": 2
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "ocean-breeze-cafe",
+      "loot_group": "containers",
+      "points": 2
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "ocean-breeze-cafe",
+      "loot_group": "weapons",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "ocean-breeze-cafe",
+      "loot_group": "safes",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "pharmacy-sunny-beach",
+      "loot_group": "medicine",
+      "points": 12
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "pharmacy-sunny-beach",
+      "loot_group": "containers",
+      "points": 7
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "pharmacy-sunny-beach",
+      "loot_group": "safes",
+      "points": 2
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "pharmacy-sunny-beach",
+      "loot_group": "cash",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "pharmacy-sunny-beach",
+      "loot_group": "doors",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "pharmacy-sunny-beach",
+      "loot_group": "weapons",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "pharmacy-sunny-beach",
+      "loot_group": "computers",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "reef-hotel",
+      "loot_group": "containers",
+      "points": 7
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "reef-hotel",
+      "loot_group": "paintings",
+      "points": 4
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "reef-hotel",
+      "loot_group": "cigars",
+      "points": 3
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "reef-hotel",
+      "loot_group": "safes",
+      "points": 3
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "reef-hotel",
+      "loot_group": "alcohol",
+      "points": 2
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "reef-hotel",
+      "loot_group": "electronics",
+      "points": 2
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "reef-hotel",
+      "loot_group": "cash",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "reef-hotel",
+      "loot_group": "doors",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "reef-hotel",
+      "loot_group": "drugs",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "reef-hotel",
+      "loot_group": "computers",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "seasons-hotel",
+      "loot_group": "containers",
+      "points": 4
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "seasons-hotel",
+      "loot_group": "cigars",
+      "points": 3
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "seasons-hotel",
+      "loot_group": "paintings",
+      "points": 3
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "seasons-hotel",
+      "loot_group": "drugs",
+      "points": 2
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "seasons-hotel",
+      "loot_group": "cash",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "seasons-hotel",
+      "loot_group": "alcohol",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "seasons-hotel",
+      "loot_group": "weapons",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "seasons-hotel",
+      "loot_group": "safes",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "strip-club",
+      "loot_group": "cash",
+      "points": 11
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "strip-club",
+      "loot_group": "alcohol",
+      "points": 10
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "strip-club",
+      "loot_group": "containers",
+      "points": 7
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "strip-club",
+      "loot_group": "drugs",
+      "points": 6
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "strip-club",
+      "loot_group": "electronics",
+      "points": 4
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "strip-club",
+      "loot_group": "safes",
+      "points": 3
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "strip-club",
+      "loot_group": "weapons",
+      "points": 2
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "strip-club",
+      "loot_group": "cigars",
+      "points": 2
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "strip-club",
+      "loot_group": "doors",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "strip-club",
+      "loot_group": "paintings",
+      "points": 1
+    },
+    {
+      "district": "Sunny Beach",
+      "heist_slug": "strip-club",
+      "loot_group": "computers",
+      "points": 1
+    }
+  ]
+}

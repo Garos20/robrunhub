@@ -559,6 +559,38 @@
       "howToGet": "Cómo se consigue",
       "howShort": "Solo en el tatuador de la prisión. La autoridad se gana entregándote a los federales al final de cada wipe.",
       "seeLadder": "Ver la escalera completa"
+    },
+    "map": {
+      "title": "Mapa del botín",
+      "intro": "Qué te vas a encontrar en cada zona de Looty Bay. Toca un edificio o un distrito, o elige qué buscas y te decimos dónde hay más.",
+      "view": "Vista del mapa",
+      "lootTypes": "¿Qué buscas?",
+      "districts": {
+        "downtown": "Downtown",
+        "sunnyBeach": "Sunny Beach",
+        "palmside": "Palm Side",
+        "loraineHills": "Loraine Hills"
+      },
+      "buildingLabel": "{name}: {points} puntos de botín",
+      "street": "En la calle: {count}",
+      "schematic": "Esquema de la web: los distritos y edificios no están a escala ni en su posición real.",
+      "district": "Distrito",
+      "whereTitle": "Dónde encontrarlo",
+      "wholeMap": "Todo el mapa",
+      "lootTitle": "Botín de Looty Bay",
+      "points": "{count, plural, one {# punto de botín} other {# puntos de botín}}",
+      "pointsShort": "{count, plural, one {# punto} other {# puntos}}",
+      "clear": "Quitar selección",
+      "seeHeist": "Ver el robo",
+      "showItems": "Ver {count, plural, one {# objeto} other {# objetos}}",
+      "itemsShort": "{count} obj.",
+      "buildings": "Edificios",
+      "pointsHint": "Un punto de botín es un sitio donde se puede encontrar algo: un mueble, una caja fuerte, un expositor… En 3D, cuanto más alto el edificio, más botín.",
+      "filteringBy": "Objetos de este botín:",
+      "catalogTitle": "Catálogo",
+      "whereToFind": "Dónde encontrarlo",
+      "whereToFindHint": "Edificios con botín de este tipo ({types}). El número es cuántos puntos de botín de ese tipo tiene cada uno.",
+      "source": "Mapa del botín: datos abiertos de <wiki>ROB RUN Wiki</wiki> (puntos de botín por distrito y edificio), agrupados y traducidos por RobRun Hub."
     }
   },
   "Ticker": {

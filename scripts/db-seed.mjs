@@ -113,3 +113,15 @@ if (delAuth) fail("borrar escalera de autoridad", delAuth);
 const { error: authError } = await db.from("authority_steps").insert(authority.steps);
 if (authError) fail("escalera de autoridad", authError);
 console.log(`Escalera de autoridad: ${authority.steps.length} escalones (${authority.steps.filter((s) => s.tattoo_id).length} tatuajes)`);
+
+// ── Mapa del botín ── (después de los robos: cada edificio es un robo)
+const map = JSON.parse(readFileSync("supabase/seed/map.json", "utf8"));
+const { error: delLoot } = await db.from("map_loot").delete().gt("points", 0);
+if (delLoot) fail("borrar mapa del botín", delLoot);
+const { error: delGroups } = await db.from("loot_groups").delete().neq("key", "");
+if (delGroups) fail("borrar tipos de botín", delGroups);
+const { error: groupError } = await db.from("loot_groups").insert(map.groups);
+if (groupError) fail("tipos de botín", groupError);
+const { error: lootError } = await db.from("map_loot").insert(map.loot);
+if (lootError) fail("mapa del botín", lootError);
+console.log(`Mapa del botín: ${map.loot.reduce((s, l) => s + l.points, 0)} puntos en ${map.loot.length} filas (${map.groups.length} tipos)`);

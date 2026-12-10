@@ -14,6 +14,9 @@ import { getItemUses } from "@/lib/data/item-uses";
 import { getAuthoritySteps, getItem, getItems } from "@/lib/data/items";
 import { GAME_DATA_VERSION } from "@/lib/game-version";
 import { itemDescription, itemName } from "@/lib/types/items";
+import { itemInGroup, lootGroupName } from "@/lib/types/map";
+import { getHeists } from "@/lib/data/game";
+import { getLootMap } from "@/lib/data/map";
 import { cn } from "@/lib/utils";
 
 type Props = PageProps<"/[locale]/items/[slug]">;
@@ -27,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 async function ItemDetail({ params }: Pick<Props, "params">) {
   const { slug } = await params;
-  const [t, tc, format, locale, result, all, uses, authority] = await Promise.all([
+  const [t, tc, format, locale, result, all, uses, authority, map, heists] = await Promise.all([
     getTranslations("Items"),
     getTranslations("Common"),
     getFormatter(),
@@ -36,6 +39,8 @@ async function ItemDetail({ params }: Pick<Props, "params">) {
     getItems(),
     getItemUses(),
     getAuthoritySteps(),
+    getLootMap(),
+    getHeists(),
   ]);
   if (!result.ok) return <LoadError />;
   const item = result.data;
@@ -47,6 +52,21 @@ async function ItemDetail({ params }: Pick<Props, "params">) {
   const money = (v: number) => t("money", { value: format.number(v) });
   const usedIn = uses.ok ? (uses.data[item.game_id] ?? []) : [];
   const description = itemDescription(item, locale);
+  // Dónde encontrarlo: edificios con botín de los tipos que encajan con este objeto
+  const where = (() => {
+    if (!map.ok || !heists.ok) return { groups: [] as string[], places: [] as { slug: string; name: string; district: string | null; points: number }[] };
+    const groups = map.data.groups.filter((g) => itemInGroup(item, g));
+    const keys = new Set(groups.map((g) => g.key));
+    const byHeist = new Map<string, number>();
+    for (const l of map.data.loot) {
+      if (l.heist_slug && keys.has(l.loot_group)) byHeist.set(l.heist_slug, (byHeist.get(l.heist_slug) ?? 0) + l.points);
+    }
+    const places = heists.data
+      .filter((h) => byHeist.has(h.slug))
+      .map((h) => ({ slug: h.slug, name: (locale === "es" && h.name_es) || h.name_en, district: h.district, points: byHeist.get(h.slug)! }))
+      .sort((a, b) => b.points - a.points);
+    return { groups: groups.map((g) => lootGroupName(g, locale)), places };
+  })();
   const step = authority.ok ? authority.data.find((s) => s.tattoo_id === item.game_id) : undefined;
 
   // Objetos de la misma categoría con precio parecido.
@@ -171,6 +191,36 @@ async function ItemDetail({ params }: Pick<Props, "params">) {
                     {(locale === "es" && h.name_es) || h.name_en}
                   </span>
                   <ArrowRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {where.places.length > 0 && (
+        <section aria-labelledby="where-to-find" className="flex flex-col gap-3">
+          <div>
+            <h2 id="where-to-find" className="font-display text-3xl font-black uppercase">
+              {t("map.whereToFind")} <span className="text-primary">· {where.places.length}</span>
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              {t("map.whereToFindHint", { types: where.groups.join(", ") })}
+            </p>
+          </div>
+          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {where.places.map((p) => (
+              <li key={p.slug}>
+                <Link
+                  href={{ pathname: "/items", query: { building: p.slug }, hash: "loot-map-title" }}
+                  className="group flex items-center gap-3 hud-panel p-3 transition-colors hover:border-primary/50"
+                >
+                  <MapPinIcon className="size-4 shrink-0 text-primary" aria-hidden />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-semibold group-hover:text-primary">{p.name}</span>
+                    {p.district && <span className="block text-xs text-muted-foreground">{p.district}</span>}
+                  </span>
+                  <span className="font-mono text-xs text-muted-foreground">{t("map.pointsShort", { count: p.points })}</span>
                 </Link>
               </li>
             ))}
