@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HeroVideo } from "@/components/home/hero-video";
 import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
@@ -25,12 +26,14 @@ export default async function HomePage() {
 
   return (
     <div>
-      {/* Portada a sangre con la captura del juego */}
+      {/* Portada a sangre: tráiler oficial en bucle (la captura del juego hace de póster) */}
       <section className="relative isolate overflow-hidden border-b">
         <Image src="/backgrounds/home.webp" alt="" fill priority unoptimized sizes="100vw" className="-z-10 object-cover" />
-        <div aria-hidden className="absolute inset-0 -z-10 scanlines opacity-50" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/60 to-background/20" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/70 to-transparent" />
+        <HeroVideo />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-background/45 lg:hidden" />
+        <div aria-hidden className="absolute inset-0 -z-10 scanlines opacity-30" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/40 to-background/10" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-background/95 via-background/55 to-transparent" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_40%,oklch(0_0_0/0.7))]" />
 
         <div className="mx-auto grid max-w-7xl gap-10 px-4 pt-20 pb-12 md:pt-24 lg:grid-cols-[1.8fr_1fr] lg:items-end lg:pb-20">

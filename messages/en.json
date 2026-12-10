@@ -75,7 +75,14 @@
     "itemsDescription": "500+ items with their rarity and what the fence pays.",
     "ctaPrimary": "Browse the loot",
     "ctaSecondary": "Server status",
-    "activityTitle": "Activity"
+    "activityTitle": "Activity",
+    "video": {
+      "credit": "Official trailer · Steam",
+      "play": "Play video",
+      "pause": "Pause video",
+      "mute": "Mute",
+      "unmute": "Unmute"
+    }
   },
   "LivePlayers": {
     "title": "Players online now",

@@ -75,7 +75,14 @@
     "itemsDescription": "Más de 500 objetos con su rareza y lo que paga el perista.",
     "ctaPrimary": "Explorar el botín",
     "ctaSecondary": "Estado de servidores",
-    "activityTitle": "Actividad"
+    "activityTitle": "Actividad",
+    "video": {
+      "credit": "Tráiler oficial · Steam",
+      "play": "Reproducir vídeo",
+      "pause": "Pausar vídeo",
+      "mute": "Quitar sonido",
+      "unmute": "Activar sonido"
+    }
   },
   "LivePlayers": {
     "title": "Jugadores conectados ahora",
