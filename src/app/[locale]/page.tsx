@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { HeroVideo } from "@/components/home/hero-video";
+import { TrailerVideo } from "@/components/common/trailer-video";
 import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
@@ -29,7 +29,7 @@ export default async function HomePage() {
       {/* Portada a sangre: tráiler oficial en bucle (la captura del juego hace de póster) */}
       <section className="relative isolate overflow-hidden border-b">
         <Image src="/backgrounds/home.webp" alt="" fill priority unoptimized sizes="100vw" className="-z-10 object-cover" />
-        <HeroVideo />
+        <TrailerVideo clip="home" sound className="-z-10" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-background/45 lg:hidden" />
         <div aria-hidden className="absolute inset-0 -z-10 scanlines opacity-30" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/40 to-background/10" />

@@ -3,10 +3,13 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { PauseIcon, PlayIcon, Volume2Icon, VolumeXIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { HERO_TRAILER } from "@/lib/media";
+import { SECTION_CLIP, type SectionClip, TRAILER } from "@/lib/media";
 import { cn } from "@/lib/utils";
 
 type HlsInstance = { destroy: () => void };
+
+const BUTTON =
+  "grid size-9 place-items-center border border-foreground/20 bg-background/50 backdrop-blur transition-colors hover:border-primary hover:text-primary";
 
 // Sin vídeo si la persona pide menos movimiento o ahorro de datos.
 const subscribe = (cb: () => void) => {
@@ -19,8 +22,22 @@ const allowVideo = () => {
   return !window.matchMedia("(prefers-reduced-motion: reduce)").matches && !saveData;
 };
 
-/** Tráiler de fondo de la portada (encima de la imagen, que sirve de póster mientras carga). */
-export function HeroVideo() {
+/**
+ * Tráiler oficial de fondo, encima de la imagen del banner (que hace de póster mientras carga o si falla).
+ * Empieza en la escena de su sección y luego repite todo el tramo de juego.
+ * Con `sound` muestra también el botón de sonido y el crédito.
+ */
+export function TrailerVideo({
+  clip,
+  sound = false,
+  className,
+  controlsClassName = "right-4 bottom-4",
+}: {
+  clip: SectionClip;
+  sound?: boolean;
+  className?: string;
+  controlsClassName?: string;
+}) {
   const t = useTranslations("Home.video");
   const enabled = useSyncExternalStore(subscribe, allowVideo, () => false);
   const ref = useRef<HTMLVideoElement>(null);
@@ -28,7 +45,8 @@ export function HeroVideo() {
   const [failed, setFailed] = useState(false);
   const [paused, setPaused] = useState(false);
   const [muted, setMuted] = useState(true);
-  const { hls: src, start, end } = HERO_TRAILER;
+  const { hls: src, loopStart, loopEnd } = TRAILER;
+  const offset = SECTION_CLIP[clip];
 
   useEffect(() => {
     const video = ref.current;
@@ -45,8 +63,14 @@ export function HeroVideo() {
         else setFailed(true);
         return;
       }
-      // Arranca en 720p (por defecto empieza en 360p y se ve pixelado al principio).
-      const player = new Hls({ capLevelToPlayerSize: true, maxBufferLength: 20, abrEwmaDefaultEstimate: 3_000_000 });
+      // Arranca en 720p (por defecto empieza en 360p y se ve pixelado al principio) y no sube de
+      // calidad solo por la densidad de pantalla del móvil (ahorra datos).
+      const player = new Hls({
+        capLevelToPlayerSize: true,
+        maxBufferLength: 20,
+        abrEwmaDefaultEstimate: 3_000_000,
+        maxDevicePixelRatio: 1.5,
+      });
       player.on(Hls.Events.ERROR, (_e, data) => {
         if (data.fatal) {
           player.destroy();
@@ -102,14 +126,14 @@ export function HeroVideo() {
         playsInline
         preload="auto"
         onLoadedMetadata={(e) => {
-          if (start > 0) e.currentTarget.currentTime = start;
+          e.currentTarget.currentTime = offset;
         }}
         onTimeUpdate={(e) => {
           const v = e.currentTarget;
-          if (v.currentTime >= Math.min(end, v.duration || end) - 0.15) v.currentTime = start;
+          if (v.currentTime >= Math.min(loopEnd, v.duration || loopEnd) - 0.15) v.currentTime = loopStart;
         }}
         onEnded={(e) => {
-          e.currentTarget.currentTime = start;
+          e.currentTarget.currentTime = loopStart;
           e.currentTarget.play().catch(() => {});
         }}
         onPlaying={() => {
@@ -118,35 +142,35 @@ export function HeroVideo() {
         }}
         onPause={() => setPaused(true)}
         className={cn(
-          "absolute inset-0 -z-10 size-full object-cover transition-opacity duration-1000",
+          "absolute inset-0 size-full object-cover transition-opacity duration-1000",
+          className,
           ready ? "opacity-100" : "opacity-0",
         )}
       />
       {ready && (
-        <div className="absolute right-4 bottom-4 z-10 flex items-center gap-2">
-          <a
-            href={HERO_TRAILER.steamUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden font-mono text-[10px] tracking-wider text-foreground/60 uppercase hover:text-primary sm:block"
-          >
-            {t("credit")}
-          </a>
-          <button
-            type="button"
-            onClick={toggleSound}
-            aria-label={muted ? t("unmute") : t("mute")}
-            aria-pressed={!muted}
-            className="grid size-9 place-items-center border border-foreground/20 bg-background/50 backdrop-blur transition-colors hover:border-primary hover:text-primary"
-          >
-            {muted ? <VolumeXIcon className="size-4" aria-hidden /> : <Volume2Icon className="size-4" aria-hidden />}
-          </button>
-          <button
-            type="button"
-            onClick={togglePlay}
-            aria-label={paused ? t("play") : t("pause")}
-            className="grid size-9 place-items-center border border-foreground/20 bg-background/50 backdrop-blur transition-colors hover:border-primary hover:text-primary"
-          >
+        <div className={cn("absolute z-10 flex items-center gap-2", controlsClassName)}>
+          {sound && (
+            <>
+              <a
+                href={TRAILER.steamUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden font-mono text-[10px] tracking-wider text-foreground/60 uppercase hover:text-primary sm:block"
+              >
+                {t("credit")}
+              </a>
+              <button
+                type="button"
+                onClick={toggleSound}
+                aria-label={muted ? t("unmute") : t("mute")}
+                aria-pressed={!muted}
+                className={BUTTON}
+              >
+                {muted ? <VolumeXIcon className="size-4" aria-hidden /> : <Volume2Icon className="size-4" aria-hidden />}
+              </button>
+            </>
+          )}
+          <button type="button" onClick={togglePlay} aria-label={paused ? t("play") : t("pause")} className={BUTTON}>
             {paused ? <PlayIcon className="size-4" aria-hidden /> : <PauseIcon className="size-4" aria-hidden />}
           </button>
         </div>
