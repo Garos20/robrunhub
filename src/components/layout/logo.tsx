@@ -10,14 +10,14 @@ export async function Logo({ size = "md" }: { size?: "md" | "lg" }) {
       <span
         aria-hidden
         className={cn(
-          "hud-cut grid place-items-center bg-primary font-display font-black text-primary-foreground [--cut:7px]",
+          "hud-cut grid place-items-center bg-primary font-stencil font-black text-primary-foreground [--cut:7px]",
           lg ? "size-14 text-3xl" : "size-9 text-xl",
         )}
       >
         {t("initials")}
       </span>
       <span className="flex flex-col leading-none">
-        <span className={cn("font-display font-black tracking-wide uppercase", lg ? "text-4xl" : "text-xl")}>
+        <span className={cn("font-stencil font-black tracking-wide uppercase", lg ? "text-4xl" : "text-xl")}>
           {t("logoTop")}
         </span>
         <span className="mt-0.5 flex items-center gap-1.5">

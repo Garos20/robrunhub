@@ -2,19 +2,10 @@
 
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import {
-  ArrowDownAZIcon,
-  ArrowDownWideNarrowIcon,
-  ArrowUpNarrowWideIcon,
-  BoxIcon,
-  MapPinIcon,
-  SearchIcon,
-  type LucideIcon,
-} from "lucide-react";
+import { BoxIcon, MapPinIcon, SearchIcon } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { GameImage } from "@/components/game/game-image";
 import { AuthorityLadder } from "./authority-ladder";
-import { Input } from "@/components/ui/input";
 import { Link } from "@/i18n/navigation";
 import { compareNullable, normalize } from "@/lib/text";
 import { ITEM_CATEGORIES, itemName, RARITIES, type AuthorityStep, type Item, type ItemCategory, type ItemUses, type Rarity } from "@/lib/types/items";
@@ -23,12 +14,36 @@ import { CATEGORY_ICONS, NO_RARITY, RARITY_STYLE } from "./item-style";
 
 const PAGE = 60;
 type Sort = "price_desc" | "price_asc" | "name";
+const SORTS: Sort[] = ["price_desc", "price_asc", "name"];
+const SORT_LABEL = { price_desc: "sortPriceDesc", price_asc: "sortPriceAsc", name: "sortName" } as const;
 
-const SORTS: { key: Sort; icon: LucideIcon }[] = [
-  { key: "price_desc", icon: ArrowDownWideNarrowIcon },
-  { key: "price_asc", icon: ArrowUpNarrowWideIcon },
-  { key: "name", icon: ArrowDownAZIcon },
-];
+/** Botón de texto con subrayado ámbar cuando está activo (pestañas, rarezas, orden). */
+function TextTab({
+  active,
+  onClick,
+  children,
+  className,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={cn(
+        "-mb-px shrink-0 border-b-2 pb-3 transition-colors",
+        active ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
+        className,
+      )}
+    >
+      {children}
+    </button>
+  );
+}
 
 export function ItemsBrowser({ items, uses, authority }: { items: Item[]; uses: ItemUses; authority: AuthorityStep[] }) {
   const t = useTranslations("Items");
@@ -43,20 +58,16 @@ export function ItemsBrowser({ items, uses, authority }: { items: Item[]; uses: 
   const [sort, setSort] = useState<Sort>("price_desc");
   const [shown, setShown] = useState(PAGE);
 
-  // Cada categoría con su número de objetos y la imagen del más caro (para la tarjeta)
-  const tiles = useMemo(() => {
-    const c = new Map<ItemCategory, { count: number; image: string | null; best: number }>();
-    for (const i of items) {
-      const cur = c.get(i.category) ?? { count: 0, image: null, best: -1 };
-      cur.count++;
-      if (i.image_url && (i.fence_max ?? 0) > cur.best) {
-        cur.image = i.image_url;
-        cur.best = i.fence_max ?? 0;
-      }
-      c.set(i.category, cur);
-    }
+  // Número de objetos por categoría (las categorías con más objetos, primero)
+  const counts = useMemo(() => {
+    const c = new Map<ItemCategory, number>();
+    for (const i of items) c.set(i.category, (c.get(i.category) ?? 0) + 1);
     return c;
   }, [items]);
+  const categories = useMemo(
+    () => ITEM_CATEGORIES.filter((c) => counts.has(c)).sort((a, b) => (counts.get(b) ?? 0) - (counts.get(a) ?? 0)),
+    [counts],
+  );
 
   const visible = useMemo(() => {
     const q = normalize(query.trim());
@@ -78,193 +89,122 @@ export function ItemsBrowser({ items, uses, authority }: { items: Item[]; uses: 
   const showLadder = category === "tattoos" && authority.length > 0;
 
   return (
-    <div className="flex flex-col gap-5">
-      {/* Categorías: tarjetas con imagen */}
-      <div className="-mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:overflow-visible sm:px-0">
-        <div
-          className="grid w-max grid-flow-col grid-rows-2 gap-2 sm:w-auto sm:grid-flow-row sm:grid-cols-4 sm:grid-rows-none md:grid-cols-6 xl:grid-cols-8"
-          role="group"
-          aria-label={t("category")}
-        >
-          {(["all", ...ITEM_CATEGORIES.filter((c) => tiles.has(c))] as const).map((c) => {
-            const Icon = c === "all" ? BoxIcon : CATEGORY_ICONS[c];
-            const active = category === c;
-            const tile = c === "all" ? null : tiles.get(c);
-            return (
-              <button
-                key={c}
-                type="button"
-                aria-pressed={active}
-                onClick={() => {
-                  setCategory(c);
-                  reset();
-                }}
-                className={cn(
-                  "group relative flex h-20 w-28 flex-col justify-end overflow-hidden border p-2 text-left transition-colors sm:w-auto",
-                  active ? "border-primary bg-primary/15" : "bg-card/60 hover:border-primary/50",
-                )}
-              >
-                {tile?.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- iconos propios ya optimizados
-                  <img
-                    src={tile.image}
-                    alt=""
-                    loading="lazy"
-                    className="absolute -top-1 -right-2 size-16 object-contain opacity-70 transition-transform group-hover:scale-110"
-                  />
-                ) : (
-                  <Icon className="absolute top-2 right-2 size-6 text-muted-foreground/40" aria-hidden />
-                )}
-                <span className={cn("relative font-mono text-[10px]", active ? "text-primary" : "text-muted-foreground")}>
-                  {c === "all" ? items.length : tile?.count}
-                </span>
-                <span className="relative flex items-center gap-1 font-heading text-xs leading-tight font-bold tracking-wide uppercase">
-                  <Icon className={cn("size-3 shrink-0", active && "text-primary")} aria-hidden />
-                  <span className="line-clamp-2">{c === "all" ? t("allCategories") : t(`categories.${c}`)}</span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
+    <div className="flex flex-col gap-8">
+      {/* Categorías: pestañas tipográficas con su número */}
+      <div
+        role="group"
+        aria-label={t("category")}
+        className="-mx-4 flex gap-9 overflow-x-auto border-b px-4 [mask-image:linear-gradient(90deg,black_92%,transparent)] [scrollbar-width:none] sm:mx-0 sm:px-0"
+      >
+        {(["all", ...categories] as const).map((c) => (
+          <TextTab
+            key={c}
+            active={category === c}
+            onClick={() => {
+              setCategory(c);
+              reset();
+            }}
+            className="font-heading text-xl font-semibold tracking-wide uppercase"
+          >
+            {c === "all" ? t("allCategories") : t(`categories.${c}`)}
+            <sup className="ml-1 font-mono text-[10px] font-normal text-muted-foreground">
+              {c === "all" ? items.length : counts.get(c)}
+            </sup>
+          </TextTab>
+        ))}
       </div>
 
       {!showLadder && (
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-          <label className="relative flex-1">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:gap-10">
+          <label className="flex flex-1 items-center gap-3 border-b border-foreground/30 pb-3 focus-within:border-primary">
             <span className="sr-only">{t("search")}</span>
-            <SearchIcon
-              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
-              aria-hidden
-            />
-            <Input
-              type="search"
+            <SearchIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+            <input
+              type="text"
+              enterKeyHint="search"
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
                 reset();
               }}
               placeholder={t("search")}
-              className="h-10 pl-9"
+              className="w-full bg-transparent text-lg outline-none placeholder:text-muted-foreground"
             />
           </label>
-          {/* Rareza: botones de color */}
-          <div role="group" aria-label={t("rarity")} className="-mx-4 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-            {(["all", ...RARITIES] as const).map((r) => {
-              const style = r === "all" ? null : RARITY_STYLE[r];
-              const active = rarity === r;
-              return (
-                <button
-                  key={r}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => {
-                    setRarity(r);
-                    reset();
-                  }}
-                  className={cn(
-                    "flex h-10 shrink-0 items-center gap-1.5 border px-3 text-xs font-medium transition-colors",
-                    active ? "border-primary bg-primary/15 text-foreground" : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {style && <span className={cn("size-2 rounded-full", style.dot)} aria-hidden />}
-                  {r === "all" ? t("allRarities") : t(`rarities.${r}`)}
-                </button>
-              );
-            })}
-          </div>
-          {/* Orden: iconos */}
-          <div role="group" aria-label={t("sortBy")} className="flex shrink-0 border">
-            {SORTS.map(({ key, icon: Icon }) => (
-              <button
-                key={key}
-                type="button"
-                aria-pressed={sort === key}
-                onClick={() => setSort(key)}
-                title={t(key === "price_desc" ? "sortPriceDesc" : key === "price_asc" ? "sortPriceAsc" : "sortName")}
-                className={cn(
-                  "grid h-10 w-11 place-items-center transition-colors",
-                  sort === key ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
-                )}
+          <div role="group" aria-label={t("rarity")} className="-mx-4 flex gap-6 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
+            {(["all", ...RARITIES] as const).map((r) => (
+              <TextTab
+                key={r}
+                active={rarity === r}
+                onClick={() => {
+                  setRarity(r);
+                  reset();
+                }}
+                className="eyebrow flex items-center gap-2"
               >
-                <Icon className="size-4" aria-hidden />
-                <span className="sr-only">
-                  {t(key === "price_desc" ? "sortPriceDesc" : key === "price_asc" ? "sortPriceAsc" : "sortName")}
-                </span>
-              </button>
+                {r !== "all" && <span className={cn("size-1.5 rounded-full", RARITY_STYLE[r].dot)} aria-hidden />}
+                {r === "all" ? t("allRarities") : t(`rarities.${r}`)}
+              </TextTab>
+            ))}
+          </div>
+          <div role="group" aria-label={t("sortBy")} className="flex shrink-0 gap-6">
+            {SORTS.map((key) => (
+              <TextTab key={key} active={sort === key} onClick={() => setSort(key)} className="eyebrow">
+                {t(SORT_LABEL[key])}
+              </TextTab>
             ))}
           </div>
         </div>
       )}
 
       {!showLadder && (
-        <p className="text-sm text-muted-foreground" aria-live="polite">
+        <p className="font-mono text-xs text-muted-foreground" aria-live="polite">
           {t("count", { count: visible.length })}
         </p>
       )}
 
       {showLadder ? (
-
         <AuthorityLadder steps={authority} items={items} />
       ) : visible.length === 0 ? (
-        <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{t("noResults")}</p>
+        <p className="voice py-16 text-center text-3xl text-muted-foreground">{t("noResults")}</p>
       ) : (
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {visible.slice(0, shown).map((item) => {
+        // Catálogo de subasta: rejilla de líneas finas, sin tarjetas
+        <ul className="grid grid-cols-2 border-t border-l sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
+          {visible.slice(0, shown).map((item, index) => {
             const style = item.rarity ? RARITY_STYLE[item.rarity] : NO_RARITY;
             const Icon = CATEGORY_ICONS[item.category];
             const name = itemName(item, locale);
             return (
-              <li key={item.id}>
-                <Link
-                  href={`/items/${item.slug}`}
-                  className={cn(
-                    "group flex h-full flex-col overflow-hidden hud-panel transition-all hover:-translate-y-0.5",
-                    style.border,
-                  )}
-                >
-                  <div
+              <li key={item.id} className="border-r border-b">
+                <Link href={`/items/${item.slug}`} className="group relative flex h-full flex-col gap-1 p-4 transition-colors hover:bg-white/[0.025] md:p-5">
+                  <span
+                    aria-hidden
                     className={cn(
-                      "relative flex aspect-[4/3] items-center justify-center bg-gradient-to-b to-transparent p-3",
+                      "pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100",
                       style.glow,
                     )}
-                  >
-                    <GameImage
-                      src={item.image_url}
-                      alt={name}
-                      className="size-full max-h-28 transition-transform group-hover:scale-105"
-                      fallback={<Icon className="size-10 text-muted-foreground/50" aria-hidden />}
-                    />
-                    {item.rarity && (
-                      <span
-                        className={cn(
-                          "absolute top-2 left-2 inline-flex items-center gap-1 font-heading font-semibold tracking-wider uppercase bg-background/70 px-1.5 py-0.5 text-[0.65rem] font-medium backdrop-blur",
-                          style.text,
-                        )}
-                      >
-                        <span className={cn("size-1.5 rounded-full", style.dot)} aria-hidden />
-                        {t(`rarities.${item.rarity}`)}
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex flex-1 flex-col gap-1 p-3">
-                    <p className="line-clamp-2 text-sm leading-tight font-semibold">{name}</p>
-                    {item.level !== null && (
-                      <p className="w-fit border border-primary/40 px-1.5 font-mono text-[10px] text-primary uppercase">
-                        {t("level", { n: item.level })}
-                      </p>
-                    )}
-                    <p className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                      <Icon className="size-3" aria-hidden />
-                      {t(`categories.${item.category}`)}
-                    </p>
-                    <p className="mt-auto pt-1 text-sm font-bold text-primary tabular-nums">
-                      {item.fence_max === null ? (
-                        <span className="text-xs font-normal text-muted-foreground">{t("noFencePrice")}</span>
-                      ) : (
-                        t("upTo", { value: format.number(item.fence_max) })
-                      )}
-                    </p>
-                  </div>
+                  />
+                  <span className="relative flex items-center justify-between font-mono text-[10px] text-muted-foreground">
+                    <span>{String(index + 1).padStart(3, "0")}</span>
+                    {item.level !== null && <span className="text-primary">{t("level", { n: item.level })}</span>}
+                  </span>
+                  <GameImage
+                    src={item.image_url}
+                    alt={name}
+                    className="relative mx-auto my-3 size-24 transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-105"
+                    fallback={<Icon className="relative mx-auto my-10 size-10 text-muted-foreground/40" aria-hidden />}
+                  />
+                  <p className="relative mt-auto line-clamp-2 text-[0.95rem] leading-snug group-hover:text-primary">{name}</p>
+                  <p className={cn("relative eyebrow text-[0.62rem]", item.rarity ? style.text : "")}>
+                    {item.rarity ? t(`rarities.${item.rarity}`) : t(`categories.${item.category}`)}
+                  </p>
+                  <p className="relative mt-1 font-mono text-xs text-muted-foreground tabular-nums">
+                    {item.fence_max === null
+                      ? t("noFencePrice")
+                      : item.fence_min !== null && item.fence_min !== item.fence_max
+                        ? `${format.number(item.fence_min)} – ${format.number(item.fence_max)} $`
+                        : `${format.number(item.fence_max)} $`}
+                  </p>
                 </Link>
               </li>
             );
@@ -280,7 +220,7 @@ export function ItemsBrowser({ items, uses, authority }: { items: Item[]; uses: 
         <button
           type="button"
           onClick={() => setShown((s) => s + PAGE)}
-          className="mx-auto font-heading font-semibold tracking-wider uppercase border px-5 py-2 text-sm transition-colors hover:border-primary/60 hover:text-primary"
+          className="eyebrow mx-auto border-b border-foreground/40 pb-1 text-foreground transition-colors hover:border-primary hover:text-primary"
         >
           {t("showMore", { count: Math.min(PAGE, visible.length - shown) })}
         </button>
@@ -289,44 +229,40 @@ export function ItemsBrowser({ items, uses, authority }: { items: Item[]; uses: 
   );
 }
 
-/** Cada llave o herramienta, una tarjeta por robo donde se usa (como en el juego). */
+/** Cada llave o herramienta, con los robos donde se usa (como en el juego). */
 function KeyLocations({ items, uses }: { items: Item[]; uses: ItemUses }) {
   const t = useTranslations("Items");
   const locale = useLocale();
   if (items.length === 0) return null;
   return (
-    <section aria-labelledby="by-location" className="flex flex-col gap-4">
+    <section aria-labelledby="by-location" className="flex flex-col gap-6 border-t pt-10">
       <div>
-        <h2 id="by-location" className="flex items-center gap-3 font-display text-3xl font-black uppercase">
-          <span aria-hidden className="hazard h-3 w-8" />
+        <h2 id="by-location" className="font-display text-4xl font-extrabold uppercase">
           {t("byLocation")}
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t("byLocationHint")}</p>
+        <p className="voice mt-2 text-xl text-muted-foreground">{t("byLocationHint")}</p>
       </div>
       {items.map((item) => {
-        const style = item.rarity ? RARITY_STYLE[item.rarity] : NO_RARITY;
         const name = itemName(item, locale);
         const list = uses[item.game_id] ?? [];
         return (
-          <div key={item.id} className="flex flex-col gap-2">
-            <p className="hud-label text-foreground">
-              {name} · {t("usedIn", { count: list.length })}
-            </p>
-            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <div key={item.id} className="grid gap-4 border-t pt-5 md:grid-cols-[16rem_1fr]">
+            <div className="flex items-center gap-3">
+              <GameImage src={item.image_url} alt="" className="size-14 shrink-0" fallback={<BoxIcon className="size-8 text-muted-foreground/50" aria-hidden />} />
+              <div>
+                <p className="font-medium">{name}</p>
+                <p className="eyebrow mt-1">{t("usedIn", { count: list.length })}</p>
+              </div>
+            </div>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {list.map((h) => (
                 <li key={h.slug}>
                   <Link
                     href={{ pathname: "/heists", hash: h.slug }}
-                    className={cn("group flex h-full items-center gap-3 hud-panel p-3 transition-colors hover:border-primary/50", style.border)}
+                    className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary"
                   >
-                    <GameImage src={item.image_url} alt="" className="size-12 shrink-0" fallback={<BoxIcon className="size-8 text-muted-foreground/50" aria-hidden />} />
-                    <span className="min-w-0">
-                      <span className="block truncate text-sm font-semibold">{name}</span>
-                      <span className="flex items-center gap-1 text-xs text-muted-foreground group-hover:text-primary">
-                        <MapPinIcon className="size-3 shrink-0" aria-hidden />
-                        <span className="truncate">{(locale === "es" && h.name_es) || h.name_en}</span>
-                      </span>
-                    </span>
+                    <MapPinIcon className="size-3.5 shrink-0" aria-hidden />
+                    {(locale === "es" && h.name_es) || h.name_en}
                   </Link>
                 </li>
               ))}

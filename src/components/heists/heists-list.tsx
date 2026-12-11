@@ -3,7 +3,6 @@
 import { useMemo, useState, type ComponentType } from "react";
 import {
   BedDoubleIcon,
-  ClockIcon,
   CoffeeIcon,
   CpuIcon,
   CreditCardIcon,
@@ -17,16 +16,13 @@ import {
   KeyIcon,
   KeyRoundIcon,
   LandmarkIcon,
-  MapPinIcon,
   MartiniIcon,
   PillIcon,
   RadioTowerIcon,
   ScissorsIcon,
-  ShoppingBagIcon,
   SirenIcon,
   StoreIcon,
   TriangleAlertIcon,
-  WrenchIcon,
   type LucideProps,
 } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
@@ -36,10 +32,10 @@ import { cn } from "@/lib/utils";
 
 type Icon = ComponentType<LucideProps>;
 
-const TIER_STYLE: Record<HeistTier, { text: string; bg: string; ring: string; Icon: Icon }> = {
-  none: { text: "text-emerald-400", bg: "bg-emerald-400/10", ring: "border-emerald-400/30", Icon: ShoppingBagIcon },
-  mini_drill: { text: "text-primary", bg: "bg-primary/10", ring: "border-primary/30", Icon: WrenchIcon },
-  drill: { text: "text-destructive", bg: "bg-destructive/10", ring: "border-destructive/30", Icon: DrillIcon },
+const TIER_STYLE: Record<HeistTier, { text: string }> = {
+  none: { text: "text-ok" },
+  mini_drill: { text: "text-primary" },
+  drill: { text: "text-danger" },
 };
 
 const GEAR_ICONS: Record<Gear, Icon> = {
@@ -71,9 +67,6 @@ const PLACE_ICONS: Record<string, Icon> = Object.fromEntries([
 ] as [string, Icon][]);
 const placeKey = (slug: string) => Object.keys(PLACE_ICONS).find((k) => slug.includes(k));
 
-// Nivel de botín de 1 a 5 (escala aproximadamente logarítmica: de cientos a millones).
-const LOOT_STEPS = [2_000, 6_000, 20_000, 200_000];
-const lootLevel = (max: number) => 1 + LOOT_STEPS.filter((s) => max >= s).length;
 
 function Duration({ seconds }: { seconds: number }) {
   const format = useFormatter();
@@ -87,108 +80,96 @@ function Duration({ seconds }: { seconds: number }) {
   );
 }
 
-function LootMeter({ max }: { max: number }) {
-  const t = useTranslations("Heists");
-  const level = lootLevel(max);
+/** Barra de botín en escala logarítmica: de lo que paga el robo más pequeño al más grande. */
+function LootBar({ min, max, scale }: { min: number | null; max: number | null; scale: { lo: number; hi: number } }) {
+  if (max === null) return <span className="h-px bg-white/10" />;
+  const pos = (v: number) => ((Math.log10(Math.max(v, scale.lo)) - Math.log10(scale.lo)) / (Math.log10(scale.hi) - Math.log10(scale.lo))) * 100;
+  const left = pos(min ?? max);
+  const width = Math.max(1.5, pos(max) - left);
   return (
-    <span className="flex items-end gap-0.5" role="img" aria-label={t("lootLevel", { level })} title={t("lootLevel", { level })}>
-      {[1, 2, 3, 4, 5].map((i) => (
-        <span
-          key={i}
-          className={cn("w-1.5 rounded-sm", i <= level ? "bg-primary" : "bg-muted")}
-          style={{ height: `${6 + i * 3}px` }}
-        />
-      ))}
+    <span aria-hidden className="relative block h-px bg-white/15">
+      <span className="absolute -top-[2px] h-[5px] bg-primary/90" style={{ left: `${left.toFixed(2)}%`, width: `${width.toFixed(2)}%` }} />
     </span>
   );
 }
 
-
-function HeistCard({ heist, tier }: { heist: Heist; tier: HeistTier }) {
+function HeistRow({ heist, index, scale }: { heist: Heist; index: number; scale: { lo: number; hi: number } }) {
   const t = useTranslations("Heists");
-  const tw = useTranslations("Weapons");
   const format = useFormatter();
-  const money = (value: number) => tw("units.research_cost", { value: format.number(value) });
   const locale = useLocale();
   const { name } = localized(heist, locale);
   const notes = locale === "es" ? (heist.notes_es ?? heist.notes_en) : (heist.notes_en ?? heist.notes_es);
   const Place = PLACE_ICONS[placeKey(heist.slug) ?? ""] ?? StoreIcon;
-  const style = TIER_STYLE[tier];
   const { loot_min: min, loot_max: max } = heist;
+  const short = (v: number) => format.number(v, { notation: v >= 100_000 ? "compact" : "standard", maximumFractionDigits: 2 });
 
   return (
-    <li id={heist.slug} className="group flex scroll-mt-28 flex-col gap-4 hud-panel p-4 transition-colors hover:border-primary/40 target:border-primary">
-      <div className="flex items-start gap-3">
-        <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-xl border", style.bg, style.ring)}>
-          <Place className={cn("size-5", style.text)} aria-hidden />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="font-heading text-lg leading-tight tracking-wide uppercase">{name}</p>
-          {heist.district && (
-            <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-muted-foreground">
-              <MapPinIcon className="size-3" aria-hidden />
-              {heist.district}
-            </p>
-          )}
-        </div>
-        {max !== null && <LootMeter max={max} />}
-      </div>
-
-      <div className="flex items-end justify-between gap-3 rounded-xl bg-muted/50 px-3 py-2.5">
-        <div className="min-w-0">
-          <p className="text-[0.7rem] tracking-wide text-muted-foreground uppercase">{t("loot")}</p>
-          <p className="truncate text-xl font-bold text-primary tabular-nums">
-            {min === null && max === null ? (
-              <PendingValue />
-            ) : min !== null && max !== null && min !== max ? (
-              <>
-                {money(min)}
-                <span className="text-muted-foreground"> – </span>
-                {money(max)}
-              </>
-            ) : (
-              money((min ?? max)!)
-            )}
-          </p>
-        </div>
-        {heist.time_seconds !== null && (
-          <div className="shrink-0 text-right">
-            <p className="text-[0.7rem] tracking-wide text-muted-foreground uppercase">{t("time")}</p>
-            <p className="inline-flex items-center gap-1 text-sm font-medium">
-              <ClockIcon className="size-3.5 text-muted-foreground" aria-hidden />
-              <Duration seconds={heist.time_seconds} />
-            </p>
-            {heist.gear.includes("drill") && <p className="text-[0.7rem] text-muted-foreground">{t("plusDrill")}</p>}
-          </div>
-        )}
-      </div>
-
-      {notes && (
-        <p className="flex gap-2 rounded-xl border border-primary/30 bg-primary/10 p-2.5 text-xs">
-          <TriangleAlertIcon className="mt-px size-3.5 shrink-0 text-primary" aria-hidden />
-          <span>
-            <strong className="font-semibold">{t("disputed")}:</strong> {notes}
-          </span>
+    <li
+      id={heist.slug}
+      className="group grid scroll-mt-28 grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 border-b py-5 transition-colors target:bg-primary/5 hover:bg-white/[0.02] lg:grid-cols-[2.5rem_minmax(0,1.6fr)_9rem_6rem_minmax(0,1fr)_11rem] lg:gap-x-8"
+    >
+      <span className="font-mono text-xs text-muted-foreground">{String(index).padStart(2, "0")}</span>
+      <div className="min-w-0">
+        <p className="flex items-start gap-3">
+          <Place className="mt-1 size-4 shrink-0 text-muted-foreground" aria-hidden />
+          <span className="font-display text-2xl leading-[0.95] font-bold uppercase md:text-3xl">{name}</span>
         </p>
-      )}
-
-      <div className="mt-auto flex flex-wrap gap-1.5">
-        {heist.gear.length === 0 ? (
-          <span className="inline-flex items-center gap-1.5 font-heading font-semibold tracking-wider uppercase bg-emerald-400/10 px-2.5 py-1 text-xs text-emerald-400">
-            {t("noGearNeeded")}
-          </span>
-        ) : (
-          heist.gear.map((g) => {
-            const GearIcon = GEAR_ICONS[g];
-            return (
-              <span key={g} className="inline-flex items-center gap-1.5 font-heading font-semibold tracking-wider uppercase border px-2.5 py-1 text-xs">
-                <GearIcon className="size-3.5 text-muted-foreground" aria-hidden />
-                {t(`gearLabels.${g}`)}
-              </span>
-            );
-          })
+        <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+          {heist.gear.length === 0 ? (
+            <span className="eyebrow text-[0.62rem] text-ok">{t("noGearNeeded")}</span>
+          ) : (
+            heist.gear.map((g) => {
+              const GearIcon = GEAR_ICONS[g];
+              return (
+                <span key={g} className="eyebrow inline-flex items-center gap-1.5 text-[0.62rem]">
+                  <GearIcon className="size-3" aria-hidden />
+                  {t(`gearLabels.${g}`)}
+                </span>
+              );
+            })
+          )}
+        </p>
+        {notes && (
+          <p className="mt-2 flex gap-2 text-xs text-muted-foreground">
+            <TriangleAlertIcon className="mt-px size-3.5 shrink-0 text-primary" aria-hidden />
+            <span>
+              <span className="text-primary">{t("disputed")}:</span> {notes}
+            </span>
+          </p>
         )}
       </div>
+      <span className="eyebrow hidden lg:block">{heist.district}</span>
+      <span className="hidden font-mono text-sm text-muted-foreground lg:block">
+        {heist.time_seconds !== null ? <Duration seconds={heist.time_seconds} /> : <PendingValue />}
+        {heist.gear.includes("drill") && <span className="block text-[10px]">{t("plusDrill")}</span>}
+      </span>
+      <span className="col-span-3 col-start-2 lg:col-span-1 lg:col-start-auto">
+        <LootBar min={min} max={max} scale={scale} />
+        <span className="mt-2 flex justify-between font-mono text-[11px] text-muted-foreground lg:hidden">
+          <span>
+            {heist.district}
+            {heist.time_seconds !== null && (
+              <>
+                {" · "}
+                <Duration seconds={heist.time_seconds} />
+              </>
+            )}
+          </span>
+        </span>
+      </span>
+      <span className="col-start-3 row-start-1 text-right font-mono text-sm tabular-nums md:text-base lg:col-start-auto lg:row-start-auto">
+        {min === null && max === null ? (
+          <PendingValue />
+        ) : min !== null && max !== null && min !== max ? (
+          <>
+            {short(min)} <span className="text-muted-foreground">–</span> {short(max)} <span className="text-primary">$</span>
+          </>
+        ) : (
+          <>
+            {short((min ?? max)!)} <span className="text-primary">$</span>
+          </>
+        )}
+      </span>
     </li>
   );
 }
@@ -210,54 +191,55 @@ export function HeistsList({ heists }: { heists: Heist[] }) {
       .sort((a, b) => (b.loot_max ?? -1) - (a.loot_max ?? -1)),
   })).filter((g) => g.items.length > 0);
 
+  // Escala común de la barra de botín (todos los robos, para poder compararlos)
+  const scale = useMemo(() => {
+    const values = heists.flatMap((h) => [h.loot_min, h.loot_max]).filter((v): v is number => v !== null && v > 0);
+    return values.length > 1 ? { lo: Math.min(...values), hi: Math.max(...values) } : { lo: 100, hi: 1_000_000 };
+  }, [heists]);
+  const format = useFormatter();
+  let index = 0;
+
   return (
-    <div className="flex flex-col gap-8">
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("district")}>
-        <MapPinIcon className="size-4 text-muted-foreground" aria-hidden />
-        {[["all", heists.length] as const, ...districts].map(([d, count]) => (
-          <button
-            key={d}
-            type="button"
-            aria-pressed={district === d}
-            onClick={() => setDistrict(d)}
-            className={cn(
-              "inline-flex items-center gap-1.5 font-heading font-semibold tracking-wider uppercase border px-3 py-1 text-sm transition-colors",
-              district === d
-                ? "border-primary bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:border-primary/50 hover:text-foreground",
-            )}
-          >
-            {d === "all" ? t("allDistricts") : d}
-            <span className={cn("text-xs", district === d ? "opacity-70" : "opacity-60")}>{count}</span>
-          </button>
-        ))}
+    <div className="flex flex-col gap-14">
+      <div className="flex flex-col gap-3 border-b md:flex-row md:items-end md:justify-between">
+        <div role="group" aria-label={t("district")} className="-mx-4 flex gap-8 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
+          {[["all", heists.length] as const, ...districts].map(([d, count]) => (
+            <button
+              key={d}
+              type="button"
+              aria-pressed={district === d}
+              onClick={() => setDistrict(d)}
+              className={cn(
+                "-mb-px shrink-0 border-b-2 pb-3 font-heading text-xl font-semibold tracking-wide uppercase transition-colors",
+                district === d ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {d === "all" ? t("allDistricts") : d}
+              <sup className="ml-1 font-mono text-[10px] font-normal text-muted-foreground">{count}</sup>
+            </button>
+          ))}
+        </div>
+        <p className="pb-3 font-mono text-[11px] text-muted-foreground">
+          {t("scale", { min: `${format.number(scale.lo)} $`, max: `${format.number(scale.hi, { notation: "compact" })} $` })}
+        </p>
       </div>
 
       {byTier.map(({ tier, items }) => {
         const style = TIER_STYLE[tier];
         const step = HEIST_TIERS.indexOf(tier) + 1;
         return (
-          <section key={tier} aria-labelledby={`tier-${tier}`} className="flex flex-col gap-4">
-            <div className={cn("flex items-center gap-4 rounded-2xl border p-4", style.bg, style.ring)}>
-              <span className={cn("flex size-12 shrink-0 items-center justify-center rounded-xl bg-background/60", style.text)}>
-                <style.Icon className="size-6" aria-hidden />
-              </span>
-              <div className="min-w-0">
-                <p className={cn("text-xs font-semibold tracking-widest uppercase", style.text)}>
-                  {t("level", { step })}
-                </p>
-                <h2 id={`tier-${tier}`} className="text-xl font-semibold uppercase">
-                  {t(`tiers.${tier}`)}{" "}
-                  <span className="font-sans text-sm font-normal tracking-normal text-muted-foreground normal-case">
-                    · {t("count", { count: items.length })}
-                  </span>
-                </h2>
-                <p className="text-sm text-muted-foreground">{t(`tierHints.${tier}`)}</p>
-              </div>
+          <section key={tier} aria-labelledby={`tier-${tier}`}>
+            <div className="mb-2 flex flex-wrap items-baseline gap-x-5 gap-y-1">
+              <span className={cn("eyebrow", style.text)}>{t("level", { step })}</span>
+              <h2 id={`tier-${tier}`} className="voice text-4xl text-foreground md:text-5xl">
+                {t(`tiers.${tier}`)}
+              </h2>
+              <span className="font-mono text-xs text-muted-foreground">{t("count", { count: items.length })}</span>
+              <p className="w-full text-sm text-muted-foreground md:ml-auto md:w-auto">{t(`tierHints.${tier}`)}</p>
             </div>
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="border-t">
               {items.map((h) => (
-                <HeistCard key={h.id} heist={h} tier={tier} />
+                <HeistRow key={h.id} heist={h} index={++index} scale={scale} />
               ))}
             </ul>
           </section>

@@ -9,22 +9,21 @@ export async function QuickGuide({ beginner, veteran }: { beginner: string[]; ve
     { title: t("veteran"), items: veteran, Icon: SwordsIcon },
   ];
   return (
-    <section aria-labelledby="quick-guide" className="hud-panel p-5">
-      <h2 id="quick-guide" className="text-lg font-semibold uppercase">
+    <section aria-labelledby="quick-guide" className="border-t pt-8">
+      <h2 id="quick-guide" className="eyebrow">
         {t("title")}
       </h2>
-      <div className="mt-3 grid gap-5 md:grid-cols-2">
+      <div className="mt-6 grid gap-10 md:grid-cols-2">
         {columns.map(({ title, items, Icon }) => (
           <div key={title}>
-            <h3 className="flex items-center gap-2 font-sans text-sm font-semibold tracking-normal text-primary normal-case">
-              <Icon className="size-4" aria-hidden />
+            <h3 className="voice flex items-center gap-2 text-3xl text-foreground">
+              <Icon className="size-4 text-primary" aria-hidden />
               {title}
             </h3>
-            <ul className="mt-2 flex flex-col gap-1.5 text-sm">
+            <ul className="mt-4 flex flex-col divide-y text-[0.95rem] text-foreground/85">
               {items.map((tip) => (
-                <li key={tip} className="flex gap-2">
-                  <span aria-hidden className="mt-2 size-1 shrink-0 rounded-full bg-primary" />
-                  <span>{tip}</span>
+                <li key={tip} className="py-2.5">
+                  {tip}
                 </li>
               ))}
             </ul>

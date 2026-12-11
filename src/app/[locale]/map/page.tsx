@@ -40,12 +40,12 @@ export default async function MapPage() {
   const [t, tc] = await Promise.all([getTranslations("Map"), getTranslations("Common")]);
   return (
     <div className="mx-auto flex max-w-[110rem] flex-col gap-4 px-4 py-6 md:py-8">
-      <header className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-        <h1 className="flex items-center gap-3 text-5xl leading-none font-black uppercase md:text-6xl">
-          <span aria-hidden className="hazard h-6 w-10" />
-          {t("title")}
-        </h1>
-        <p className="max-w-xl text-sm text-muted-foreground sm:text-right">{t("subtitle")}</p>
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="eyebrow">{t("hero.eyebrow")}</p>
+          <h1 className="mt-2 text-6xl leading-[0.85] font-extrabold uppercase md:text-7xl">{t("title")}</h1>
+        </div>
+        <p className="voice max-w-md text-xl leading-snug text-foreground/70 sm:text-right md:text-2xl">{t("subtitle")}</p>
       </header>
       <Suspense fallback={<SkeletonBlock className="h-[calc(56dvh+3rem)] w-full lg:h-[min(calc(100dvh-10rem),59rem)]" />}>
         <MapData />

@@ -226,7 +226,16 @@
       "magazine": "Cargador más grande"
     },
     "fenceSale": "Venta al perista",
-    "fenceSaleHint": "Lo que te paga el perista por cada versión."
+    "fenceSaleHint": "Lo que te paga el perista por cada versión.",
+    "hero": {
+      "eyebrow": "El armero · {count} armas",
+      "title": "El armero",
+      "tagline": "Cada arma del juego con sus números de verdad: daño, alcance, cadencia y precio.",
+      "records": "Récords del juego",
+      "starters": "Para empezar",
+      "price": "Precio",
+      "open": "Ver ficha"
+    }
   },
   "Compare": {
     "title": "Comparador",
@@ -251,7 +260,14 @@
     "pickerTitle": "Elige armas",
     "pickerChange": "Cambiar armas",
     "pickerHint": "Toca un arma para añadirla o quitarla. Máximo 3.",
-    "full": "Ya tienes 3 armas: quita una para añadir otra."
+    "full": "Ya tienes 3 armas: quita una para añadir otra.",
+    "hero": {
+      "eyebrow": "Comparador de armas",
+      "title": "Cara a <v>cara</v>",
+      "tagline": "Elige hasta tres armas y mira quién gana en cada número."
+    },
+    "vs": "vs",
+    "corner": "Esquina {n}"
   },
   "Heists": {
     "title": "Robos",
@@ -308,7 +324,13 @@
     "allDistricts": "Todas",
     "level": "Nivel {step}",
     "lootLevel": "Botín: nivel {level} de 5",
-    "noGearNeeded": "Sin herramientas"
+    "noGearNeeded": "Sin herramientas",
+    "hero": {
+      "eyebrow": "Robos · Looty Bay",
+      "title": "{count, plural, one {# golpe} other {# golpes}}",
+      "tagline": "De la tienda de la esquina al banco de Looty Bay, ordenados por botín."
+    },
+    "scale": "Barra: botín en escala logarítmica, de {min} a {max}"
   },
   "Players": {
     "title": "Jugadores",
@@ -355,7 +377,11 @@
     "privacy": "Solo usamos datos públicos de Steam. Para salir del ranking, pon tus detalles de juego en privado (Steam → Editar perfil → Privacidad): desaparecerás en la siguiente actualización diaria.",
     "source": "Datos: Steam Web API. Las horas solo existen desde que Steam las cuenta; no hay estadísticas de partida (robos, dinero…) porque el juego no las publica.",
     "trackedCount": "{count} perfiles en seguimiento",
-    "howItGrows": "Steam no publica una lista mundial de jugadores ni de horas, así que nadie puede tener un ranking mundial completo. El nuestro crece solo: cada vez que alguien busca su perfil, añadimos a sus amigos que tienen ROB RUN, han jugado y tienen el perfil público. Cada día también miramos los amigos de los que más juegan."
+    "howItGrows": "Steam no publica una lista mundial de jugadores ni de horas, así que nadie puede tener un ranking mundial completo. El nuestro crece solo: cada vez que alguien busca su perfil, añadimos a sus amigos que tienen ROB RUN, han jugado y tienen el perfil público. Cada día también miramos los amigos de los que más juegan.",
+    "hero": {
+      "eyebrow": "Perfiles de Steam",
+      "title": "¿Cuántas horas <v>llevas robando?</v>"
+    }
   },
   "Servers": {
     "title": "Servidores",
@@ -434,6 +460,14 @@
       "spanHours": "{h} h {m} min",
       "spanMinutes": "{m} min",
       "showMore": "Ver {count} más"
+    },
+    "hero": {
+      "ok": "Looty Bay está <v>en línea.</v>",
+      "warn": "Looty Bay va <v>con problemas.</v>",
+      "down": "Looty Bay está <v>caído.</v>",
+      "unknown": "Looty Bay, <v>sin datos.</v>",
+      "line": "<n>{players}</n> personas jugando ahora. Pico de hoy: <n>{peak}</n>.",
+      "source": "ROB RUN Status"
     }
   },
   "Admin": {
@@ -599,6 +633,14 @@
       "points": "{count, plural, one {# punto} other {# puntos}}",
       "street": "En la calle",
       "showAll": "Ver los {count} puntos en el mapa"
+    },
+    "hero": {
+      "eyebrow": "Catálogo · {count} objetos",
+      "title": "El botín",
+      "tagline": "Todo lo que se puede robar en Looty Bay y lo que paga el perista por cada pieza.",
+      "featured": "Lote destacado",
+      "fencePays": "El perista paga",
+      "lot": "Lote {n}"
     }
   },
   "Ticker": {
@@ -725,6 +767,9 @@
       "services": "Hospital y salidas",
       "parking": "Aparcamientos",
       "atms": "Cajeros"
+    },
+    "hero": {
+      "eyebrow": "Looty Bay"
     }
   }
 }

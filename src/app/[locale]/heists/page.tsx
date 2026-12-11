@@ -21,21 +21,28 @@ async function Heists() {
   if (!result.ok) return <LoadError />;
   if (result.data.length === 0) {
     return (
-      <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{t("empty")}</p>
+      <p className="border border-dashed p-8 text-center text-sm text-muted-foreground">{t("empty")}</p>
     );
   }
   return <HeistsList heists={result.data} />;
 }
 
 export default async function HeistsPage() {
-  const [t, tc] = await Promise.all([getTranslations("Heists"), getTranslations("Common")]);
+  const [t, tc, heists] = await Promise.all([getTranslations("Heists"), getTranslations("Common"), getHeists()]);
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 md:py-14">
-      <PageHeader title={t("title")} subtitle={t("subtitle")} image="/backgrounds/heists.webp" navKey="heists" />
-      <QuickGuide beginner={t.raw("tips.beginner") as string[]} veteran={t.raw("tips.veteran") as string[]} />
+    <div>
+      <PageHeader
+        image="/backgrounds/heists.webp"
+        navKey="heists"
+        eyebrow={t("hero.eyebrow")}
+        title={t("hero.title", { count: heists.ok ? heists.data.length : 0 })}
+        subtitle={t("hero.tagline")}
+      />
+      <div className="mx-auto flex max-w-7xl flex-col gap-14 px-4 py-12 md:py-16">
       <Suspense fallback={<SkeletonBlock className="h-96" />}>
         <Heists />
       </Suspense>
+      <QuickGuide beginner={t.raw("tips.beginner") as string[]} veteran={t.raw("tips.veteran") as string[]} />
       <MoreInfo>
         <p>{t("glossary.loot")}</p>
         <p>{t("glossary.time")}</p>
@@ -52,6 +59,7 @@ export default async function HeistsPage() {
         </p>
         <p>{tc("gameVersion", { version: GAME_DATA_VERSION })}</p>
       </SourcesNote>
+      </div>
     </div>
   );
 }

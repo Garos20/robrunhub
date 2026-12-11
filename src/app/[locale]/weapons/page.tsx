@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { ScaleIcon } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { LoadError } from "@/components/common/load-error";
 import { MoreInfo } from "@/components/common/more-info";
@@ -8,7 +8,6 @@ import { PageHeader } from "@/components/common/page-header";
 import { QuickGuide } from "@/components/common/quick-guide";
 import { SkeletonBlock } from "@/components/common/skeleton-block";
 import { ExternalLink, SourcesNote } from "@/components/common/sources-note";
-import { Button } from "@/components/ui/button";
 import { WeaponHighlights } from "@/components/weapons/weapon-highlights";
 import { WeaponsBrowser } from "@/components/weapons/weapons-browser";
 import { Link } from "@/i18n/navigation";
@@ -24,49 +23,50 @@ async function WeaponsList() {
   const [t, result] = await Promise.all([getTranslations("Weapons"), getWeapons()]);
   if (!result.ok) return <LoadError />;
   if (result.data.length === 0) {
-    return (
-      <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{t("empty")}</p>
-    );
+    return <p className="border border-dashed p-8 text-center text-sm text-muted-foreground">{t("empty")}</p>;
   }
-  return (
-    <div className="flex flex-col gap-8">
-      <WeaponHighlights weapons={result.data} />
-      <WeaponsBrowser weapons={result.data} />
-    </div>
-  );
+  return <WeaponsBrowser weapons={result.data} />;
 }
 
 export default async function WeaponsPage() {
-  const [t, tc] = await Promise.all([getTranslations("Weapons"), getTranslations("Common")]);
+  const [t, tc, weapons] = await Promise.all([getTranslations("Weapons"), getTranslations("Common"), getWeapons()]);
+  const list = weapons.ok ? weapons.data : [];
   const glossary = ["dps", "damage", "pellets", "range", "tier"] as const;
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 md:py-14">
+    <div>
       <PageHeader
         image="/backgrounds/weapons.webp"
         navKey="weapons"
-        title={t("title")}
-        subtitle={t("subtitle")}
+        eyebrow={t("hero.eyebrow", { count: list.length })}
+        title={t("hero.title")}
+        subtitle={t("hero.tagline")}
+        aside={list.length > 0 ? <WeaponHighlights weapons={list} /> : undefined}
         actions={
-          <Button variant="outline" render={<Link href="/compare" />} nativeButton={false}>
-            <ScaleIcon />
+          <Link
+            href="/compare"
+            className="group inline-flex items-center gap-2 border-b border-foreground/40 pb-1 font-heading text-lg font-semibold tracking-[0.12em] uppercase transition-colors hover:border-primary hover:text-primary"
+          >
             {t("compare")}
-          </Button>
+            <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+          </Link>
         }
       />
-      <Suspense fallback={<SkeletonBlock className="h-96" />}>
-        <WeaponsList />
-      </Suspense>
-      <QuickGuide beginner={t.raw("tips.beginner") as string[]} veteran={t.raw("tips.veteran") as string[]} />
-      <MoreInfo>
-        {glossary.map((k) => (
-          <p key={k}>{t(`glossary.${k}`)}</p>
-        ))}
-        <p>{t("mkNote")}</p>
-      </MoreInfo>
-      <SourcesNote>
-        <p>{t.rich("sources", { wiki: (c) => <ExternalLink href={ROBRUNWIKI_URL}>{c}</ExternalLink> })}</p>
-        <p>{tc("gameVersion", { version: GAME_DATA_VERSION })}</p>
-      </SourcesNote>
+      <div className="mx-auto flex max-w-7xl flex-col gap-14 px-4 py-12 md:py-16">
+        <Suspense fallback={<SkeletonBlock className="h-96" />}>
+          <WeaponsList />
+        </Suspense>
+        <QuickGuide beginner={t.raw("tips.beginner") as string[]} veteran={t.raw("tips.veteran") as string[]} />
+        <MoreInfo>
+          {glossary.map((k) => (
+            <p key={k}>{t(`glossary.${k}`)}</p>
+          ))}
+          <p>{t("mkNote")}</p>
+        </MoreInfo>
+        <SourcesNote>
+          <p>{t.rich("sources", { wiki: (c) => <ExternalLink href={ROBRUNWIKI_URL}>{c}</ExternalLink> })}</p>
+          <p>{tc("gameVersion", { version: GAME_DATA_VERSION })}</p>
+        </SourcesNote>
+      </div>
     </div>
   );
 }

@@ -1,10 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { PlusIcon, SparklesIcon, TrophyIcon, XIcon } from "lucide-react";
+import { PlusIcon, TrophyIcon, XIcon } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
-import { StatBar } from "@/components/game/stat-bar";
+import { useFormatter, useTranslations } from "next-intl";
 import { StatValue } from "@/components/game/stat-value";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import {
@@ -106,75 +105,62 @@ export function WeaponCompare({ weapons }: { weapons: Weapon[] }) {
   const wins = chosen.map((v) => MARK_STATS.filter((s) => isBest(v, s)).length);
   const topWins = Math.max(0, ...wins);
 
+  const format = useFormatter();
+  const align = (i: number) =>
+    chosen.length === 1 ? "items-start text-left" : i === 0 ? "items-start text-left" : i === chosen.length - 1 ? "items-end text-right" : "items-center text-center";
+
   return (
-    <div className="flex flex-col gap-8">
-      {/* Huecos seleccionados: también hacen de leyenda (color + número) */}
-      <div className="grid gap-3 sm:grid-cols-3">
-        {SLOTS.map((i) => {
-          const v = chosen[i];
-          const color = SLOT_COLORS[i];
-          if (!v) {
+    <div className="flex flex-col gap-14">
+      {/* Cartel de combate: las armas elegidas, separadas por «vs» */}
+      {chosen.length === 0 ? (
+        <a href="#weapon-picker" className="voice block border-y py-16 text-center text-4xl text-muted-foreground transition-colors hover:text-primary md:text-5xl">
+          {t("pickerTitle")} →
+        </a>
+      ) : (
+        <div className="relative grid items-start gap-y-10 border-b pb-12" style={{ gridTemplateColumns: `repeat(${chosen.length}, minmax(0, 1fr))` }}>
+          {chosen.map((v, i) => {
+            const color = SLOT_COLORS[i];
+            const marks = sortedMarks(v.weapon);
             return (
-              <a
-                key={`empty-${i}`}
-                href="#weapon-picker"
-                className="flex min-h-20 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed sm:min-h-36 text-sm text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
-              >
-                <span className="flex size-9 items-center justify-center rounded-full border-2 border-dashed">
-                  <PlusIcon className="size-4" aria-hidden />
-                </span>
-                {t("addWeapon")}
-              </a>
-            );
-          }
-          const marks = sortedMarks(v.weapon);
-          return (
-            <div
-              key={v.weapon.id}
-              className="relative flex flex-col gap-2 overflow-hidden hud-panel p-4 sm:min-h-36 sm:gap-3"
-              style={{ boxShadow: `inset 0 3px 0 ${color}` }}
-            >
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -top-10 -right-10 size-32 rounded-full opacity-15 blur-2xl"
-                style={{ backgroundColor: color }}
-              />
-              <div className="flex items-start justify-between gap-2">
-                <span
-                  className="flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
-                  style={{ backgroundColor: color }}
-                >
-                  {i + 1}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => toggle(v.weapon)}
-                  className="rounded-full p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
-                  aria-label={t("remove", { name: v.weapon.name_en })}
-                >
-                  <XIcon className="size-4" />
-                </button>
-              </div>
-              <GameImage
-                src={v.mark.image_url ?? v.weapon.image_url}
-                alt={v.weapon.name_en}
-                className="absolute top-2 right-10 size-16 sm:static sm:size-24 sm:self-center"
-                fallback={<WeaponIcon category={v.weapon.category} className="hidden h-10 w-28 self-center sm:block" />}
-              />
-              <div className="flex items-end justify-between gap-2">
-                <div className="min-w-0">
-                  <Link
-                    href={`/weapons/${v.weapon.slug}`}
-                    className="block truncate font-heading text-xl tracking-wide uppercase hover:text-primary"
+              <div key={v.weapon.id} className={cn("relative flex min-w-0 flex-col gap-2", align(i), chosen.length > 1 && i > 0 && "md:pl-6", i < chosen.length - 1 && "md:pr-6")}>
+                {i > 0 && (
+                  <span aria-hidden className="voice absolute top-[3.2rem] -left-3 hidden -translate-x-1/2 text-5xl text-muted-foreground md:block lg:text-7xl">
+                    {t("vs")}
+                  </span>
+                )}
+                <span className="eyebrow flex items-center gap-2" style={{ color }}>
+                  <span className="size-1.5 rounded-full" style={{ backgroundColor: color }} aria-hidden />
+                  {t("corner", { n: i + 1 })}
+                  <button
+                    type="button"
+                    onClick={() => toggle(v.weapon)}
+                    className="ml-1 text-muted-foreground transition-colors hover:text-foreground"
+                    aria-label={t("remove", { name: v.weapon.name_en })}
                   >
-                    {v.weapon.name_en}
-                  </Link>
-                  <p className="text-xs text-muted-foreground">
-                    {v.weapon.category ? tw(`categories.${v.weapon.category}`) : ""}
-                  </p>
-                </div>
+                    <XIcon className="size-3.5" />
+                  </button>
+                </span>
+                <Link
+                  href={`/weapons/${v.weapon.slug}`}
+                  className={cn(
+                    "block max-w-full truncate font-display leading-[0.85] font-extrabold uppercase transition-colors hover:text-primary",
+                    chosen.length === 3 ? "text-4xl md:text-6xl lg:text-7xl" : "text-5xl md:text-7xl lg:text-8xl",
+                  )}
+                >
+                  {v.weapon.name_en}
+                </Link>
+                <span className="eyebrow">
+                  {v.weapon.category ? tw(`categories.${v.weapon.category}`) : ""}
+                  {v.weapon.buy_price !== null && !v.weapon.loot_only && <> · {format.number(v.weapon.buy_price)} $</>}
+                </span>
+                <GameImage
+                  src={v.mark.image_url ?? v.weapon.image_url}
+                  alt=""
+                  className={cn("my-2 h-28 w-56 drop-shadow-[0_30px_40px_rgba(0,0,0,0.9)] md:h-40 md:w-80", i === chosen.length - 1 && chosen.length > 1 && "-scale-x-100")}
+                  fallback={<WeaponIcon category={v.weapon.category} className="my-6 h-10 w-40 text-muted-foreground" />}
+                />
                 {marks.length > 1 && (
-                  <div role="group" aria-label={t("versionLabel")} className="flex shrink-0 rounded-lg bg-muted p-0.5">
+                  <div role="group" aria-label={t("versionLabel")} className="flex gap-4">
                     {marks.map((m) => (
                       <button
                         key={m.mark}
@@ -182,8 +168,8 @@ export function WeaponCompare({ weapons }: { weapons: Weapon[] }) {
                         aria-pressed={m.mark === v.mark.mark}
                         onClick={() => setMark(i, m)}
                         className={cn(
-                          "rounded-md px-2 py-1 text-xs font-semibold transition-colors",
-                          m.mark === v.mark.mark ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
+                          "border-b pb-1 font-mono text-xs transition-colors",
+                          m.mark === v.mark.mark ? "border-current text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
                         )}
                       >
                         Mk{m.mark}
@@ -192,130 +178,146 @@ export function WeaponCompare({ weapons }: { weapons: Weapon[] }) {
                   </div>
                 )}
               </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      )}
 
       {/* Ideas rápidas */}
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1 text-sm text-muted-foreground">
-          <SparklesIcon className="size-4 text-primary" aria-hidden />
-          {t("ideas")}
-        </span>
+      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
+        <span className="eyebrow">{t("ideas")}</span>
         {PRESETS.map((p) => (
           <button
             key={p.id}
             type="button"
             onClick={() => setKeys([...p.keys])}
-            className="font-heading font-semibold tracking-wider uppercase border bg-card px-3 py-1 text-sm transition-colors hover:border-primary/60 hover:text-primary"
+            className="voice text-xl text-foreground/80 transition-colors hover:text-primary md:text-2xl"
           >
             {t(`presets.${p.id}`)}
           </button>
         ))}
+        {chosen.length > 0 && !isFull && (
+          <a href="#weapon-picker" className="eyebrow ml-auto inline-flex items-center gap-1.5 text-foreground hover:text-primary">
+            <PlusIcon className="size-3.5" aria-hidden />
+            {t("addWeapon")}
+          </a>
+        )}
       </div>
 
       {chosen.length >= 2 && (
-        <section aria-labelledby="compare-results" className="flex flex-col gap-4">
+        <section aria-labelledby="compare-results" className="flex flex-col">
           <h2 id="compare-results" className="sr-only">
             {t("results")}
           </h2>
-          {/* Resumen: quién gana más estadísticas */}
-          <div className="flex flex-wrap gap-2">
+          {/* Quién gana más estadísticas */}
+          <p className="mb-8 flex flex-wrap gap-x-8 gap-y-2">
             {chosen.map((v, i) => (
-              <span
-                key={v.key}
-                className={cn(
-                  "inline-flex items-center gap-2 font-heading font-semibold tracking-wider uppercase border px-3 py-1.5 text-sm",
-                  wins[i] === topWins && topWins > 0 && "border-primary/60 bg-accent",
-                )}
-              >
-                <span className="size-2.5 rounded-full" style={{ backgroundColor: SLOT_COLORS[i] }} aria-hidden />
-                <span className="font-medium">
-                  {v.weapon.name_en} Mk{v.mark.mark}
+              <span key={v.key} className="voice inline-flex items-center gap-2 text-2xl">
+                <span className="size-2 rounded-full" style={{ backgroundColor: SLOT_COLORS[i] }} aria-hidden />
+                <span className={cn(wins[i] === topWins && topWins > 0 ? "text-foreground" : "text-muted-foreground")}>
+                  {v.weapon.name_en} {t("wins", { count: wins[i] })}
                 </span>
-                <span className="text-muted-foreground">{t("wins", { count: wins[i] })}</span>
-                {wins[i] === topWins && topWins > 0 && <TrophyIcon className="size-3.5 text-primary" aria-hidden />}
+                {wins[i] === topWins && topWins > 0 && <TrophyIcon className="size-4 text-primary" aria-hidden />}
               </span>
             ))}
-          </div>
+          </p>
 
-          <div className="grid gap-3 sm:grid-cols-2">
-            {MARK_STATS.map((s) => (
-              <div key={s} className="hud-panel p-4">
-                <div className="mb-3 flex items-baseline justify-between gap-2">
-                  <h3 className="font-sans text-sm font-semibold tracking-normal normal-case">{tw(`statLabels.${s}`)}</h3>
-                  {!HIGHER_IS_BETTER[s] && <span className="text-xs text-muted-foreground">{t("lowerBetter")}</span>}
+          <div className="border-t">
+            {MARK_STATS.map((s) => {
+              const cells = chosen.map((v, i) => {
+                const lootOnly = v.weapon.loot_only && s === "research_cost";
+                const value = lootOnly ? null : comparableStat(v.weapon, v.mark, s);
+                const pct = value === null || maxima[s] <= 0 ? 0 : Math.max(2, Math.min(100, (value / maxima[s]) * 100));
+                const content = lootOnly ? (
+                  <span className="text-base text-muted-foreground">{tw("lootOnly")}</span>
+                ) : (
+                  <StatValue stat={s} value={markStat(v.weapon, v.mark, s)} pellets={v.weapon.pellets} />
+                );
+                return { v, i, pct, content, win: isBest(v, s) };
+              });
+              const label = (
+                <span className="flex flex-col items-center text-center">
+                  <span className="eyebrow text-foreground">{tw(`statLabels.${s}`)}</span>
+                  {!HIGHER_IS_BETTER[s] && <span className="mt-1 font-mono text-[10px] text-muted-foreground">{t("lowerBetter")}</span>}
+                </span>
+              );
+              const valueClass = (win: boolean) =>
+                cn("font-display text-3xl leading-none font-bold tabular-nums md:text-4xl", !win && "text-foreground/55");
+
+              // Dos armas: tira y afloja desde el centro
+              if (chosen.length === 2) {
+                const [a, b] = cells;
+                return (
+                  <div key={s} className="grid grid-cols-[1fr_6.5rem_1fr] items-center gap-3 border-b py-5 md:grid-cols-[1fr_10rem_1fr] md:gap-6">
+                    <div className="flex items-center justify-end gap-4">
+                      <span className={valueClass(a.win)} style={a.win ? { color: SLOT_COLORS[0] } : undefined}>
+                        {a.content}
+                      </span>
+                      <span className="hidden h-[3px] w-full max-w-72 justify-end sm:flex">
+                        <span className="h-full transition-[width] duration-500" style={{ width: `${a.pct.toFixed(2)}%`, backgroundColor: a.win ? SLOT_COLORS[0] : "oklch(1 0 0 / 0.25)" }} />
+                      </span>
+                    </div>
+                    {label}
+                    <div className="flex items-center gap-4">
+                      <span className="hidden h-[3px] w-full max-w-72 sm:flex">
+                        <span className="h-full transition-[width] duration-500" style={{ width: `${b.pct.toFixed(2)}%`, backgroundColor: b.win ? SLOT_COLORS[1] : "oklch(1 0 0 / 0.25)" }} />
+                      </span>
+                      <span className={valueClass(b.win)} style={b.win ? { color: SLOT_COLORS[1] } : undefined}>
+                        {b.content}
+                      </span>
+                    </div>
+                  </div>
+                );
+              }
+              // Tres armas: una columna por arma
+              return (
+                <div key={s} className="grid grid-cols-[6rem_repeat(3,minmax(0,1fr))] items-center gap-4 border-b py-5 md:grid-cols-[10rem_repeat(3,minmax(0,1fr))] md:gap-8">
+                  {label}
+                  {cells.map((c) => (
+                    <div key={c.v.key} className="min-w-0">
+                      <span className={valueClass(c.win)} style={c.win ? { color: SLOT_COLORS[c.i] } : undefined}>
+                        {c.content}
+                      </span>
+                      <span className="mt-3 block h-[3px] bg-white/10">
+                        <span className="block h-full transition-[width] duration-500" style={{ width: `${c.pct.toFixed(2)}%`, backgroundColor: c.win ? SLOT_COLORS[c.i] : "oklch(1 0 0 / 0.25)" }} />
+                      </span>
+                    </div>
+                  ))}
                 </div>
-                <div className="flex flex-col gap-3">
-                  {chosen.map((v, i) => {
-                    const lootOnly = v.weapon.loot_only && s === "research_cost";
-                    const raw = markStat(v.weapon, v.mark, s);
-                    const win = isBest(v, s);
-                    return (
-                      <div key={v.key} className="flex items-center gap-3">
-                        <span
-                          className="flex size-5 shrink-0 items-center justify-center rounded-full text-[0.65rem] font-bold text-white"
-                          style={{ backgroundColor: SLOT_COLORS[i] }}
-                          aria-label={v.weapon.name_en}
-                        >
-                          {i + 1}
-                        </span>
-                        <StatBar
-                          className="flex-1"
-                          value={lootOnly ? null : comparableStat(v.weapon, v.mark, s)}
-                          max={maxima[s]}
-                          color={SLOT_COLORS[i]}
-                          title={`${v.weapon.name_en} Mk${v.mark.mark}`}
-                        />
-                        <span className="flex w-28 shrink-0 items-center justify-end gap-1 text-right text-sm">
-                          {lootOnly ? (
-                            <span className="text-xs text-muted-foreground">{tw("lootOnly")}</span>
-                          ) : (
-                            <span className={cn(win && "font-semibold")}>
-                              <StatValue stat={s} value={raw} pellets={v.weapon.pellets} />
-                            </span>
-                          )}
-                          {win && <TrophyIcon className="size-3.5 text-primary" aria-label={t("best")} />}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
-          <p className="text-xs text-muted-foreground">{t("scaleHint")}</p>
+          <p className="mt-4 font-mono text-xs text-muted-foreground">{t("scaleHint")}</p>
         </section>
       )}
 
-      {/* Selector visual de armas */}
-      <section id="weapon-picker" aria-labelledby="picker-title" className="scroll-mt-24 flex flex-col gap-4">
-        <div className="flex flex-col gap-1">
-          <h2 id="picker-title" className="text-lg font-semibold uppercase">
-            {chosen.length >= 2 ? t("pickerChange") : t("pickerTitle")}
-          </h2>
-          <p className="text-sm text-muted-foreground">{isFull ? t("full") : t("pickerHint")}</p>
+      {/* Selector de armas: rejilla de líneas finas */}
+      <section id="weapon-picker" aria-labelledby="picker-title" className="flex scroll-mt-24 flex-col gap-6">
+        <div className="flex flex-col gap-2 border-b pb-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 id="picker-title" className="font-display text-4xl leading-none font-extrabold uppercase md:text-5xl">
+              {chosen.length >= 2 ? t("pickerChange") : t("pickerTitle")}
+            </h2>
+            <p className="voice mt-2 text-xl text-muted-foreground">{isFull ? t("full") : t("pickerHint")}</p>
+          </div>
+          <div className="flex gap-6 overflow-x-auto [scrollbar-width:none]" role="group" aria-label={tw("category")}>
+            {(["all", ...categories] as const).map((c) => (
+              <button
+                key={c}
+                type="button"
+                aria-pressed={filter === c}
+                onClick={() => setFilter(c)}
+                className={cn(
+                  "eyebrow shrink-0 border-b-2 pb-1 transition-colors",
+                  filter === c ? "border-primary text-foreground" : "border-transparent hover:text-foreground",
+                )}
+              >
+                {c === "all" ? tw("allCategories") : tw(`categories.${c}`)}
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-wrap gap-2" role="group" aria-label={tw("category")}>
-          {(["all", ...categories] as const).map((c) => (
-            <button
-              key={c}
-              type="button"
-              aria-pressed={filter === c}
-              onClick={() => setFilter(c)}
-              className={cn(
-                "font-heading font-semibold tracking-wider uppercase border px-3 py-1 text-sm transition-colors",
-                filter === c
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:border-primary/50 hover:text-foreground",
-              )}
-            >
-              {c === "all" ? tw("allCategories") : tw(`categories.${c}`)}
-            </button>
-          ))}
-        </div>
-        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        <ul className="grid grid-cols-2 border-t border-l sm:grid-cols-3 lg:grid-cols-6">
           {sorted
             .filter((w) => filter === "all" || w.category === filter)
             .map((w) => {
@@ -323,39 +325,33 @@ export function WeaponCompare({ weapons }: { weapons: Weapon[] }) {
               const active = slot >= 0;
               const disabled = !active && isFull;
               return (
-                <li key={w.id}>
+                <li key={w.id} className="border-r border-b">
                   <button
                     type="button"
                     onClick={() => toggle(w)}
                     disabled={disabled}
                     aria-pressed={active}
                     className={cn(
-                      "relative flex w-full flex-col items-center gap-2 hud-panel px-2 pt-4 pb-3 transition-all",
-                      active ? "border-transparent" : "hover:-translate-y-0.5 hover:border-primary/50",
-                      disabled && "cursor-not-allowed opacity-40 hover:translate-y-0 hover:border-border",
+                      "relative flex w-full flex-col items-center gap-2 px-3 pt-5 pb-4 transition-colors",
+                      active ? "bg-white/[0.04]" : "hover:bg-white/[0.025]",
+                      disabled && "cursor-not-allowed opacity-35 hover:bg-transparent",
                     )}
-                    style={active ? { boxShadow: `0 0 0 2px ${SLOT_COLORS[slot]}` } : undefined}
+                    style={active ? { boxShadow: `inset 0 2px 0 ${SLOT_COLORS[slot]}` } : undefined}
                   >
                     {active && (
-                      <span
-                        className="absolute top-1.5 left-1.5 flex size-5 items-center justify-center rounded-full text-[0.65rem] font-bold text-white"
-                        style={{ backgroundColor: SLOT_COLORS[slot] }}
-                      >
+                      <span className="eyebrow absolute top-2 left-3 text-[0.6rem]" style={{ color: SLOT_COLORS[slot] }}>
                         {slot + 1}
                       </span>
                     )}
                     <GameImage
                       src={w.image_url}
                       alt=""
-                      className={cn("size-16 transition-transform", active ? "scale-110" : "opacity-80")}
-                      fallback={
-                        <WeaponIcon
-                          category={w.category}
-                          className={cn("h-7 w-20", active ? "text-foreground" : "text-muted-foreground")}
-                        />
-                      }
+                      className={cn("h-14 w-28 transition-transform", active ? "scale-110" : "opacity-75")}
+                      fallback={<WeaponIcon category={w.category} className={cn("h-7 w-20", active ? "text-foreground" : "text-muted-foreground")} />}
                     />
-                    <span className="font-heading text-sm tracking-wide uppercase">{w.name_en}</span>
+                    <span className={cn("font-display text-lg font-bold tracking-wide uppercase", active ? "text-foreground" : "text-foreground/80")}>
+                      {w.name_en}
+                    </span>
                   </button>
                 </li>
               );

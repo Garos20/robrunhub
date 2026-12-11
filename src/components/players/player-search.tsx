@@ -1,12 +1,11 @@
 "use client";
 
 import { useActionState } from "react";
-import { SearchIcon } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { lookupPlayer, type LookupState } from "@/app/[locale]/players/actions";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 
+/** Buscador de perfiles: una sola línea grande, sin caja. */
 export function PlayerSearch() {
   const t = useTranslations("Players");
   const locale = useLocale();
@@ -15,37 +14,37 @@ export function PlayerSearch() {
   });
 
   return (
-    <form action={action} className="flex flex-col gap-3 hud-panel p-5">
+    <form action={action} className="mt-10 max-w-2xl">
       <input type="hidden" name="locale" value={locale} />
-      <label htmlFor="player-q" className="text-sm font-medium">
+      <label htmlFor="player-q" className="sr-only">
         {t("searchLabel")}
       </label>
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <div className="relative flex-1">
-          <SearchIcon
-            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
-            aria-hidden
-          />
-          <Input
-            id="player-q"
-            name="q"
-            required
-            autoComplete="off"
-            spellCheck={false}
-            placeholder={t("searchPlaceholder")}
-            aria-describedby="player-q-hint"
-            className="h-10 pl-9"
-          />
-        </div>
-        <Button type="submit" size="lg" disabled={pending} className="h-10">
+      <div className="flex items-end gap-4 border-b-2 border-foreground/60 pb-3 transition-colors focus-within:border-primary">
+        <input
+          id="player-q"
+          name="q"
+          required
+          autoComplete="off"
+          spellCheck={false}
+          enterKeyHint="search"
+          placeholder={t("searchPlaceholder")}
+          aria-describedby="player-q-hint"
+          className="min-w-0 flex-1 bg-transparent text-xl outline-none placeholder:text-muted-foreground md:text-2xl"
+        />
+        <button
+          type="submit"
+          disabled={pending}
+          className="group inline-flex shrink-0 items-center gap-2 font-heading text-lg font-semibold tracking-[0.14em] uppercase transition-colors hover:text-primary disabled:opacity-60"
+        >
           {pending ? t("searching") : t("search")}
-        </Button>
+          <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+        </button>
       </div>
-      <p id="player-q-hint" className="text-xs break-words text-muted-foreground">
+      <p id="player-q-hint" className="mt-3 font-mono text-xs break-words text-muted-foreground">
         {t("searchHint")}
       </p>
       {state.status === "error" && (
-        <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm">
+        <p role="alert" className="mt-4 border-l-2 border-danger pl-3 text-sm">
           {t(`errors.${state.code}`)}
         </p>
       )}

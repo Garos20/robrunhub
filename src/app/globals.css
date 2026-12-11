@@ -10,7 +10,9 @@
   --font-sans: var(--font-barlow);
   --font-mono: var(--font-jetbrains);
   --font-heading: var(--font-barlow-condensed);
-  --font-display: var(--font-stencil);
+  --font-display: var(--font-barlow-condensed);
+  --font-stencil: var(--font-stencil-face);
+  --font-serif: var(--font-instrument);
   --color-hazard: var(--hazard);
   --color-danger: var(--danger);
   --color-ok: var(--ok);
@@ -89,9 +91,9 @@
   --danger: oklch(0.63 0.21 27);
   --ok: oklch(0.74 0.16 152);
   /* Comparador: 3 colores validados para daltonismo sobre la tarjeta oscura */
-  --slot-1: #d28e05;
-  --slot-2: #338ced;
-  --slot-3: #e24d8b;
+  --slot-1: oklch(0.8 0.15 78);
+  --slot-2: oklch(0.78 0.07 240);
+  --slot-3: oklch(0.72 0.13 20);
   --sidebar: oklch(0.16 0.005 60);
   --sidebar-foreground: oklch(0.96 0.005 80);
   --sidebar-primary: oklch(0.8 0.15 78);
@@ -128,11 +130,7 @@
 @layer base {
   body {
     background-color: var(--background);
-    background-image:
-      radial-gradient(ellipse 70% 45% at 50% -8%, oklch(0.8 0.15 78 / 0.07), transparent 70%),
-      linear-gradient(oklch(1 0 0 / 0.022) 1px, transparent 1px),
-      linear-gradient(90deg, oklch(1 0 0 / 0.022) 1px, transparent 1px);
-    background-size: 100% 100%, 56px 56px, 56px 56px;
+    background-image: radial-gradient(ellipse 70% 45% at 50% -8%, oklch(0.8 0.15 78 / 0.05), transparent 70%);
     background-attachment: fixed;
   }
   /* Grano de película por encima de todo (no capta clics) */
@@ -146,7 +144,7 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   h1 {
-    @apply font-display tracking-normal;
+    @apply font-display tracking-tight;
   }
   ::selection {
     background: var(--primary);
@@ -154,26 +152,12 @@
   }
 }
 
-/* Panel con la esquina superior derecha cortada, marca ámbar arriba a la izquierda
- * y escuadra abajo a la izquierda. */
+/* Panel editorial: línea fina y fondo apenas más claro que la página (sin adornos). */
 @layer components {
   .hud-panel {
-    --cut: 14px;
-    --mark: var(--primary);
     position: relative;
     border: 1px solid var(--border);
-    background-color: var(--panel-bg, var(--card));
-    background-origin: border-box;
-    background-image:
-      linear-gradient(to bottom left, transparent calc(50% - 1px), oklch(1 0 0 / 0.16) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
-      linear-gradient(var(--mark) 0 0),
-      linear-gradient(var(--mark) 0 0),
-      linear-gradient(var(--mark) 0 0),
-      linear-gradient(180deg, oklch(1 0 0 / 0.025), transparent 40%);
-    background-size: var(--cut) var(--cut), 28px 2px, 2px 12px, 12px 2px, 100% 100%;
-    background-position: top right, top left, bottom left, bottom left, 0 0;
-    background-repeat: no-repeat;
-    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+    background-color: var(--panel-bg, oklch(1 0 0 / 0.018));
     &:focus-visible {
       outline-offset: -3px;
     }
@@ -260,4 +244,26 @@
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
+}
+
+/* Rótulo editorial: condensada, mayúsculas muy espaciadas y gris */
+@layer components {
+  .eyebrow {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+}
+
+/* Frase con voz: serif en cursiva */
+@utility voice {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
 }

@@ -67,7 +67,7 @@ export async function SiteFooter() {
       </div>
       <p
         aria-hidden
-        className="pointer-events-none absolute right-0 -bottom-[0.18em] left-0 text-center font-display text-[22vw] leading-none font-black text-foreground/[0.025] uppercase select-none"
+        className="pointer-events-none absolute right-0 -bottom-[0.18em] left-0 text-center font-stencil text-[22vw] leading-none font-black text-foreground/[0.025] uppercase select-none"
       >
         {t("watermark")}
       </p>

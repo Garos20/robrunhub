@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { MoreInfo } from "@/components/common/more-info";
-import { PageHeader } from "@/components/common/page-header";
+import { PageHeader, Voice } from "@/components/common/page-header";
 import { SectionTitle } from "@/components/common/section-title";
 import { SkeletonBlock } from "@/components/common/skeleton-block";
 import { PlayerSearch } from "@/components/players/player-search";
@@ -22,9 +22,16 @@ async function RankingPage({ searchParams }: Pick<PageProps<"/[locale]/players">
 export default async function PlayersPage({ searchParams }: PageProps<"/[locale]/players">) {
   const t = await getTranslations("Players");
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-10 px-4 py-10 md:py-14">
-      <PageHeader title={t("title")} subtitle={t("subtitle")} image="/backgrounds/players.webp" navKey="players" />
-      <PlayerSearch />
+    <div>
+      <PageHeader
+        image="/backgrounds/players.webp"
+        navKey="players"
+        eyebrow={t("hero.eyebrow")}
+        title={<span className="block max-w-5xl text-[clamp(3rem,8vw,7.5rem)]">{t.rich("hero.title", { v: (c) => <Voice className="block">{c}</Voice> })}</span>}
+      >
+        <PlayerSearch />
+      </PageHeader>
+      <div className="mx-auto flex max-w-6xl flex-col gap-14 px-4 py-12 md:py-16">
       <section className="flex flex-col gap-4">
         <div>
           <SectionTitle index="01" title={t("rankingTitle")} />
@@ -40,6 +47,7 @@ export default async function PlayersPage({ searchParams }: PageProps<"/[locale]
         <p>{t("privacy")}</p>
         <p>{t("source")}</p>
       </MoreInfo>
+      </div>
     </div>
   );
 }

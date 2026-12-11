@@ -226,7 +226,16 @@
       "magazine": "Biggest magazine"
     },
     "fenceSale": "Fence price",
-    "fenceSaleHint": "What the fence pays you for each version."
+    "fenceSaleHint": "What the fence pays you for each version.",
+    "hero": {
+      "eyebrow": "The armoury · {count} weapons",
+      "title": "The armoury",
+      "tagline": "Every gun in the game with its real numbers: damage, range, fire rate and price.",
+      "records": "Game records",
+      "starters": "To start with",
+      "price": "Price",
+      "open": "Open"
+    }
   },
   "Compare": {
     "title": "Compare",
@@ -251,7 +260,14 @@
     "pickerTitle": "Pick weapons",
     "pickerChange": "Change weapons",
     "pickerHint": "Tap a weapon to add or remove it. Up to 3.",
-    "full": "You already have 3 weapons: remove one to add another."
+    "full": "You already have 3 weapons: remove one to add another.",
+    "hero": {
+      "eyebrow": "Weapon comparer",
+      "title": "Head to <v>head</v>",
+      "tagline": "Pick up to three guns and see who wins each number."
+    },
+    "vs": "vs",
+    "corner": "Corner {n}"
   },
   "Heists": {
     "title": "Heists",
@@ -308,7 +324,13 @@
     "allDistricts": "All",
     "level": "Level {step}",
     "lootLevel": "Loot: level {level} of 5",
-    "noGearNeeded": "No tools needed"
+    "noGearNeeded": "No tools needed",
+    "hero": {
+      "eyebrow": "Heists · Looty Bay",
+      "title": "{count, plural, one {# heist} other {# heists}}",
+      "tagline": "From the corner shop to the Looty Bay bank, ranked by loot."
+    },
+    "scale": "Bar: loot on a log scale, from {min} to {max}"
   },
   "Players": {
     "title": "Players",
@@ -355,7 +377,11 @@
     "privacy": "We only use public Steam data. To leave the ranking, set your game details to private (Steam → Edit profile → Privacy): you'll disappear at the next daily update.",
     "source": "Data: Steam Web API. Hours only exist since Steam started counting them; there are no match stats (heists, money…) because the game doesn't publish them.",
     "trackedCount": "{count} profiles tracked",
-    "howItGrows": "Steam doesn't publish a worldwide list of players or hours, so nobody can have a complete global ranking. Ours grows by itself: whenever someone searches their profile, we add their friends who own ROB RUN, have played it and have a public profile. Every day we also check the friends of the top players."
+    "howItGrows": "Steam doesn't publish a worldwide list of players or hours, so nobody can have a complete global ranking. Ours grows by itself: whenever someone searches their profile, we add their friends who own ROB RUN, have played it and have a public profile. Every day we also check the friends of the top players.",
+    "hero": {
+      "eyebrow": "Steam profiles",
+      "title": "How many hours <v>have you been robbing?</v>"
+    }
   },
   "Servers": {
     "title": "Servers",
@@ -434,6 +460,14 @@
       "spanHours": "{h} h {m} min",
       "spanMinutes": "{m} min",
       "showMore": "Show {count} more"
+    },
+    "hero": {
+      "ok": "Looty Bay is <v>online.</v>",
+      "warn": "Looty Bay is <v>having trouble.</v>",
+      "down": "Looty Bay is <v>down.</v>",
+      "unknown": "Looty Bay, <v>no data.</v>",
+      "line": "<n>{players}</n> people playing right now. Today’s peak: <n>{peak}</n>.",
+      "source": "ROB RUN Status"
     }
   },
   "Admin": {
@@ -599,6 +633,14 @@
       "points": "{count, plural, one {# spot} other {# spots}}",
       "street": "On the street",
       "showAll": "Show all {count} spots on the map"
+    },
+    "hero": {
+      "eyebrow": "Catalogue · {count} items",
+      "title": "The loot",
+      "tagline": "Everything you can steal in Looty Bay and what the fence pays for each piece.",
+      "featured": "Featured lot",
+      "fencePays": "The fence pays",
+      "lot": "Lot {n}"
     }
   },
   "Ticker": {
@@ -725,6 +767,9 @@
       "services": "Hospital and exits",
       "parking": "Parking",
       "atms": "ATMs"
+    },
+    "hero": {
+      "eyebrow": "Looty Bay"
     }
   }
 }

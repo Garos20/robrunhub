@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Barlow, Barlow_Condensed, Big_Shoulders_Stencil, JetBrains_Mono } from "next/font/google";
+import { Barlow, Barlow_Condensed, Big_Shoulders_Stencil, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -12,9 +12,11 @@ const barlow = Barlow({ variable: "--font-barlow", subsets: ["latin"], weight: [
 const barlowCondensed = Barlow_Condensed({
   variable: "--font-barlow-condensed",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800", "900"],
 });
-const stencil = Big_Shoulders_Stencil({ variable: "--font-stencil", subsets: ["latin"], weight: ["700", "800", "900"] });
+const stencil = Big_Shoulders_Stencil({ variable: "--font-stencil-face", subsets: ["latin"], weight: ["700", "800", "900"] });
+// Voz editorial: frases cortas en cursiva (dirección «noir editorial»).
+const serif = Instrument_Serif({ variable: "--font-instrument", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
 export function generateStaticParams() {
@@ -45,7 +47,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`dark ${barlow.variable} ${barlowCondensed.variable} ${stencil.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`dark ${barlow.variable} ${barlowCondensed.variable} ${stencil.variable} ${serif.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>

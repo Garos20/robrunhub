@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { LoadError } from "@/components/common/load-error";
 import { MoreInfo } from "@/components/common/more-info";
-import { PageHeader } from "@/components/common/page-header";
+import { PageHeader, Voice } from "@/components/common/page-header";
 import { SkeletonBlock } from "@/components/common/skeleton-block";
 import { ExternalLink, SourcesNote } from "@/components/common/sources-note";
 import { WeaponCompare } from "@/components/weapons/weapon-compare";
@@ -20,7 +20,7 @@ async function Comparator() {
   if (!result.ok) return <LoadError />;
   if (result.data.length === 0) {
     return (
-      <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{t("noWeapons")}</p>
+      <p className="border border-dashed p-8 text-center text-sm text-muted-foreground">{t("noWeapons")}</p>
     );
   }
   // La selección se lee de la URL (?w=…) en el cliente.
@@ -34,8 +34,15 @@ export default async function ComparePage() {
     getTranslations("Common"),
   ]);
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 md:py-14">
-      <PageHeader title={t("title")} subtitle={t("subtitle")} image="/backgrounds/weapons.webp" navKey="compare" />
+    <div>
+      <PageHeader
+        image="/backgrounds/weapons.webp"
+        navKey="compare"
+        eyebrow={t("hero.eyebrow")}
+        title={t.rich("hero.title", { v: (c) => <Voice>{c}</Voice> })}
+        subtitle={t("hero.tagline")}
+      />
+      <div className="mx-auto flex max-w-7xl flex-col gap-14 px-4 py-12 md:py-16">
       <Suspense fallback={<SkeletonBlock className="h-40" />}>
         <Comparator />
       </Suspense>
@@ -50,6 +57,7 @@ export default async function ComparePage() {
         <p>{tw.rich("sources", { wiki: (c) => <ExternalLink href={ROBRUNWIKI_URL}>{c}</ExternalLink> })}</p>
         <p>{tc("gameVersion", { version: GAME_DATA_VERSION })}</p>
       </SourcesNote>
+      </div>
     </div>
   );
 }

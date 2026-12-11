@@ -1,10 +1,8 @@
-import { CrosshairIcon, LayersIcon, SparklesIcon, ZapIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { comparableStat, type MarkStat, type Weapon } from "@/lib/types/game";
 import { StatValue } from "@/components/game/stat-value";
-import { WeaponIcon } from "./weapon-icon";
-import { GameImage } from "@/components/game/game-image";
+import { cn } from "@/lib/utils";
 
 /** La mejor versión de cualquier arma en una estadística. */
 function top(weapons: Weapon[], stat: MarkStat) {
@@ -20,71 +18,51 @@ function top(weapons: Weapon[], stat: MarkStat) {
   return best;
 }
 
-/** Fila de destacados: para empezar y récords del juego. Todo se calcula con los datos. */
+/** Récords del juego y armas para empezar, como índice editorial. Todo se calcula con los datos. */
 export async function WeaponHighlights({ weapons }: { weapons: Weapon[] }) {
   const t = await getTranslations("Weapons");
   const starters = weapons.filter((w) => w.beginner_pick);
-  const records = (
-    [
-      { stat: "dps", Icon: ZapIcon },
-      { stat: "range_m", Icon: CrosshairIcon },
-      { stat: "magazine", Icon: LayersIcon },
-    ] as const
-  ).map((r) => ({ ...r, best: top(weapons, r.stat) }));
+  const records = (["dps", "range_m", "magazine"] as const).map((stat) => ({ stat, best: top(weapons, stat) }));
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      {starters.length > 0 && (
-        <div className="flex flex-col gap-2 rounded-2xl border border-primary/40 bg-gradient-to-br from-accent to-card p-4">
-          <p className="inline-flex items-center gap-1.5 text-xs font-medium text-accent-foreground">
-            <SparklesIcon className="size-3.5" aria-hidden />
-            {t("highlights.beginner")}
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {starters.map((w) => (
-              <Link
-                key={w.id}
-                href={`/weapons/${w.slug}`}
-                className="font-heading text-xl tracking-wide uppercase hover:text-primary"
-              >
-                {w.name_en}
+    <div>
+      <p className="eyebrow">{t("hero.records")}</p>
+      <ul className="mt-4 divide-y border-y">
+        {records.map(({ stat, best }, i) =>
+          best ? (
+            <li key={stat}>
+              <Link href={`/weapons/${best.weapon.slug}`} className="group flex items-end justify-between gap-6 py-4">
+                <span className="min-w-0">
+                  <span className="eyebrow block">{t(`highlights.${stat}`)}</span>
+                  <span className="mt-1 block truncate font-display text-3xl leading-none font-bold uppercase transition-colors group-hover:text-primary">
+                    {best.weapon.name_en}
+                    {best.weapon.weapon_marks.length > 1 && (
+                      <span className="ml-2 font-mono text-xs font-normal text-muted-foreground normal-case">Mk{best.mark}</span>
+                    )}
+                  </span>
+                </span>
+                <span
+                  className={cn(
+                    "shrink-0 font-display text-5xl leading-none font-extrabold tabular-nums md:text-6xl",
+                    i === 0 && "text-primary",
+                  )}
+                >
+                  <StatValue stat={stat} value={best.raw} />
+                </span>
               </Link>
-            ))}
-          </div>
-          <p className="text-xs text-muted-foreground">{t("highlights.beginnerHint")}</p>
-        </div>
-      )}
-      {records.map(({ stat, Icon, best }) =>
-        best ? (
-          <Link
-            key={stat}
-            href={`/weapons/${best.weapon.slug}`}
-            className="group relative flex flex-col gap-1 overflow-hidden hud-panel p-4 transition-colors hover:border-primary/50"
-          >
-            <GameImage
-              src={best.weapon.weapon_marks.find((m) => m.mark === best.mark)?.image_url ?? best.weapon.image_url}
-              alt=""
-              className="absolute -right-2 -bottom-3 size-28 opacity-60 transition-all group-hover:scale-105 group-hover:opacity-90"
-              fallback={
-                <WeaponIcon
-                  category={best.weapon.category}
-                  className="absolute -right-3 -bottom-1 h-14 w-36 text-muted/80 transition-colors group-hover:text-accent"
-                />
-              }
-            />
-            <p className="relative inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-              <Icon className="size-3.5 text-primary" aria-hidden />
-              {t(`highlights.${stat}`)}
-            </p>
-            <p className="relative font-heading text-xl tracking-wide uppercase">
-              {best.weapon.name_en}
-              {best.weapon.weapon_marks.length > 1 && <span className="ml-1 text-sm text-muted-foreground">Mk{best.mark}</span>}
-            </p>
-            <p className="relative text-2xl font-bold text-primary">
-              <StatValue stat={stat} value={best.raw} />
-            </p>
-          </Link>
-        ) : null,
+            </li>
+          ) : null,
+        )}
+      </ul>
+      {starters.length > 0 && (
+        <p className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <span className="eyebrow">{t("hero.starters")}</span>
+          {starters.map((w) => (
+            <Link key={w.id} href={`/weapons/${w.slug}`} className="voice text-xl text-foreground/85 hover:text-primary">
+              {w.name_en}
+            </Link>
+          ))}
+        </p>
       )}
     </div>
   );

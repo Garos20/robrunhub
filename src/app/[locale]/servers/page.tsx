@@ -1,9 +1,9 @@
-import { Suspense, type ReactNode } from "react";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ExternalLinkIcon } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { LoadError } from "@/components/common/load-error";
-import { PageHeader } from "@/components/common/page-header";
+import { PageHeader, Voice } from "@/components/common/page-header";
 import { SectionTitle } from "@/components/common/section-title";
 import { SkeletonBlock } from "@/components/common/skeleton-block";
 import { Countdown } from "@/components/servers/countdown";
@@ -25,101 +25,34 @@ const STATE_TONE: Record<ServerStatus["state"], { text: string; dot: string }> =
   unknown: { text: "text-muted-foreground", dot: "bg-muted-foreground" },
 };
 
-function Stat({ label, value, note }: { label: string; value: string; note?: ReactNode }) {
-  return (
-    <div className="flex flex-col gap-1 border-l border-border pl-4">
-      <span className="hud-label">{label}</span>
-      <span className="font-display text-4xl leading-none font-black tabular-nums md:text-5xl">{value}</span>
-      {note && <span className="text-xs text-muted-foreground">{note}</span>}
-    </div>
-  );
-}
-
-async function StatusBoard() {
+/** Pulso del momento: reportes de problemas y la última incidencia, en una línea. */
+async function Pulse() {
   const [t, format, result] = await Promise.all([getTranslations("Servers"), getFormatter(), getServerStatus()]);
   if (!result.ok) return <LoadError />;
   const s = result.data;
-  const tone = STATE_TONE[s.state];
-  const n = (v: number | null) => (v === null ? "—" : format.number(v));
   const dateTime = (iso: string) =>
     format.dateTime(new Date(iso), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
-
   return (
-    <div className="flex flex-col gap-3">
-      {s.stale && <p className="text-sm text-hazard">{t("stale")}</p>}
-      <div className="grid gap-3 lg:grid-cols-3">
-        {/* Estado general */}
-        <section className="hud-panel relative overflow-hidden p-6 md:p-8 lg:col-span-2">
-          <h2 className="hud-label">{t("status")}</h2>
-          <p className={cn("mt-3 flex items-center gap-4 font-display text-6xl leading-none font-black uppercase md:text-8xl", tone.text)}>
-            <span className="relative flex size-5 shrink-0" aria-hidden>
-              <span className={cn("absolute inline-flex size-full animate-ping rounded-full opacity-60", tone.dot)} />
-              <span className={cn("relative inline-flex size-5 rounded-full", tone.dot)} />
-            </span>
-            {t(`states.${s.state}`)}
-          </p>
-          {s.since && <p className="mt-3 font-mono text-xs text-muted-foreground uppercase">{t("since", { date: dateTime(s.since) })}</p>}
-          <div className="mt-8 grid grid-cols-2 gap-6 md:grid-cols-3">
-            <Stat label={t("playersNow")} value={n(s.players)} />
-            <Stat label={t("peak24h")} value={n(s.peak24h)} />
-            <Stat
-              label={t("peakAll")}
-              value={n(s.peakAll)}
-              note={s.peakAllAt ? t("peakAllDate", { date: format.dateTime(new Date(s.peakAllAt), { dateStyle: "medium" }) }) : undefined}
-            />
-          </div>
-        </section>
-
-        {/* Problemas reportados */}
-        <section className="hud-panel flex flex-col gap-3 p-6">
-          <h2 className="hud-label">{t("reports")}</h2>
-          <p className="font-display text-7xl leading-none font-black text-primary tabular-nums glow">{n(s.reportsLast15)}</p>
-          <p className="text-sm text-muted-foreground">{t("reportsWindow")}</p>
-          {s.topReport && (
-            <p className="mt-auto border-t pt-3 text-sm">
-              <span className="hud-label block">{t("topReportLabel")}</span>
-              <span className="mt-1 block font-medium">{s.topReport}</span>
-            </p>
-          )}
-          {s.incident && (
-            <p className="border-t pt-3 text-sm">
-              <span className="hud-label block">{t("lastIncident")}</span>
-              <span className="mt-1 block">{s.incident.title}</span>
-              {s.incident.startedAt && (
-                <span className="mt-0.5 block font-mono text-xs text-muted-foreground">{dateTime(s.incident.startedAt)}</span>
-              )}
-            </p>
-          )}
-        </section>
+    <div className="grid border-y md:grid-cols-[1fr_1.4fr_1.4fr]">
+      <div className="border-b py-6 md:border-b-0 md:pr-8">
+        <p className="eyebrow">{t("reports")}</p>
+        <p className="mt-3 font-mono text-5xl tabular-nums">{s.reportsLast15 === null ? "—" : format.number(s.reportsLast15)}</p>
+        <p className="mt-2 text-sm text-muted-foreground">{t("reportsWindow")}</p>
       </div>
-
-      {/* Regiones: próxima tanda de servidores nuevos */}
-      <div className="grid gap-3 md:grid-cols-2">
-        {(["eu", "us"] as const).map((region) => {
-          const at = s.nextFresh[region];
-          return (
-            <section key={region} className="hud-panel relative overflow-hidden p-6">
-              <span
-                aria-hidden
-                className="pointer-events-none absolute -right-2 -bottom-6 font-display text-[9rem] leading-none font-black text-transparent [-webkit-text-stroke:1px_oklch(1_0_0/0.12)]"
-              >
-                {region.toUpperCase()}
-              </span>
-              <h2 className="hud-label text-foreground">{t(`regions.${region}`)}</h2>
-              <p className="mt-4 hud-label">{t("freshServers")}</p>
-              {at ? (
-                <>
-                  <p className="mt-1 font-display text-5xl leading-none font-black text-primary glow md:text-6xl">
-                    <Countdown target={at} bare />
-                  </p>
-                  <p className="mt-2 font-mono text-xs text-muted-foreground">{dateTime(at)}</p>
-                </>
-              ) : (
-                <p className="mt-1 text-muted-foreground">—</p>
-              )}
-            </section>
-          );
-        })}
+      <div className="border-b py-6 md:border-b-0 md:border-l md:px-8">
+        <p className="eyebrow">{t("topReportLabel")}</p>
+        <p className="voice mt-3 text-3xl">{s.topReport ?? "—"}</p>
+      </div>
+      <div className="py-6 md:border-l md:pl-8">
+        <p className="eyebrow">{t("lastIncident")}</p>
+        {s.incident ? (
+          <>
+            <p className="voice mt-3 text-3xl">{s.incident.title}</p>
+            {s.incident.startedAt && <p className="mt-2 font-mono text-xs text-muted-foreground">{dateTime(s.incident.startedAt)}</p>}
+          </>
+        ) : (
+          <p className="voice mt-3 text-3xl text-muted-foreground">—</p>
+        )}
       </div>
     </div>
   );
@@ -136,8 +69,8 @@ async function History() {
     format.dateTime(new Date(iso), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
 
   return (
-    <div className="grid gap-3 lg:grid-cols-[1.6fr_1fr]">
-      <section className="hud-panel p-6">
+    <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+      <section>
         <h3 className="hud-label">{t("incidents")}</h3>
         {!incidents.ok ? (
           <div className="mt-4">
@@ -163,14 +96,14 @@ async function History() {
         )}
         <p className="mt-5 text-xs text-muted-foreground">{t("incidentsNote")}</p>
       </section>
-      <section className="hud-panel p-6">
+      <section>
         <h3 className="hud-label">{t("recentWipes")}</h3>
         {wipes.ok && wipes.data.length > 0 ? (
           <ul className="mt-5 flex flex-col divide-y divide-border">
             {wipes.data.map((w) => (
               <li key={w} className="flex items-center justify-between py-2 font-mono text-sm">
                 <span>{dateTime(w)}</span>
-                <span aria-hidden className="hazard h-1.5 w-8 opacity-60" />
+                <span aria-hidden className="h-px w-8 bg-primary/60" />
               </li>
             ))}
           </ul>
@@ -189,18 +122,78 @@ async function CommunityList() {
 }
 
 export default async function ServersPage() {
-  const t = await getTranslations("Servers");
-  return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-16 px-4 py-10 md:py-14">
-      <PageHeader title={t("title")} subtitle={t("subtitle")} image="/backgrounds/servers.webp" navKey="servers" />
+  const [t, format, status] = await Promise.all([getTranslations("Servers"), getFormatter(), getServerStatus()]);
+  const st = status.ok ? status.data : null;
+  const state = st?.state ?? "unknown";
+  const tone = STATE_TONE[state];
+  const n = (v: number | null | undefined) => (v === null || v === undefined ? "—" : format.number(v));
+  const dateTime = (iso: string) =>
+    format.dateTime(new Date(iso), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
 
-      <Suspense fallback={<SkeletonBlock className="h-96" />}>
-        <StatusBoard />
+  return (
+    <div>
+      <PageHeader
+        image="/backgrounds/servers.webp"
+        navKey="servers"
+        eyebrow={
+          <span className="inline-flex items-center gap-3">
+            <span className="relative flex size-2" aria-hidden>
+              <span className={cn("absolute inline-flex size-full animate-ping rounded-full opacity-60", tone.dot)} />
+              <span className={cn("relative inline-flex size-2 rounded-full", tone.dot)} />
+            </span>
+            {st?.since ? t("since", { date: dateTime(st.since) }) : t("hero.source")}
+          </span>
+        }
+        title={
+          <span className="block text-[clamp(3rem,8vw,7.5rem)]">
+            {t.rich(`hero.${state}`, { v: (c) => <Voice className={tone.text}>{c}</Voice> })}
+          </span>
+        }
+        subtitle={
+          st && st.players !== null
+            ? t.rich("hero.line", {
+                players: n(st.players),
+                peak: n(st.peak24h),
+                n: (c) => <span className="font-mono text-[0.85em] text-foreground not-italic">{c}</span>,
+              })
+            : undefined
+        }
+      >
+        {st?.stale && <p className="mt-4 text-sm text-hazard">{t("stale")}</p>}
+        {st && (
+          <div className="mt-12 grid border-t sm:grid-cols-3">
+            {(["eu", "us"] as const).map((region, i) => (
+              <div key={region} className={cn("border-b py-6 sm:border-b-0", i > 0 && "sm:border-l sm:pl-8", "sm:pr-8")}>
+                <p className="eyebrow">
+                  {t("freshServers")} · {t(`regions.${region}`)}
+                </p>
+                <p className={cn("mt-3 font-mono text-5xl tracking-tight tabular-nums md:text-6xl", i > 0 && "text-foreground/60")}>
+                  {st.nextFresh[region] ? <Countdown target={st.nextFresh[region]} bare /> : "—"}
+                </p>
+                {st.nextFresh[region] && <p className="mt-2 font-mono text-xs text-muted-foreground">{dateTime(st.nextFresh[region])}</p>}
+              </div>
+            ))}
+            <div className="py-6 sm:border-l sm:pl-8">
+              <p className="eyebrow">{t("peakAll")}</p>
+              <p className="mt-3 font-mono text-5xl tracking-tight text-foreground/60 tabular-nums md:text-6xl">{n(st.peakAll)}</p>
+              {st.peakAllAt && (
+                <p className="mt-2 font-mono text-xs text-muted-foreground">
+                  {t("peakAllDate", { date: format.dateTime(new Date(st.peakAllAt), { dateStyle: "medium" }) })}
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+      </PageHeader>
+
+      <div className="mx-auto flex max-w-7xl flex-col gap-20 px-4 py-12 md:py-16">
+      <Suspense fallback={<SkeletonBlock className="h-40" />}>
+        <Pulse />
       </Suspense>
 
       <section aria-labelledby="servers-lookup">
         <SectionTitle index="01" id="servers-lookup" title={t("lookup.title")} />
-        <div className="hud-panel grid gap-8 p-6 md:p-8 lg:grid-cols-[1fr_1.3fr]">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
           <div className="flex flex-col gap-3 text-sm text-muted-foreground">
             <p className="text-base text-foreground">{t("lookup.intro")}</p>
             <p>{t("lookup.howTo")}</p>
@@ -243,6 +236,7 @@ export default async function ServersPage() {
         </p>
         <p>{t("noServerPopulation")}</p>
       </footer>
+      </div>
     </div>
   );
 }

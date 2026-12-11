@@ -28,10 +28,10 @@ export function StatBar({
           {children && <span className="font-medium text-foreground">{children}</span>}
         </div>
       )}
-      <div className="h-2 overflow-hidden bg-muted">
+      <div className="h-[3px] overflow-hidden bg-white/10">
         <div
           className="h-full transition-[width] duration-500"
-          style={{ width: `${pct}%`, backgroundColor: color }}
+          style={{ width: `${pct.toFixed(2)}%`, backgroundColor: color }}
         />
       </div>
     </div>
