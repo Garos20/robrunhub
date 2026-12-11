@@ -65,17 +65,17 @@
   },
   "Home": {
     "eyebrow": "Community hub",
-    "title": "Everything you need for your next <hl>score</hl>",
-    "subtitle": "Live players, weapons, heists and servers for ROB RUN.",
-    "sectionsTitle": "Pick your target",
+    "title": "Plan your next <hl>heist</hl>",
+    "subtitle": "Live players, loot, heists and the Looty Bay map. All in one place.",
+    "sectionsTitle": "Your tools",
     "weaponsDescription": "All 17 weapons with damage, range and cost.",
     "compareDescription": "Put 2 or 3 weapons head to head.",
     "heistsDescription": "28 heists: loot, time and gear needed.",
     "playersDescription": "Hours played and ranking for any Steam profile.",
     "serversDescription": "Game status and the next wipe.",
     "itemsDescription": "500+ items with their rarity and what the fence pays.",
-    "ctaPrimary": "Browse the loot",
-    "ctaSecondary": "Server status",
+    "ctaPrimary": "Open the map",
+    "ctaSecondary": "Browse the loot",
     "activityTitle": "Activity",
     "video": {
       "credit": "Official trailer · Steam",
@@ -83,12 +83,44 @@
       "pause": "Pause video",
       "mute": "Mute",
       "unmute": "Unmute"
+    },
+    "mapDescription": "Looty Bay in detail: every safe, the loot in each building and where to sell.",
+    "live": {
+      "title": "Right now in ROB RUN"
+    },
+    "why": {
+      "title": "Why it exists",
+      "problem": "ROB RUN info is scattered across patch notes, wikis and Discord screenshots. By the time you find it, it has changed.",
+      "live": {
+        "title": "Live",
+        "text": "Players, peaks and server status, always up to date."
+      },
+      "verified": {
+        "title": "Sourced",
+        "text": "Every number says where it comes from and which game version it is. Anything unknown is marked as pending."
+      },
+      "handy": {
+        "title": "Handy",
+        "text": "Map, comparer and item pages built for your phone too."
+      }
+    },
+    "sources": {
+      "title": "Where the data comes from",
+      "steam": {
+        "name": "Steam",
+        "what": "Players online and official game news."
+      },
+      "status": {
+        "name": "ROB RUN Status",
+        "what": "Server status, player peaks and upcoming fresh servers."
+      },
+      "wiki": {
+        "name": "ROB RUN Wiki",
+        "what": "Items, heists and map positions, used with their permission."
+      },
+      "free": "Free, no account needed. Made by fans.",
+      "version": "Game data from version {version}. It may change with patches."
     }
-  },
-  "LivePlayers": {
-    "title": "Players online now",
-    "hint": "Steam data",
-    "unavailable": "Steam isn't responding right now."
   },
   "PlayerChart": {
     "title": "Players over time",

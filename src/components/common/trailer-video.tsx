@@ -12,12 +12,12 @@ const BUTTON =
   "grid size-9 place-items-center border border-foreground/20 bg-background/50 backdrop-blur transition-colors hover:border-primary hover:text-primary";
 
 // Sin vídeo si la persona pide menos movimiento o ahorro de datos.
-const subscribe = (cb: () => void) => {
+export const subscribeMotion = (cb: () => void) => {
   const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
   mq.addEventListener("change", cb);
   return () => mq.removeEventListener("change", cb);
 };
-const allowVideo = () => {
+export const allowVideo = () => {
   const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
   return !window.matchMedia("(prefers-reduced-motion: reduce)").matches && !saveData;
 };
@@ -39,7 +39,7 @@ export function TrailerVideo({
   controlsClassName?: string;
 }) {
   const t = useTranslations("Home.video");
-  const enabled = useSyncExternalStore(subscribe, allowVideo, () => false);
+  const enabled = useSyncExternalStore(subscribeMotion, allowVideo, () => false);
   const ref = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);

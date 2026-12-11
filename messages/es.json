@@ -65,17 +65,17 @@
   },
   "Home": {
     "eyebrow": "Hub de la comunidad",
-    "title": "Todo lo que necesitas para tu próximo <hl>golpe</hl>",
-    "subtitle": "Jugadores en vivo, armas, robos y servidores de ROB RUN.",
-    "sectionsTitle": "Elige tu objetivo",
+    "title": "Planea tu próximo <hl>golpe</hl>",
+    "subtitle": "Jugadores en vivo, botín, robos y el mapa de Looty Bay. Todo en un sitio.",
+    "sectionsTitle": "Tus herramientas",
     "weaponsDescription": "Las 17 armas con su daño, alcance y coste.",
     "compareDescription": "Pon 2 o 3 armas cara a cara.",
     "heistsDescription": "28 robos: botín, tiempo y equipo necesario.",
     "playersDescription": "Horas jugadas y ranking de cualquier perfil de Steam.",
     "serversDescription": "Estado del juego y próximo wipe.",
     "itemsDescription": "Más de 500 objetos con su rareza y lo que paga el perista.",
-    "ctaPrimary": "Explorar el botín",
-    "ctaSecondary": "Estado de servidores",
+    "ctaPrimary": "Abrir el mapa",
+    "ctaSecondary": "Ver el botín",
     "activityTitle": "Actividad",
     "video": {
       "credit": "Tráiler oficial · Steam",
@@ -83,12 +83,44 @@
       "pause": "Pausar vídeo",
       "mute": "Quitar sonido",
       "unmute": "Activar sonido"
+    },
+    "mapDescription": "Looty Bay al detalle: cada caja fuerte, el botín de cada edificio y dónde vender.",
+    "live": {
+      "title": "Ahora mismo en ROB RUN"
+    },
+    "why": {
+      "title": "Por qué existe",
+      "problem": "La información de ROB RUN está repartida entre parches, wikis y capturas de Discord. Cuando por fin la encuentras, ya ha cambiado.",
+      "live": {
+        "title": "En directo",
+        "text": "Jugadores, picos y estado de los servidores, siempre al día."
+      },
+      "verified": {
+        "title": "Con fuente",
+        "text": "Cada dato dice de dónde sale y de qué versión del juego es. Lo que no se sabe se marca como pendiente."
+      },
+      "handy": {
+        "title": "A mano",
+        "text": "Mapa, comparador y fichas pensados también para el móvil."
+      }
+    },
+    "sources": {
+      "title": "De dónde salen los datos",
+      "steam": {
+        "name": "Steam",
+        "what": "Jugadores conectados y noticias oficiales del juego."
+      },
+      "status": {
+        "name": "ROB RUN Status",
+        "what": "Estado de los servidores, picos de jugadores y próximos servidores nuevos."
+      },
+      "wiki": {
+        "name": "ROB RUN Wiki",
+        "what": "Objetos, robos y las posiciones del mapa, usados con su permiso."
+      },
+      "free": "Gratis y sin cuenta. Hecho por fans.",
+      "version": "Datos del juego de la versión {version}. Pueden cambiar con los parches."
     }
-  },
-  "LivePlayers": {
-    "title": "Jugadores conectados ahora",
-    "hint": "Datos de Steam",
-    "unavailable": "Steam no responde ahora mismo."
   },
   "PlayerChart": {
     "title": "Jugadores en el tiempo",

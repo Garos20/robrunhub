@@ -20,3 +20,13 @@ export const SECTION_CLIP = {
   players: 32.25, // quedada de coches con la banda
 } as const;
 export type SectionClip = keyof typeof SECTION_CLIP;
+
+/**
+ * Vídeo propio de la portada (opcional), generado con los prompts de la skill landing-builder.
+ * Para activarlo: deja los archivos en public/hero/ y cambia `null` por
+ * { src: "/hero/hero-loop.mp4", poster: "/hero/hero-poster.webp" }.
+ * Mientras sea `null`, la portada usa el tráiler oficial.
+ * Consejo: exporta el MP4 con un fotograma clave cada pocos fotogramas (o ya en ida y vuelta) para que
+ * el bucle hacia atrás vaya suave.
+ */
+export const HERO_LOOP: { src: string; poster: string } | null = null;

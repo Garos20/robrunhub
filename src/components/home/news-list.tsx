@@ -14,7 +14,7 @@ export async function NewsList() {
 
   return (
     <section aria-labelledby="home-news">
-      <SectionTitle index="03" id="home-news" title={t("title")} />
+      <SectionTitle index="04" id="home-news" title={t("title")} />
       {!result.ok ? (
         <LoadError />
       ) : result.data.length === 0 ? (
