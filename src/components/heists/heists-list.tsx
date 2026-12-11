@@ -1,71 +1,16 @@
 "use client";
 
-import { useMemo, useState, type ComponentType } from "react";
-import {
-  BedDoubleIcon,
-  CoffeeIcon,
-  CpuIcon,
-  CreditCardIcon,
-  CrosshairIcon,
-  DrillIcon,
-  FrameIcon,
-  FuelIcon,
-  GemIcon,
-  HouseIcon,
-  IdCardIcon,
-  KeyIcon,
-  KeyRoundIcon,
-  LandmarkIcon,
-  MartiniIcon,
-  PillIcon,
-  RadioTowerIcon,
-  ScissorsIcon,
-  SirenIcon,
-  StoreIcon,
-  TriangleAlertIcon,
-  type LucideProps,
-} from "lucide-react";
+import { useMemo, useState } from "react";
+import { StoreIcon, TriangleAlertIcon } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { PendingValue } from "@/components/game/pending-value";
-import { heistTier, HEIST_TIERS, localized, type Gear, type Heist, type HeistTier } from "@/lib/types/game";
+import { Link } from "@/i18n/navigation";
+import { heistTier, HEIST_TIERS, localized, type Heist } from "@/lib/types/game";
 import { cn } from "@/lib/utils";
 
-type Icon = ComponentType<LucideProps>;
+import { GEAR_ICONS, PLACE_ICONS, placeKey, TIER_STYLE } from "./heist-style";
 
-export const TIER_STYLE: Record<HeistTier, { text: string }> = {
-  none: { text: "text-ok" },
-  mini_drill: { text: "text-primary" },
-  drill: { text: "text-danger" },
-};
-
-export const GEAR_ICONS: Record<Gear, Icon> = {
-  id_card: IdCardIcon,
-  drill: DrillIcon,
-  mini_drill: DrillIcon,
-  keycard: CreditCardIcon,
-  room_key: KeyIcon,
-  safe_key: KeyRoundIcon,
-  glass_cutter: ScissorsIcon,
-  jammer: RadioTowerIcon,
-};
-
-// Icono según el tipo de sitio (se deduce del identificador del robo).
-export const PLACE_ICONS: Record<string, Icon> = Object.fromEntries([
-  ["bank", LandmarkIcon],
-  ["police", SirenIcon],
-  ["jewelry", GemIcon],
-  ["cafe", CoffeeIcon],
-  ["hotel", BedDoubleIcon],
-  ["gallery", FrameIcon],
-  ["gas", FuelIcon],
-  ["pharmacy", PillIcon],
-  ["gun", CrosshairIcon],
-  ["electronics", CpuIcon],
-  ["club", MartiniIcon],
-  ["cottage", HouseIcon],
-  ["mansion", HouseIcon],
-] as [string, Icon][]);
-export const placeKey = (slug: string) => Object.keys(PLACE_ICONS).find((k) => slug.includes(k));
+export { GEAR_ICONS, PLACE_ICONS, placeKey, TIER_STYLE };
 
 
 export function Duration({ seconds }: { seconds: number }) {
@@ -106,13 +51,18 @@ function HeistRow({ heist, index, scale }: { heist: Heist; index: number; scale:
   return (
     <li
       id={heist.slug}
-      className="group grid scroll-mt-28 grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 border-b py-5 transition-colors target:bg-primary/5 hover:bg-white/[0.02] lg:grid-cols-[2.5rem_minmax(0,1.6fr)_9rem_6rem_minmax(0,1fr)_11rem] lg:gap-x-8"
+      className="group relative grid scroll-mt-28 grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 border-b py-5 transition-colors target:bg-primary/5 hover:bg-white/[0.02] lg:grid-cols-[2.5rem_minmax(0,1.6fr)_9rem_6rem_minmax(0,1fr)_11rem] lg:gap-x-8"
     >
       <span className="font-mono text-xs text-muted-foreground">{String(index).padStart(2, "0")}</span>
       <div className="min-w-0">
         <p className="flex items-start gap-3">
           <Place className="mt-1 size-4 shrink-0 text-muted-foreground" aria-hidden />
-          <span className="font-display text-2xl leading-[0.95] font-bold uppercase md:text-3xl">{name}</span>
+          <Link
+            href={`/heists/${heist.slug}`}
+            className="font-display text-2xl leading-[0.95] font-bold uppercase transition-colors group-hover:text-primary after:absolute after:inset-0 md:text-3xl"
+          >
+            {name}
+          </Link>
         </p>
         <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
           {heist.gear.length === 0 ? (

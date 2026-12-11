@@ -296,7 +296,14 @@ function Dossier({ spot, total }: { spot: Spot; total: number }) {
           </div>
         </dl>
 
-        <div className="mt-auto flex flex-wrap gap-x-8 gap-y-3 border-t pt-5">
+        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-4 border-t pt-5">
+          <Link
+            href={`/heists/${h.slug}`}
+            className="inline-flex items-center gap-2 bg-primary px-3.5 py-2.5 font-mono text-xs font-bold tracking-widest text-primary-foreground uppercase transition-colors hover:bg-primary/85"
+          >
+            {t("detail.fullFile")}
+            <ArrowRightIcon className="size-3.5" aria-hidden />
+          </Link>
           <Link
             href={{ pathname: "/map", query: { place: h.slug } }}
             className="eyebrow inline-flex items-center gap-2 text-foreground transition-colors hover:text-primary"
@@ -304,10 +311,7 @@ function Dossier({ spot, total }: { spot: Spot; total: number }) {
             <MapIcon className="size-3.5" aria-hidden />
             {t("board.onMap")}
           </Link>
-          <a href={`#${h.slug}`} className="eyebrow inline-flex items-center gap-2 transition-colors hover:text-foreground">
-            {t("board.inList")}
-            <ArrowRightIcon className="size-3.5" aria-hidden />
-          </a>
+
         </div>
       </aside>
     );
