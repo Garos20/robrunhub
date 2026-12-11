@@ -330,7 +330,25 @@
       "title": "{count, plural, one {# golpe} other {# golpes}}",
       "tagline": "De la tienda de la esquina al banco de Looty Bay, ordenados por botín."
     },
-    "scale": "Barra: botín en escala logarítmica, de {min} a {max}"
+    "scale": "Barra: botín en escala logarítmica, de {min} a {max}",
+    "board": {
+      "label": "Plano de los robos de Looty Bay",
+      "tagline": "Cada icono es un golpe. Cuanto más grande, más botín.",
+      "pin": "N.º {rank}: {name}",
+      "filter": "Filtrar por nivel",
+      "legend": "Icono: tipo de sitio · tamaño: botín garantizado · color: herramientas",
+      "rank": "N.º {rank} de {total} por botín",
+      "gear": "Necesitas",
+      "onMap": "Ver en el mapa",
+      "inList": "Ver en la lista",
+      "listTitle": "Todos los golpes"
+    },
+    "chart": {
+      "title": "Botín frente a tiempo",
+      "subtitle": "Arriba a la izquierda está lo que más rinde: mucho botín en poco tiempo.",
+      "x": "Tiempo para vaciarlo",
+      "caption": "Ambos ejes en escala logarítmica. Botín: el máximo garantizado. Tiempo: sin contar el taladro."
+    }
   },
   "Players": {
     "title": "Jugadores",
@@ -468,6 +486,50 @@
       "unknown": "Looty Bay, <v>sin datos.</v>",
       "line": "<n>{players}</n> personas jugando ahora. Pico de hoy: <n>{peak}</n>.",
       "source": "ROB RUN Status"
+    },
+    "control": {
+      "eyebrow": "Sala de control · ROB RUN Status",
+      "now": "personas robando ahora mismo en Looty Bay.",
+      "curve": "Al fondo: jugadores en las últimas 24 h (Steam).",
+      "board": "Próximas salidas · servidores nuevos",
+      "boardNote": "Cada hora lleva su zona horaria",
+      "region": "Región",
+      "departs": "Salida",
+      "left": "Falta",
+      "known": "{count, plural, one {# servidor activo conocido} other {# servidores activos conocidos}}",
+      "health": "Últimos 30 días",
+      "clean": "{count} de {total} días sin incidencias.",
+      "noIncidents": "sin incidencias",
+      "someIncidents": "incidencia corta",
+      "longIncidents": "1 h o más",
+      "dayClean": "{date}: sin incidencias",
+      "dayIncidents": "{date}: {count, plural, one {# incidencia} other {# incidencias}}, {minutes} min",
+      "healthNote": "Altura: minutos con incidencias ese día (UTC)"
+    },
+    "veterans": {
+      "title": "Servidores veteranos",
+      "eyebrow": "Seasoned servers · anunciados el {date}",
+      "lead": "Servidores aparte, solo para jugadores con recorrido.",
+      "intro": "Kefir los abrió para frenar las cuentas creadas en masa: para entrar hay que cumplir unos requisitos.",
+      "separate": "Quien juega en ellos no se cruza con los jugadores de los servidores normales, ni siquiera en Looty Bay.",
+      "sameAnticheat": "El anticheat es el mismo en todos los tipos de servidor.",
+      "entry": "Para entrar",
+      "entryNote": "Depende del servidor: te pedirá una de las dos.",
+      "or": "o",
+      "jailValue": "500",
+      "jail": "años de cárcel acumulados, como mínimo",
+      "spendValue": "17,99 $",
+      "spend": "gastados en total en compras del juego, como mínimo",
+      "andPc": "Y en tu PC, siempre",
+      "tpm": "TPM 2.0 activado",
+      "secureBoot": "Secure Boot activado",
+      "mayChange": "Kefir avisa de que puede cambiar los requisitos más adelante.",
+      "schedule": "Horario de apertura",
+      "scheduleNote": "Kefir no ha publicado un horario para los veteranos. Lo pondremos aquí cuando lo haya.",
+      "source": "Anuncio oficial en Steam",
+      "boardName": "Veteranos",
+      "boardSub": "Con requisitos de entrada",
+      "boardLink": "Ver requisitos"
     }
   },
   "Admin": {

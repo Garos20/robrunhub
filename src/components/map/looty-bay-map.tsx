@@ -5,7 +5,7 @@ import { LocateFixedIcon, MinusIcon, PlusIcon, XIcon } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { DISTRICT_STYLE, type DistrictKey, FILTERS, filterOfClass, filterOfKind, layerOfClass } from "@/lib/map-layout";
-import { BUILDINGS, DISTRICT_LABELS, FRAME, HIGHWAY, ISLANDS, ROADS } from "@/lib/map-geometry";
+import { BUILDINGS, DISTRICT_LABELS, FRAME, HIGHWAY, ISLANDS, LAND, ROADS } from "@/lib/map-geometry";
 import { localName, type MapData, type MapHeist, type MapItem, type MapPoint } from "@/lib/types/map";
 import { ClassIcon, KindIcon } from "./loot-style";
 import { MapPanel } from "./map-panel";
@@ -375,17 +375,20 @@ export function LootyBayMap({ data, items, heists }: { data: MapData; items: Map
           <g transform={`matrix(${view.k} 0 0 ${view.k} ${view.tx} ${view.ty})`}>
             <g pointerEvents="none">
               {Object.entries(ISLANDS).map(([k, d]) => (
-                <path key={`s${k}`} d={d} fill={INK.sand} stroke={INK.sand} strokeWidth={70} strokeLinejoin="round" />
+                <path key={`h${k}`} d={d} fill={INK.waterLine} stroke={INK.waterLine} strokeWidth={110} strokeLinejoin="round" />
               ))}
               {Object.entries(ISLANDS).map(([k, d]) => (
-                <path key={`l${k}`} data-bg="1" d={d} fill={INK.land} />
+                <path key={`s${k}`} data-bg="1" d={d} fill={INK.sand} stroke={INK.sand} strokeWidth={16} strokeLinejoin="round" />
+              ))}
+              {LAND.map((d, i) => (
+                <path key={`l${i}`} data-bg="1" d={d} fill={INK.land} stroke={INK.land} strokeWidth={10} strokeLinejoin="round" />
               ))}
               <g fill="none" strokeLinecap="round" strokeLinejoin="round">
                 {ROADS.map((d, i) => (
-                  <path key={`w${i}`} d={d} stroke={INK.sidewalk} strokeWidth={52} />
+                  <path key={`w${i}`} d={d} stroke={INK.sidewalk} strokeWidth={62} />
                 ))}
                 {ROADS.map((d, i) => (
-                  <path key={`r${i}`} d={d} stroke={INK.road} strokeWidth={34} />
+                  <path key={`r${i}`} d={d} stroke={INK.road} strokeWidth={46} />
                 ))}
               </g>
               <path d={HIGHWAY} stroke={INK.sidewalk} strokeWidth={84} fill="none" />

@@ -330,7 +330,25 @@
       "title": "{count, plural, one {# heist} other {# heists}}",
       "tagline": "From the corner shop to the Looty Bay bank, ranked by loot."
     },
-    "scale": "Bar: loot on a log scale, from {min} to {max}"
+    "scale": "Bar: loot on a log scale, from {min} to {max}",
+    "board": {
+      "label": "Map of the heists in Looty Bay",
+      "tagline": "Every icon is a heist. The bigger it is, the more loot.",
+      "pin": "No. {rank}: {name}",
+      "filter": "Filter by level",
+      "legend": "Icon: type of place · size: guaranteed loot · colour: gear",
+      "rank": "No. {rank} of {total} by loot",
+      "gear": "You need",
+      "onMap": "See on the map",
+      "inList": "See in the list",
+      "listTitle": "Every heist"
+    },
+    "chart": {
+      "title": "Loot vs time",
+      "subtitle": "Top left is what pays best: lots of loot in little time.",
+      "x": "Time to clear it",
+      "caption": "Both axes on a log scale. Loot: guaranteed maximum. Time: not counting the drill."
+    }
   },
   "Players": {
     "title": "Players",
@@ -468,6 +486,50 @@
       "unknown": "Looty Bay, <v>no data.</v>",
       "line": "<n>{players}</n> people playing right now. Today’s peak: <n>{peak}</n>.",
       "source": "ROB RUN Status"
+    },
+    "control": {
+      "eyebrow": "Control room · ROB RUN Status",
+      "now": "people robbing Looty Bay right now.",
+      "curve": "In the background: players over the last 24 h (Steam).",
+      "board": "Next departures · fresh servers",
+      "boardNote": "Each time shows its time zone",
+      "region": "Region",
+      "departs": "Departs",
+      "left": "Time left",
+      "known": "{count, plural, one {# known active server} other {# known active servers}}",
+      "health": "Last 30 days",
+      "clean": "{count} of {total} days with no incidents.",
+      "noIncidents": "no incidents",
+      "someIncidents": "short incident",
+      "longIncidents": "1 h or more",
+      "dayClean": "{date}: no incidents",
+      "dayIncidents": "{date}: {count, plural, one {# incident} other {# incidents}}, {minutes} min",
+      "healthNote": "Height: minutes with incidents that day (UTC)"
+    },
+    "veterans": {
+      "title": "Seasoned servers",
+      "eyebrow": "Seasoned servers · announced {date}",
+      "lead": "Separate servers, only for players with some mileage.",
+      "intro": "Kefir opened them to keep out mass-created accounts: you have to meet a requirement to get in.",
+      "separate": "Players on them never cross paths with players on standard servers, not even in Looty Bay.",
+      "sameAnticheat": "Anti-cheat is the same on every server type.",
+      "entry": "To get in",
+      "entryNote": "It depends on the server: each asks for one of the two.",
+      "or": "or",
+      "jailValue": "500",
+      "jail": "years of jail time, at least",
+      "spendValue": "$17.99",
+      "spend": "spent in total on in-game purchases, at least",
+      "andPc": "And on your PC, always",
+      "tpm": "TPM 2.0 enabled",
+      "secureBoot": "Secure Boot enabled",
+      "mayChange": "Kefir says the requirements may change later.",
+      "schedule": "Opening schedule",
+      "scheduleNote": "Kefir hasn't published a schedule for seasoned servers. We'll add it here when there is one.",
+      "source": "Official announcement on Steam",
+      "boardName": "Seasoned",
+      "boardSub": "Entry requirements apply",
+      "boardLink": "See requirements"
     }
   },
   "Admin": {

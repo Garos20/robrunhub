@@ -32,13 +32,13 @@ import { cn } from "@/lib/utils";
 
 type Icon = ComponentType<LucideProps>;
 
-const TIER_STYLE: Record<HeistTier, { text: string }> = {
+export const TIER_STYLE: Record<HeistTier, { text: string }> = {
   none: { text: "text-ok" },
   mini_drill: { text: "text-primary" },
   drill: { text: "text-danger" },
 };
 
-const GEAR_ICONS: Record<Gear, Icon> = {
+export const GEAR_ICONS: Record<Gear, Icon> = {
   id_card: IdCardIcon,
   drill: DrillIcon,
   mini_drill: DrillIcon,
@@ -50,7 +50,7 @@ const GEAR_ICONS: Record<Gear, Icon> = {
 };
 
 // Icono según el tipo de sitio (se deduce del identificador del robo).
-const PLACE_ICONS: Record<string, Icon> = Object.fromEntries([
+export const PLACE_ICONS: Record<string, Icon> = Object.fromEntries([
   ["bank", LandmarkIcon],
   ["police", SirenIcon],
   ["jewelry", GemIcon],
@@ -65,10 +65,10 @@ const PLACE_ICONS: Record<string, Icon> = Object.fromEntries([
   ["cottage", HouseIcon],
   ["mansion", HouseIcon],
 ] as [string, Icon][]);
-const placeKey = (slug: string) => Object.keys(PLACE_ICONS).find((k) => slug.includes(k));
+export const placeKey = (slug: string) => Object.keys(PLACE_ICONS).find((k) => slug.includes(k));
 
 
-function Duration({ seconds }: { seconds: number }) {
+export function Duration({ seconds }: { seconds: number }) {
   const format = useFormatter();
   const m = Math.floor(seconds / 60);
   const s = seconds % 60;
