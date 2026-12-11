@@ -176,28 +176,35 @@ export function ItemsBrowser({ items, uses, authority }: { items: Item[]; uses: 
             const name = itemName(item, locale);
             return (
               <li key={item.id} className="border-r border-b">
-                <Link href={`/items/${item.slug}`} className="group relative flex h-full flex-col gap-1 p-4 transition-colors hover:bg-white/[0.025] md:p-5">
+                <Link href={`/items/${item.slug}`} className="group relative flex h-full flex-col gap-1 p-4 md:p-5">
+                  {/* Fondo del color de la rareza, como en el juego */}
                   <span
                     aria-hidden
                     className={cn(
-                      "pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100",
+                      "pointer-events-none absolute inset-0 bg-gradient-to-b via-transparent via-75% to-transparent transition-[filter] duration-500 group-hover:brightness-150",
                       style.glow,
                     )}
                   />
+                  <span aria-hidden className={cn("pointer-events-none absolute inset-0 border", item.rarity ? style.border : "border-transparent")} />
                   <span className="relative flex items-center justify-between font-mono text-[10px] text-muted-foreground">
-                    <span>{String(index + 1).padStart(3, "0")}</span>
+                    {item.rarity ? (
+                      <span className={cn("eyebrow inline-flex items-center gap-1.5 bg-background/70 px-1.5 py-0.5 text-[0.6rem] backdrop-blur", style.text)}>
+                        <span className={cn("size-1.5 rounded-full", style.dot)} aria-hidden />
+                        {t(`rarities.${item.rarity}`)}
+                      </span>
+                    ) : (
+                      <span>{String(index + 1).padStart(3, "0")}</span>
+                    )}
                     {item.level !== null && <span className="text-primary">{t("level", { n: item.level })}</span>}
                   </span>
                   <GameImage
                     src={item.image_url}
                     alt={name}
-                    className="relative mx-auto my-3 size-24 transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-105"
+                    className="relative mx-auto my-3 size-28 drop-shadow-[0_14px_18px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-105 md:size-32"
                     fallback={<Icon className="relative mx-auto my-10 size-10 text-muted-foreground/40" aria-hidden />}
                   />
                   <p className="relative mt-auto line-clamp-2 text-[0.95rem] leading-snug group-hover:text-primary">{name}</p>
-                  <p className={cn("relative eyebrow text-[0.62rem]", item.rarity ? style.text : "")}>
-                    {item.rarity ? t(`rarities.${item.rarity}`) : t(`categories.${item.category}`)}
-                  </p>
+                  <p className="relative eyebrow text-[0.62rem]">{t(`categories.${item.category}`)}</p>
                   <p className="relative mt-1 font-mono text-xs text-muted-foreground tabular-nums">
                     {item.fence_max === null
                       ? t("noFencePrice")
