@@ -156,7 +156,7 @@ export function WeaponCompare({ weapons }: { weapons: Weapon[] }) {
                 <GameImage
                   src={v.mark.image_url ?? v.weapon.image_url}
                   alt=""
-                  className={cn("my-2 h-28 w-56 drop-shadow-[0_30px_40px_rgba(0,0,0,0.9)] md:h-40 md:w-80", i === chosen.length - 1 && chosen.length > 1 && "-scale-x-100")}
+                  className={cn("-my-8 size-56 drop-shadow-[0_30px_40px_rgba(0,0,0,0.9)] md:-my-14 md:size-80", i === chosen.length - 1 && chosen.length > 1 && "-scale-x-100")}
                   fallback={<WeaponIcon category={v.weapon.category} className="my-6 h-10 w-40 text-muted-foreground" />}
                 />
                 {marks.length > 1 && (
